@@ -47,6 +47,7 @@ button{cursor:pointer;border:1px solid var(--line);background:var(--card);border
 <h1>My drinks cabinet</h1>
 <p id="count">Loading your drinks…</p>
 <input id="q" type="search" placeholder="Search name, notes or place" aria-label="Search drinks">
+<button type="button" id="browse" style="width:100%;margin-top:12px">Browse the drinks menu</button>
 <div id="chips"></div>
 <select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="rating">Highest rated</option><option value="name">A to Z</option></select>
 <p></p>
@@ -76,7 +77,7 @@ label{font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:5px}
 <form id="f">
 <h2 id="ft">Add a drink</h2>
 <label>Name<input id="name" required maxlength="80" placeholder="What was it?"></label>
-<label>Type<select id="type"><option>Beer</option><option>Wine</option><option>Whisky</option><option>Gin</option><option>Rum</option><option>Other spirit</option><option>Cocktail</option><option>Cider</option><option>Non-alcoholic</option><option>Other</option></select></label>
+<label>Type<select id="type"><option>Beer</option><option>Wine</option><option>Whisky</option><option>Gin</option><option>Rum</option><option>Vodka</option><option>Tequila &amp; mezcal</option><option>Liqueur</option><option>Cocktail</option><option>Cider</option><option>Non-alcoholic</option><option>Other spirit</option><option>Other</option></select></label>
 <label>Rating<span id="rate"></span></label>
 <label>Notes<textarea id="notes" rows="3" maxlength="1000" placeholder="Taste, smell, what you liked"></textarea></label>
 <label>Where you had or bought it<input id="place" maxlength="80"></label>
@@ -89,7 +90,22 @@ label{font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:5px}
 </form>
 </dialog>
 
+<style>
+#menu h3{margin:16px 0 8px}
+#menu .items{display:flex;flex-direction:column;gap:6px}
+#menu .items button{border-radius:12px;text-align:left}
+#menu summary{font:600 19px var(--display);padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+#menu details .items{padding-top:8px}
+</style>
+<dialog id="menu" aria-labelledby="mt">
+<div class="row" style="justify-content:space-between;align-items:center"><h2 id="mt">Drinks menu</h2><button type="button" id="close">Close</button></div>
+<p class="meta">Tap one you like to rate and save it.</p>
+<input id="mq" type="search" placeholder="Try “smoky” or “lime”" aria-label="Search the menu">
+<div id="groups"></div>
+</dialog>
+
 <script>
+const MENU={"Beer": [["Lager", "crisp and clean"], ["Pilsner", "dry, hoppy lager"], ["Pale ale", "citrus and pine"], ["XPA", "lighter, fruity pale ale"], ["IPA", "bold and bitter"], ["Hazy IPA", "juicy and soft"], ["Amber ale", "caramel malt"], ["Stout", "roasty and dark"], ["Porter", "chocolate and coffee"], ["Wheat beer", "cloudy, banana and clove"], ["Sour", "tart and fruity"]], "Wine": [["Shiraz", "dark fruit and pepper"], ["Cabernet Sauvignon", "blackcurrant, firm"], ["Pinot Noir", "light red, cherry"], ["Merlot", "soft plum"], ["Grenache", "juicy red fruit"], ["Chardonnay", "peach to butter"], ["Sauvignon Blanc", "zesty and grassy"], ["Pinot Gris", "pear and spice"], ["Riesling", "lime, very fresh"], ["Rosé", "dry or fruity pink"], ["Sparkling", "bubbles"], ["Champagne", "sparkling from France"], ["Prosecco", "light Italian bubbles"], ["Port", "sweet fortified red"]], "Whisky": [["Single malt Scotch", "one distillery, malted barley"], ["Peated Scotch", "smoky"], ["Blended Scotch", "smooth all-rounder"], ["Bourbon", "sweet corn, vanilla"], ["Rye", "spicy"], ["Irish whiskey", "light and smooth"], ["Japanese whisky", "delicate"], ["Australian single malt", "often wine-cask rich"]], "Gin": [["London dry", "juniper forward"], ["Navy strength", "high proof"], ["Sloe gin", "sweet berry"], ["Pink gin", "berry flavoured"], ["Contemporary gin", "local botanicals"]], "Rum": [["White rum", "light, for mixing"], ["Dark rum", "molasses"], ["Spiced rum", "vanilla and spice"], ["Aged rum", "sipping style"]], "Vodka": [["Classic vodka", "neutral"], ["Flavoured vodka", "citrus, vanilla and more"]], "Tequila & mezcal": [["Blanco", "bright agave"], ["Reposado", "lightly oak aged"], ["Añejo", "richer, long aged"], ["Mezcal", "smoky agave"]], "Liqueur": [["Coffee liqueur", "sweet coffee"], ["Irish cream", "creamy whiskey"], ["Amaretto", "almond"], ["Limoncello", "lemon"], ["Aperol", "bitter orange"], ["Campari", "very bitter"], ["Baked apple liqueur", "dessert style"]], "Cocktail": [["Negroni", "gin, Campari, sweet vermouth"], ["Old Fashioned", "whisky, sugar, bitters"], ["Manhattan", "rye, sweet vermouth, bitters"], ["Martini", "gin or vodka, dry vermouth"], ["Margarita", "tequila, orange liqueur, lime"], ["Espresso Martini", "vodka, coffee liqueur, espresso"], ["Mojito", "rum, mint, lime, soda"], ["Daiquiri", "rum, lime, sugar"], ["Whisky Sour", "whisky, lemon, sugar"], ["Aperol Spritz", "Aperol, prosecco, soda"], ["Gin and Tonic", "gin, tonic, citrus"], ["Moscow Mule", "vodka, ginger beer, lime"], ["Dark 'n' Stormy", "dark rum, ginger beer"], ["Piña Colada", "rum, pineapple, coconut"], ["Paloma", "tequila, grapefruit, lime"], ["Cosmopolitan", "vodka, orange liqueur, cranberry"]], "Cider": [["Dry apple cider", "crisp"], ["Sweet apple cider", "fruity"], ["Pear cider", "soft and sweet"], ["Ginger beer", "alcoholic, spicy"]], "Non-alcoholic": [["Zero beer", "alcohol free"], ["Zero wine", "alcohol free"], ["Virgin Mojito", "mint, lime, soda"], ["Lemon lime and bitters", "bitters contain a little alcohol"], ["Kombucha", "tangy ferment"]]};
 const $=i=>document.getElementById(i);
 let drinks=[],filter='All',editing=null,rating=0,db=null;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -135,6 +151,20 @@ async function shrink(file){
 
 $('photo').onchange=()=>{const f=$('photo').files[0];if(f){$('prev').src=URL.createObjectURL(f);$('prev').hidden=false}};
 $('add').onclick=()=>open();
+function renderMenu(){
+  const q=$('mq').value.trim().toLowerCase(),have=new Set(drinks.map(d=>d.name.toLowerCase()));
+  $('groups').replaceChildren(...Object.entries(MENU).flatMap(([cat,list])=>{
+    const hits=list.filter(([n,h])=>(cat+' '+n+' '+h).toLowerCase().includes(q));
+    if(!hits.length)return[];
+    const g=el('details'),box=el('div','items');g.open=!!q;
+    box.append(...hits.map(([n,h])=>{const b=el('button');b.type='button';b.append(el('strong','',(have.has(n.toLowerCase())?'✓ ':'')+n),el('div','meta',h));
+      b.onclick=()=>{$('menu').close();const mine=drinks.find(d=>d.name.toLowerCase()===n.toLowerCase());if(mine)return open(mine);open();$('name').value=n;$('type').value=cat};return b}));
+    g.append(el('summary','',cat+' ('+hits.length+')'),box);return[g]}));
+  if(!$('groups').children.length)$('groups').append(el('p','empty','Not on the menu. Close this and tap “Add a drink”.'));
+}
+$('browse').onclick=()=>{$('mq').value='';renderMenu();$('menu').showModal()};
+$('close').onclick=()=>$('menu').close();
+$('mq').oninput=renderMenu;
 $('cancel').onclick=()=>$('dlg').close();
 $('q').oninput=render;$('sort').onchange=render;
 
