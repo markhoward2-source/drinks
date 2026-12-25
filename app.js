@@ -94,11 +94,24 @@ function fillStyles(value){
   $('style').value=known?value||'':CUSTOM;
   $('custom').hidden=known;$('custom').value=known?'':value;
 }
+/* Brand first: a known brand fills in the category and type. Both can still be changed. */
+const brandsNamed=test=>Object.entries(CATALOG).flatMap(([c,v])=>v.brands.filter(([b])=>test(b.toLowerCase())).map(([b,t])=>[b,c,t||'']));
+function useBrand([,cat,type]){
+  const moved=$('cat').value!==cat;
+  $('cat').value=cat;
+  if(type||moved)fillStyles(type);
+  if(moved)fillTasting();
+}
 function suggest(){
-  const q=$('brand').value.trim().toLowerCase(),cat=CATALOG[$('cat').value];
-  const exact=cat.brands.some(([b])=>b.toLowerCase()===q);
-  const hits=q&&!exact?cat.brands.filter(([b])=>b.toLowerCase().includes(q)).slice(0,6):[];
-  $('sugs').replaceChildren(...hits.map(([b,t])=>btn(b,()=>{$('brand').value=b;if(t&&!$('style').value)fillStyles(t);suggest()})));
+  const q=$('brand').value.trim().toLowerCase();
+  const exact=q?brandsNamed(b=>b===q):[];
+  const hits=exact.length>1?exact:q&&!exact.length?brandsNamed(b=>b.includes(q)).slice(0,6):[];
+  $('sugs').replaceChildren(...hits.map(h=>btn(h[0]+' · '+h[1],()=>{$('brand').value=h[0];useBrand(h);$('sugs').replaceChildren()})));
+}
+function typedBrand(){
+  const q=$('brand').value.trim().toLowerCase(),exact=brandsNamed(b=>b===q);
+  if(exact.length)useBrand(exact.find(h=>h[1]===$('cat').value)||exact[0]);
+  suggest();
 }
 function setRating(n){
   rating=n;
@@ -114,7 +127,7 @@ function openForm(d,preset){
   fillStyles(v.style);
   for(const k of['brand','name','notes','place','price'])$(k).value=v[k]||'';
   if(d)$('again').checked=!!d.again;
-  setRating(v.rating||0);suggest();picked=Object.fromEntries(Object.entries(v.tags||{}).map(([k,a])=>[k,[...a]]));fillTasting();
+  setRating(v.rating||0);$('sugs').replaceChildren();picked=Object.fromEntries(Object.entries(v.tags||{}).map(([k,a])=>[k,[...a]]));fillTasting();
   $('prev').hidden=!v.photo;if(v.photo)$('prev').src=v.photo;
   $('del').hidden=!d;$('del').textContent='Delete';
   $('dlg').showModal();$('dlg').scrollTop=0;
@@ -132,9 +145,9 @@ const put=list=>tx('readwrite',o=>{for(const d of list)o.put(d)});
 async function load(){drinks=(await tx('readonly',o=>o.getAll())).map(upgrade);render()}
 
 $('cat').append(...Object.keys(CATALOG).map(c=>new Option(c,c)));
-$('cat').onchange=()=>{fillStyles('');suggest();picked={};fillTasting()};
+$('cat').onchange=()=>{fillStyles('');picked={};fillTasting()};
 $('style').onchange=()=>{$('custom').hidden=$('style').value!==CUSTOM;if(!$('custom').hidden)$('custom').focus()};
-$('brand').oninput=suggest;
+$('brand').oninput=typedBrand;
 $('photo').onchange=()=>{const f=$('photo').files[0];if(f){$('prev').src=URL.createObjectURL(f);$('prev').hidden=false}};
 $('add').onclick=()=>openForm();
 $('cancel').onclick=()=>$('dlg').close();
