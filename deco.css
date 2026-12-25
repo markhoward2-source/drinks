@@ -110,3 +110,5 @@ input:focus,select:focus,textarea:focus{outline:1px solid var(--glow);box-shadow
 #linkmsg:empty{display:none}
 #key{min-width:0}
 .seg #savekey{flex:none}
+#hand{display:flex;flex-direction:column;gap:6px}
+#hand[hidden]{display:none}

@@ -120,7 +120,7 @@ function setRating(n){
     t.append(el('strong','',SCALE[i][0]),el('span','meta',SCALE[i][1]));b.append(badge(i),t);b.setAttribute('aria-pressed',rating===i);return b}));
 }
 function openForm(d,preset){
-  editing=d||null;formNo++;$('linkmsg').textContent='';$('fill').disabled=false;const v=d||preset||{};
+  editing=d||null;formNo++;$('linkmsg').textContent='';$('hand').hidden=true;$('fill').disabled=false;const v=d||preset||{};
   $('f').reset();$('err').textContent='';
   $('ft').textContent=d?'Edit drink':'Add a drink';
   $('cat').value=CATALOG[v.type]?v.type:'Beer';
