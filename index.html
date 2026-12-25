@@ -3,224 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#0b0d10">
-<meta name="apple-mobile-web-app-title" content="Drinks">
 <title>My drinks cabinet</title>
-<style>
-/* layout: title, search, type chips, list of drink cards, fixed add button, bottom-sheet form */
-:root{--bg:#0b0d10;--card:#12161a;--ink:#f1e9d6;--dim:#a89f8b;--line:#3b3628;--accent:#d8b566;--on:#14110a;--star:#e6c474;--bad:#f0928a;--display:Poiret,sans-serif;--body:Josefin,system-ui,sans-serif;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body)}
-main{max-width:560px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))}
-h1,h2,h3{font-family:var(--display);margin:0;line-height:1.2}
-h1{font-size:30px}
-input,select,textarea,button{font:inherit;color:inherit}
-input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
-button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.primary{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:700}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="deco-180.png">
+<link rel="icon" href="deco-192.png">
+<meta name="theme-color" content="#0d0f12">
+<meta name="apple-mobile-web-app-title" content="Drinks">
+<link rel="stylesheet" href="deco.css">
+<script>try{document.documentElement.dataset.look=localStorage.getItem('drinks-look')||'noir'}catch(e){document.documentElement.dataset.look='noir'}</script>
 </head>
 <body>
-<style>
-#count{color:var(--dim);margin:4px 0 14px}
-#chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px}
-#chips button{white-space:nowrap}
-#chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-#list{display:flex;flex-direction:column;gap:10px}
-.d{display:flex;gap:12px;text-align:left;border-radius:14px;padding:12px;width:100%;align-items:flex-start}
-.d img,.ph{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none}
-.ph{display:grid;place-items:center;background:var(--line);font:600 26px var(--display)}
-.d div:last-child{min-width:0;overflow-wrap:anywhere}
-.meta{color:var(--dim);font-size:14px}
-.stars{color:var(--star);letter-spacing:2px}
-.empty{color:var(--dim);text-align:center;padding:36px 12px}
-#add{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));padding:15px 28px;box-shadow:0 6px 20px #0004}
-</style>
 <main>
-<h1>My drinks cabinet</h1>
-<p id="count">Loading your drinks…</p>
-<input id="q" type="search" placeholder="Search name, notes or place" aria-label="Search drinks">
-<button type="button" id="browse" style="width:100%;margin-top:12px">Browse the drinks menu</button>
-<div id="chips"></div>
-<select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="rating">Highest rated</option><option value="name">A to Z</option></select>
-<p></p>
+<header><div class="fan"></div><h1>My Drinks Cabinet</h1><p id="count">Loading…</p></header>
+<div class="tools">
+<input id="q" type="search" placeholder="Search brand, type, notes" aria-label="Search your drinks">
+<select id="sort" aria-label="Sort by"><option value="new">Newest</option><option value="rating">Rating</option><option value="brand">Brand</option><option value="style">Type</option></select>
+</div>
+<div id="chips" class="chips"></div>
 <div id="list"></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:24px">
-<button type="button" id="backup">Back up</button><button type="button" id="restore">Restore</button>
-<input type="file" id="file" accept=".json,application/json" hidden></div>
-<p class="meta" id="msg" role="status" style="text-align:center"></p>
+<footer>
+<h2>Look</h2>
+<div class="seg" id="looks"><button type="button" data-look="noir">Noir</button><button type="button" data-look="ivory">Ivory</button><button type="button" data-look="emerald">Gallery</button></div>
+<h2>Your data</h2>
+<div class="seg"><button type="button" id="backup">Back up</button><button type="button" id="restore">Restore</button></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<p id="msg" role="status"></p>
+<p class="ver">Version 5</p>
+</footer>
 </main>
-<button id="add" class="primary" disabled>+ Add a drink</button>
+<nav><button type="button" id="browse">Browse menu</button><button type="button" id="add" class="primary" disabled>+ Add drink</button></nav>
 
-<style>
-dialog{width:100%;max-width:560px;max-height:92dvh;margin:auto auto 0;border:0;border-radius:20px 20px 0 0;padding:20px 16px;background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:#0008}
-form{display:flex;flex-direction:column;gap:12px}
-label{font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:5px}
-#rate{display:flex;gap:4px}
-#rate button{border:0;background:none;font-size:32px;color:var(--star);padding:0 6px}
-.check{flex-direction:row;align-items:center;gap:10px}
-.check input{width:22px;height:22px}
-#prev{max-height:160px;max-width:100%;border-radius:10px;align-self:flex-start}
-.row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-#del{margin-right:auto;color:var(--bad)}
-#err{color:var(--bad);margin:0}
-</style>
+<dialog id="menu" aria-labelledby="mt">
+<div class="head"><h2 id="mt">The Menu</h2><button type="button" id="close">Close</button></div>
+<div class="seg" id="mode"><button type="button" data-mode="types">Types</button><button type="button" data-mode="brands">Brands</button></div>
+<input id="mq" type="search" placeholder="Search the whole menu" aria-label="Search the menu">
+<div id="mcats" class="chips"></div>
+<div id="items"></div>
+</dialog>
+
 <dialog id="dlg" aria-labelledby="ft">
-<form id="f">
-<h2 id="ft">Add a drink</h2>
-<label>Name<input id="name" required maxlength="80" placeholder="What was it?"></label>
-<label>Type<select id="type"><option>Beer</option><option>Wine</option><option>Whisky</option><option>Gin</option><option>Rum</option><option>Vodka</option><option>Tequila &amp; mezcal</option><option>Liqueur</option><option>Cocktail</option><option>Cider</option><option>Non-alcoholic</option><option>Other spirit</option><option>Other</option></select></label>
+<form id="f" autocomplete="off">
+<div class="head"><h2 id="ft">Add a drink</h2><button type="button" id="cancel">Cancel</button></div>
+<label>Category<select id="cat"></select></label>
+<label>Type<select id="style"></select></label>
+<input id="custom" maxlength="60" placeholder="Name the type" aria-label="Custom type" hidden>
+<label>Brand<input id="brand" maxlength="60" placeholder="Start typing, or enter your own"></label>
+<div id="sugs" class="chips wrap"></div>
+<label>Label or edition (optional)<input id="name" maxlength="80" placeholder="e.g. 12 year old, Black Label"></label>
 <label>Rating<span id="rate"></span></label>
-<label>Notes<textarea id="notes" rows="3" maxlength="1000" placeholder="Taste, smell, what you liked"></textarea></label>
-<label>Where you had or bought it<input id="place" maxlength="80"></label>
-<label>Price<input id="price" maxlength="30" inputmode="decimal" placeholder="$"></label>
+<label>Notes<textarea id="notes" rows="3" maxlength="1000" placeholder="What you liked about it"></textarea></label>
+<div class="two"><label>Where<input id="place" maxlength="80"></label><label>Price<input id="price" maxlength="30" inputmode="decimal" placeholder="$"></label></div>
 <label class="check"><input type="checkbox" id="again" checked>I'd have it again</label>
 <label>Photo<input type="file" id="photo" accept="image/*"></label>
 <img id="prev" alt="Photo of this drink" hidden>
 <p id="err" role="alert"></p>
-<div class="row"><button type="button" id="del">Delete</button><button type="button" id="cancel">Cancel</button><button class="primary" id="save">Save</button></div>
+<div class="actions"><button type="button" id="del">Delete</button><button class="primary" id="save">Save</button></div>
 </form>
 </dialog>
-
-<style>
-#menu h3{margin:16px 0 8px}
-#menu .items{display:flex;flex-direction:column;gap:6px}
-#menu .items button{border-radius:12px;text-align:left}
-#menu summary{font:600 19px var(--display);padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
-#menu details .items{padding-top:8px}
-</style>
-<dialog id="menu" aria-labelledby="mt">
-<div class="row" style="justify-content:space-between;align-items:center"><h2 id="mt">Drinks menu</h2><button type="button" id="close">Close</button></div>
-<p class="meta">Tap one you like to rate and save it.</p>
-<input id="mq" type="search" placeholder="Try “smoky” or “lime”" aria-label="Search the menu">
-<div id="groups"></div>
-</dialog>
-
-<script>
-const MENU={"Beer": [["Carlton Draught", "lager"], ["Victoria Bitter", "lager"], ["XXXX Gold", "mid-strength lager"], ["Great Northern", "crisp lager"], ["Coopers Pale Ale", "cloudy pale ale"], ["Coopers Sparkling Ale", "cloudy, fuller ale"], ["James Boag's Premium", "lager"], ["Stone & Wood Pacific Ale", "fruity ale"], ["Little Creatures Pale Ale", "hoppy pale ale"], ["Balter XPA", "XPA"], ["Mountain Goat Steam Ale", "easy ale"], ["Guinness", "Irish stout"], ["Corona Extra", "Mexican lager"], ["Heineken", "Dutch lager"], ["Peroni Nastro Azzurro", "Italian lager"], ["Asahi Super Dry", "Japanese lager"], ["Lager", "crisp and clean"], ["Pilsner", "dry, hoppy lager"], ["Pale ale", "citrus and pine"], ["XPA", "lighter, fruity pale ale"], ["IPA", "bold and bitter"], ["Hazy IPA", "juicy and soft"], ["Amber ale", "caramel malt"], ["Stout", "roasty and dark"], ["Porter", "chocolate and coffee"], ["Wheat beer", "cloudy, banana and clove"], ["Sour", "tart and fruity"]], "Wine": [["Penfolds Koonunga Hill", "red or white range"], ["19 Crimes", "mostly reds"], ["Squealing Pig", "Sauvignon Blanc, Rosé and more"], ["Oyster Bay", "New Zealand whites and reds"], ["Brown Brothers Moscato", "sweet, lightly fizzy"], ["Yellow Tail", "easy-drinking range"], ["Jacob's Creek", "red, white and sparkling"], ["Chandon", "Yarra Valley sparkling"], ["Moët & Chandon", "Champagne"], ["Shiraz", "dark fruit and pepper"], ["Cabernet Sauvignon", "blackcurrant, firm"], ["Pinot Noir", "light red, cherry"], ["Merlot", "soft plum"], ["Grenache", "juicy red fruit"], ["Chardonnay", "peach to butter"], ["Sauvignon Blanc", "zesty and grassy"], ["Pinot Gris", "pear and spice"], ["Riesling", "lime, very fresh"], ["Rosé", "dry or fruity pink"], ["Sparkling", "bubbles"], ["Champagne", "sparkling from France"], ["Prosecco", "light Italian bubbles"], ["Port", "sweet fortified red"]], "Whisky": [["Jack Daniel's", "Tennessee whiskey"], ["Jim Beam", "bourbon"], ["Maker's Mark", "wheated bourbon"], ["Wild Turkey", "bourbon"], ["Woodford Reserve", "bourbon"], ["Johnnie Walker Red", "blended Scotch"], ["Johnnie Walker Black", "blended Scotch"], ["Chivas Regal", "blended Scotch"], ["Glenfiddich", "single malt Scotch"], ["Glenlivet", "single malt Scotch"], ["Laphroaig", "smoky, peated Scotch"], ["Lagavulin", "smoky, peated Scotch"], ["Jameson", "Irish whiskey"], ["Starward", "Melbourne whisky"], ["Lark", "Tasmanian single malt"], ["Canadian Club", "Canadian whisky"], ["Single malt Scotch", "one distillery, malted barley"], ["Peated Scotch", "smoky"], ["Blended Scotch", "smooth all-rounder"], ["Bourbon", "sweet corn, vanilla"], ["Rye", "spicy"], ["Irish whiskey", "light and smooth"], ["Japanese whisky", "delicate"], ["Australian single malt", "often wine-cask rich"]], "Gin": [["Four Pillars", "Yarra Valley gin"], ["Tanqueray", "London dry"], ["Bombay Sapphire", "London dry"], ["Gordon's", "London dry"], ["Hendrick's", "cucumber and rose"], ["Never Never", "South Australian gin"], ["Archie Rose", "Sydney distillery"], ["London dry", "juniper forward"], ["Navy strength", "high proof"], ["Sloe gin", "sweet berry"], ["Pink gin", "berry flavoured"], ["Contemporary gin", "local botanicals"]], "Rum": [["Kraken", "black spiced rum"], ["Bundaberg", "Queensland dark rum"], ["Captain Morgan", "spiced rum"], ["Sailor Jerry", "spiced rum"], ["Bacardi", "white rum"], ["Havana Club", "Cuban rum"], ["Mount Gay", "Barbados rum"], ["White rum", "light, for mixing"], ["Dark rum", "molasses"], ["Spiced rum", "vanilla and spice"], ["Aged rum", "sipping style"]], "Vodka": [["Smirnoff", "classic vodka"], ["Absolut", "Swedish vodka"], ["Grey Goose", "French vodka"], ["Belvedere", "Polish rye vodka"], ["Classic vodka", "neutral"], ["Flavoured vodka", "citrus, vanilla and more"]], "Tequila & mezcal": [["Jose Cuervo", "tequila"], ["Patrón", "tequila"], ["Don Julio", "tequila"], ["Espolòn", "tequila"], ["1800", "tequila"], ["Blanco", "bright agave"], ["Reposado", "lightly oak aged"], ["Añejo", "richer, long aged"], ["Mezcal", "smoky agave"]], "Liqueur": [["Baileys", "Irish cream"], ["Kahlúa", "coffee"], ["Mr Black", "Australian coffee liqueur"], ["Jägermeister", "herbal"], ["Fireball", "cinnamon whisky liqueur"], ["Southern Comfort", "fruit and spice"], ["Malibu", "coconut"], ["Frangelico", "hazelnut"], ["Cointreau", "orange"], ["Disaronno", "amaretto"], ["Coffee liqueur", "sweet coffee"], ["Irish cream", "creamy whiskey"], ["Amaretto", "almond"], ["Limoncello", "lemon"], ["Aperol", "bitter orange"], ["Campari", "very bitter"], ["Baked apple liqueur", "dessert style"]], "Cocktail": [["Negroni", "gin, Campari, sweet vermouth"], ["Old Fashioned", "whisky, sugar, bitters"], ["Manhattan", "rye, sweet vermouth, bitters"], ["Martini", "gin or vodka, dry vermouth"], ["Margarita", "tequila, orange liqueur, lime"], ["Espresso Martini", "vodka, coffee liqueur, espresso"], ["Mojito", "rum, mint, lime, soda"], ["Daiquiri", "rum, lime, sugar"], ["Whisky Sour", "whisky, lemon, sugar"], ["Aperol Spritz", "Aperol, prosecco, soda"], ["Gin and Tonic", "gin, tonic, citrus"], ["Moscow Mule", "vodka, ginger beer, lime"], ["Dark 'n' Stormy", "dark rum, ginger beer"], ["Piña Colada", "rum, pineapple, coconut"], ["Paloma", "tequila, grapefruit, lime"], ["Cosmopolitan", "vodka, orange liqueur, cranberry"]], "Cider": [["Strongbow", "apple cider"], ["Somersby", "apple or pear"], ["Rekorderlig", "Swedish fruit cider"], ["Dry apple cider", "crisp"], ["Sweet apple cider", "fruity"], ["Pear cider", "soft and sweet"], ["Ginger beer", "alcoholic, spicy"]], "Non-alcoholic": [["Zero beer", "alcohol free"], ["Zero wine", "alcohol free"], ["Virgin Mojito", "mint, lime, soda"], ["Lemon lime and bitters", "bitters contain a little alcohol"], ["Kombucha", "tangy ferment"]]};
-const $=i=>document.getElementById(i);
-let drinks=[],filter='All',editing=null,rating=0,db=null;
-const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
-
-function render(){
-  const types=['All',...new Set(drinks.map(d=>d.type))];
-  if(!types.includes(filter))filter='All';
-  $('chips').replaceChildren(...(drinks.length?types:[]).map(t=>{const b=el('button','',t);b.setAttribute('aria-pressed',t===filter);b.onclick=()=>{filter=t;render()};return b}));
-  const q=$('q').value.toLowerCase(),s=$('sort').value;
-  const show=drinks.filter(d=>(filter==='All'||d.type===filter)&&[d.name,d.notes,d.place,d.type].join(' ').toLowerCase().includes(q))
-    .sort((a,b)=>s==='name'?a.name.localeCompare(b.name):s==='rating'?b.rating-a.rating||b.added-a.added:b.added-a.added);
-  $('count').textContent=drinks.length+(drinks.length===1?' drink saved':' drinks saved');
-  $('list').replaceChildren(...show.map(d=>{
-    const b=el('button','d');
-    let pic;
-    if(d.photo){pic=el('img');pic.src=d.photo;pic.alt=''}else pic=el('div','ph',(d.name||'?')[0].toUpperCase());
-    const t=el('div');
-    t.append(el('h3','',d.name),el('div','stars',stars(d.rating||0)),el('div','meta',[d.type,d.place,d.price,d.again?'':'Wouldn’t have again'].filter(Boolean).join(' · ')));
-    if(d.notes)t.append(el('div','',d.notes));
-    b.append(pic,t);b.onclick=()=>open(d);return b}));
-  if(!show.length)$('list').append(el('p','empty',drinks.length?'Nothing matches that search.':'No drinks yet. Tap “Add a drink” to record your first.'));
-}
-
-function setRating(n){rating=n;$('rate').replaceChildren(...[1,2,3,4,5].map(i=>{const b=el('button','',i<=n?'★':'☆');b.type='button';b.setAttribute('aria-label',i+' stars');b.onclick=e=>{e.preventDefault();setRating(i)};return b}))}
-
-function open(d){
-  editing=d||null;$('f').reset();$('err').textContent='';
-  $('ft').textContent=d?'Edit drink':'Add a drink';
-  if(d){for(const k of['name','type','notes','place','price'])$(k).value=d[k]||'';$('again').checked=!!d.again}
-  setRating(d?d.rating||0:0);
-  $('prev').hidden=!d?.photo;if(d?.photo)$('prev').src=d.photo;
-  $('del').hidden=!d;$('del').textContent='Delete';
-  $('dlg').showModal();
-}
-
-async function shrink(file){
-  const bmp=await createImageBitmap(file),k=Math.min(1,1000/Math.max(bmp.width,bmp.height));
-  const c=el('canvas');c.width=bmp.width*k;c.height=bmp.height*k;
-  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
-  return c.toDataURL('image/jpeg',.82);
-}
-
-$('photo').onchange=()=>{const f=$('photo').files[0];if(f){$('prev').src=URL.createObjectURL(f);$('prev').hidden=false}};
-$('add').onclick=()=>open();
-function renderMenu(){
-  const q=$('mq').value.trim().toLowerCase(),have=new Set(drinks.map(d=>d.name.toLowerCase()));
-  $('groups').replaceChildren(...Object.entries(MENU).flatMap(([cat,list])=>{
-    const hits=list.filter(([n,h])=>(cat+' '+n+' '+h).toLowerCase().includes(q));
-    if(!hits.length)return[];
-    const g=el('details'),box=el('div','items');g.open=!!q;
-    box.append(...hits.map(([n,h])=>{const b=el('button');b.type='button';b.append(el('strong','',(have.has(n.toLowerCase())?'✓ ':'')+n),el('div','meta',h));
-      b.onclick=()=>{$('menu').close();const mine=drinks.find(d=>d.name.toLowerCase()===n.toLowerCase());if(mine)return open(mine);open();$('name').value=n;$('type').value=cat};return b}));
-    g.append(el('summary','',cat+' ('+hits.length+')'),box);return[g]}));
-  if(!$('groups').children.length)$('groups').append(el('p','empty','Not on the menu. Close this and tap “Add a drink”.'));
-}
-$('browse').onclick=()=>{$('mq').value='';renderMenu();$('menu').showModal()};
-$('close').onclick=()=>$('menu').close();
-$('mq').oninput=renderMenu;
-$('cancel').onclick=()=>$('dlg').close();
-$('q').oninput=render;$('sort').onchange=render;
-
-$('f').onsubmit=async e=>{
-  e.preventDefault();
-  const name=$('name').value.trim();
-  if(!name){$('err').textContent='Give the drink a name.';return}
-  $('save').disabled=true;$('save').textContent='Saving…';
-  const old=editing,id=old?.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  try{
-    let photo=old?.photo||'';
-    const f=$('photo').files[0];
-    if(f)photo=await shrink(f);
-    await put([{id,name,type:$('type').value,rating,notes:$('notes').value.trim(),place:$('place').value.trim(),price:$('price').value.trim(),again:$('again').checked,photo,added:old?.added||Date.now()}]);
-    await load();
-    $('dlg').close();
-  }catch(x){$('err').textContent='That didn’t save. Your phone may be low on space. Try again.'}
-  $('save').disabled=false;$('save').textContent='Save';
-};
-
-$('del').onclick=async()=>{
-  if($('del').textContent==='Delete'){$('del').textContent='Tap again to delete';return}
-  const d=editing;
-  try{await tx('readwrite',o=>o.delete(d.id));await load();$('dlg').close()}
-  catch(x){$('err').textContent='That didn’t delete. Try again.'}
-};
-
-const tx=(mode,fn)=>new Promise((ok,no)=>{const t=db.transaction('drinks',mode),r=fn(t.objectStore('drinks'));t.oncomplete=()=>ok(r?.result);t.onerror=t.onabort=()=>no(t.error)});
-const put=list=>tx('readwrite',o=>{for(const d of list)o.put(d)});
-async function load(){drinks=await tx('readonly',o=>o.getAll());render()}
-
-$('backup').onclick=async()=>{
-  const name='drinks-backup-'+new Date().toLocaleDateString('en-CA')+'.json';
-  const file=new File([JSON.stringify(drinks)],name,{type:'application/json'});
-  if(navigator.canShare?.({files:[file]})){
-    try{await navigator.share({files:[file]});return}catch(x){if(x.name==='AbortError')return}
-  }
-  const a=el('a');a.href=URL.createObjectURL(file);a.download=name;a.click();
-};
-$('restore').onclick=()=>$('file').click();
-$('file').onchange=async()=>{
-  const f=$('file').files[0];if(!f)return;
-  try{
-    const str=v=>typeof v==='string'?v:'';
-    const list=JSON.parse(await f.text()).filter(d=>d&&str(d.id)&&str(d.name)).map(d=>({id:d.id,name:d.name,type:str(d.type)||'Other',rating:Math.min(5,Math.max(0,Math.round(d.rating)||0)),notes:str(d.notes),place:str(d.place),price:str(d.price),again:!!d.again,photo:str(d.photo).startsWith('data:image/')?d.photo:'',added:Number(d.added)||Date.now()}));
-    if(!list.length)throw 0;
-    await put(list);await load();
-    $('msg').textContent='Restored '+list.length+' from your backup.';
-  }catch(x){$('msg').textContent='That file isn’t a drinks backup.'}
-  $('file').value='';
-};
-
-const req=indexedDB.open('my-drinks-cabinet',1);
-req.onupgradeneeded=()=>req.result.createObjectStore('drinks',{keyPath:'id'});
-req.onsuccess=async()=>{db=req.result;await load();$('add').disabled=false};
-req.onerror=()=>{$('count').textContent='Couldn’t open storage. Turn off private browsing and reopen.'};
-navigator.storage?.persist?.();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script>
-<link rel="stylesheet" href="deco.css">
+<script src="catalog.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,169 @@
+const $=i=>document.getElementById(i);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const btn=(text,fn,c)=>{const b=el('button',c,text);b.type='button';b.onclick=fn;return b};
+const CUSTOM='Something else…';
+let db=null,drinks=[],filter='All',editing=null,rating=0,mode='types',mcat='Whisky';
+
+/* Drinks saved by earlier versions have only a name and a category. Work out type and brand from the name. */
+const RENAMED={'Cider':'Cider & ginger beer','Other spirit':'Other','London dry':'London dry'};
+function upgrade(d){
+  if(d.brand!==undefined)return d;
+  let type=RENAMED[d.type]||d.type,brand='',style='',name=d.name||'';
+  if(!CATALOG[type])type='Other';
+  const low=name.toLowerCase();
+  const hit=CATALOG[type].brands.find(([b])=>low===b.toLowerCase()||low.startsWith(b.toLowerCase()+' '));
+  const st=CATALOG[type].types.find(t=>t.toLowerCase()===low);
+  if(hit){brand=hit[0];style=hit[1]||'';name=name.slice(brand.length).trim()}
+  else if(st){style=st;name=''}
+  return {...d,type,brand,style,name};
+}
+const title=d=>[d.brand,d.name].filter(Boolean).join(' ')||d.style||d.type;
+const sub=d=>[d.style&&d.style!==title(d)?d.style:'',d.type].filter(Boolean).join(' · ');
+
+function render(){
+  const cats=['All',...Object.keys(CATALOG).filter(c=>drinks.some(d=>d.type===c))];
+  if(!cats.includes(filter))filter='All';
+  $('chips').replaceChildren(...(cats.length>2?cats:[]).map(c=>{const b=btn(c,()=>{filter=c;render()});b.setAttribute('aria-pressed',c===filter);return b}));
+  const q=$('q').value.trim().toLowerCase(),s=$('sort').value;
+  const key=d=>s==='brand'?d.brand||title(d):d.style||d.type;
+  const show=drinks.filter(d=>(filter==='All'||d.type===filter)&&[d.brand,d.name,d.style,d.type,d.notes,d.place].join(' ').toLowerCase().includes(q))
+    .sort((a,b)=>s==='rating'?b.rating-a.rating||b.added-a.added:s==='new'?b.added-a.added:key(a).localeCompare(key(b)));
+  $('count').textContent=drinks.length+(drinks.length===1?' drink':' drinks');
+  $('list').replaceChildren(...show.map(d=>{
+    const b=btn(null,()=>openForm(d),'card');
+    let pic;if(d.photo){pic=el('img');pic.src=d.photo;pic.alt=''}else pic=el('span','ph',title(d)[0].toUpperCase());
+    const t=el('span','info');
+    t.append(el('strong','',title(d)),el('span','meta',sub(d)));
+    const r=el('span','stars',d.rating?'★'.repeat(d.rating)+'☆'.repeat(5-d.rating):'Not rated');
+    const extra=el('span','extra');extra.append(r,el('span','meta',[d.price,d.place,d.again?'':'Not again'].filter(Boolean).join(' · ')));
+    t.append(extra);if(d.notes)t.append(el('span','notes',d.notes));
+    b.append(pic,t);return b}));
+  if(!show.length){const e=el('div','empty');e.append(el('p','',drinks.length?'Nothing matches that search.':'Your cabinet is empty.'));if(!drinks.length)e.append(el('p','meta','Browse the menu and tap a favourite to start.'));$('list').append(e)}
+}
+
+/* menu */
+function renderMenu(){
+  const q=$('mq').value.trim().toLowerCase();
+  for(const b of $('mode').children)b.setAttribute('aria-pressed',b.dataset.mode===mode);
+  const cats=Object.keys(CATALOG).filter(c=>mode==='types'||CATALOG[c].brands.length);
+  if(!cats.includes(mcat))mcat=cats[0];
+  $('mcats').hidden=!!q;
+  $('mcats').replaceChildren(...cats.map(c=>{const b=btn(c,()=>{mcat=c;renderMenu();$('menu').scrollTop=0});b.setAttribute('aria-pressed',c===mcat);return b}));
+  const rows=[];
+  for(const c of q?cats:[mcat]){
+    const all=mode==='types'?CATALOG[c].types.map(t=>[t]):CATALOG[c].brands;
+    const hits=all.filter(([n,t])=>(n+' '+(t||'')+' '+c).toLowerCase().includes(q));
+    if(!hits.length)continue;
+    rows.push(el('h3','',c));
+    const grid=el('div','grid');
+    for(const [n,t] of hits){
+      const mine=drinks.some(d=>d.type===c&&(mode==='types'?d.style:d.brand)===n);
+      grid.append(btn((mine?'✓ ':'')+n,()=>{$('menu').close();openForm(null,mode==='types'?{type:c,style:n}:{type:c,brand:n,style:t||''})}));
+    }
+    rows.push(grid);
+  }
+  if(!rows.length)rows.push(el('p','empty','No match under '+(mode==='types'?'Types':'Brands')+'. Try the other tab, or add it yourself.'));
+  $('items').replaceChildren(...rows);
+}
+
+/* form */
+function fillStyles(value){
+  const list=CATALOG[$('cat').value].types,known=!value||list.includes(value);
+  $('style').replaceChildren(new Option('Not sure',''),...list.map(t=>new Option(t,t)),new Option(CUSTOM,CUSTOM));
+  $('style').value=known?value||'':CUSTOM;
+  $('custom').hidden=known;$('custom').value=known?'':value;
+}
+function suggest(){
+  const q=$('brand').value.trim().toLowerCase(),cat=CATALOG[$('cat').value];
+  const exact=cat.brands.some(([b])=>b.toLowerCase()===q);
+  const hits=q&&!exact?cat.brands.filter(([b])=>b.toLowerCase().includes(q)).slice(0,6):[];
+  $('sugs').replaceChildren(...hits.map(([b,t])=>btn(b,()=>{$('brand').value=b;if(t&&!$('style').value)fillStyles(t);suggest()})));
+}
+function setRating(n){rating=n;$('rate').replaceChildren(...[1,2,3,4,5].map(i=>{const b=btn(i<=n?'★':'☆',e=>{e.preventDefault();setRating(i)});b.setAttribute('aria-label',i+' stars');return b}))}
+function openForm(d,preset){
+  editing=d||null;const v=d||preset||{};
+  $('f').reset();$('err').textContent='';
+  $('ft').textContent=d?'Edit drink':'Add a drink';
+  $('cat').value=CATALOG[v.type]?v.type:'Beer';
+  fillStyles(v.style);
+  for(const k of['brand','name','notes','place','price'])$(k).value=v[k]||'';
+  if(d)$('again').checked=!!d.again;
+  setRating(v.rating||0);suggest();
+  $('prev').hidden=!v.photo;if(v.photo)$('prev').src=v.photo;
+  $('del').hidden=!d;$('del').textContent='Delete';
+  $('dlg').showModal();$('dlg').scrollTop=0;
+}
+async function shrink(file){
+  const bmp=await createImageBitmap(file),k=Math.min(1,1000/Math.max(bmp.width,bmp.height));
+  const c=el('canvas');c.width=bmp.width*k;c.height=bmp.height*k;
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',.82);
+}
+
+/* storage */
+const tx=(m,fn)=>new Promise((ok,no)=>{const t=db.transaction('drinks',m),r=fn(t.objectStore('drinks'));t.oncomplete=()=>ok(r?.result);t.onerror=t.onabort=()=>no(t.error)});
+const put=list=>tx('readwrite',o=>{for(const d of list)o.put(d)});
+async function load(){drinks=(await tx('readonly',o=>o.getAll())).map(upgrade);render()}
+
+$('cat').append(...Object.keys(CATALOG).map(c=>new Option(c,c)));
+$('cat').onchange=()=>{fillStyles('');suggest()};
+$('style').onchange=()=>{$('custom').hidden=$('style').value!==CUSTOM;if(!$('custom').hidden)$('custom').focus()};
+$('brand').oninput=suggest;
+$('photo').onchange=()=>{const f=$('photo').files[0];if(f){$('prev').src=URL.createObjectURL(f);$('prev').hidden=false}};
+$('add').onclick=()=>openForm();
+$('cancel').onclick=()=>$('dlg').close();
+$('browse').onclick=()=>{$('mq').value='';renderMenu();$('menu').showModal();$('menu').scrollTop=0;$('close').focus()};
+$('close').onclick=()=>$('menu').close();
+for(const b of $('mode').children)b.onclick=()=>{mode=b.dataset.mode;renderMenu()};
+$('mq').oninput=renderMenu;$('q').oninput=render;$('sort').onchange=render;
+function look(n){
+  document.documentElement.dataset.look=n;
+  try{localStorage.setItem('drinks-look',n)}catch(e){}
+  for(const b of $('looks').children)b.setAttribute('aria-pressed',b.dataset.look===n);
+}
+for(const b of $('looks').children)b.onclick=()=>look(b.dataset.look);
+look(document.documentElement.dataset.look);
+
+$('f').onsubmit=async e=>{
+  e.preventDefault();
+  const style=$('style').value===CUSTOM?$('custom').value.trim():$('style').value;
+  const brand=$('brand').value.trim(),name=$('name').value.trim();
+  if(!style&&!brand&&!name){$('err').textContent='Choose a type or enter a brand first.';$('err').scrollIntoView({block:'center'});return}
+  $('save').disabled=true;
+  const old=editing,id=old?.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  try{
+    const f=$('photo').files[0],photo=f?await shrink(f):old?.photo||'';
+    await put([{id,type:$('cat').value,style,brand,name,rating,notes:$('notes').value.trim(),place:$('place').value.trim(),price:$('price').value.trim(),again:$('again').checked,photo,added:old?.added||Date.now()}]);
+    await load();$('dlg').close();
+  }catch(x){$('err').textContent='That didn’t save. Your phone may be low on space. Try again.'}
+  $('save').disabled=false;
+};
+$('del').onclick=async()=>{
+  if($('del').textContent==='Delete'){$('del').textContent='Tap again to delete';return}
+  try{await tx('readwrite',o=>o.delete(editing.id));await load();$('dlg').close()}
+  catch(x){$('err').textContent='That didn’t delete. Try again.'}
+};
+$('backup').onclick=async()=>{
+  const n='drinks-backup-'+new Date().toLocaleDateString('en-CA')+'.json';
+  const file=new File([JSON.stringify(drinks)],n,{type:'application/json'});
+  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(x){if(x.name==='AbortError')return}}
+  const a=el('a');a.href=URL.createObjectURL(file);a.download=n;a.click();
+};
+$('restore').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+  const f=$('file').files[0];if(!f)return;
+  try{
+    const str=v=>typeof v==='string'?v:'';
+    const list=JSON.parse(await f.text()).filter(d=>d&&str(d.id)).map(d=>({id:d.id,name:str(d.name),type:str(d.type)||'Other',...(typeof d.brand==='string'?{brand:d.brand,style:str(d.style)}:{}),rating:Math.min(5,Math.max(0,Math.round(d.rating)||0)),notes:str(d.notes),place:str(d.place),price:str(d.price),again:!!d.again,photo:str(d.photo).startsWith('data:image/')?d.photo:'',added:Number(d.added)||Date.now()})).map(upgrade);
+    if(!list.length)throw 0;
+    await put(list);await load();$('msg').textContent='Restored '+list.length+' from your backup.';
+  }catch(x){$('msg').textContent='That file isn’t a drinks backup.'}
+  $('file').value='';
+};
+
+const req=indexedDB.open('my-drinks-cabinet',1);
+req.onupgradeneeded=()=>req.result.createObjectStore('drinks',{keyPath:'id'});
+req.onsuccess=async()=>{db=req.result;await load();$('add').disabled=false};
+req.onerror=()=>{$('count').textContent='Couldn’t open storage. Turn off private browsing and reopen.'};
+navigator.storage?.persist?.();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
