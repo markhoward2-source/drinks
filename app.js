@@ -33,11 +33,11 @@ function render(){
   $('list').replaceChildren(...show.map(d=>{
     const b=btn(null,()=>openForm(d),'card');
     let pic;if(d.photo){pic=el('img');pic.src=d.photo;pic.alt=''}else pic=el('span','ph',title(d)[0].toUpperCase());
-    const t=el('span','info');
-    t.append(el('strong','',title(d)),el('span','meta',sub(d)));
-    const r=el('span','stars',d.rating?'★'.repeat(d.rating)+'☆'.repeat(5-d.rating):'Not rated');
-    const extra=el('span','extra');extra.append(r,el('span','meta',[d.price,d.place,d.again?'':'Not again'].filter(Boolean).join(' · ')));
-    t.append(extra);if(words(d).length)t.append(el('span','notes tags',words(d).join(', ')));if(d.notes)t.append(el('span','notes',d.notes));
+    const t=el('span','info'),top=el('span','row'),bottom=el('span','row');
+    const r=el('span','stars',d.rating?'★'.repeat(d.rating):'');if(d.rating)r.setAttribute('aria-label',d.rating+' stars');
+    top.append(el('strong','',title(d)),r);
+    bottom.append(el('span','meta',[sub(d),...words(d),d.again?'':'Not again'].filter(Boolean).join(' · ')),el('span','meta price',d.price||''));
+    t.append(top,bottom);
     b.append(pic,t);return b}));
   if(!show.length){const e=el('div','empty');e.append(el('p','',drinks.length?'Nothing matches that search.':'Your cabinet is empty.'));if(!drinks.length)e.append(el('p','meta','Browse the menu and tap a favourite to start.'));$('list').append(e)}
 }
