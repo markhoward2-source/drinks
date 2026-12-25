@@ -1,4 +1,4 @@
-const CACHE='drinks-v7';
+const CACHE='drinks-v8';
 const FILES=["./", "index.html", "app.js", "catalog.js", "tasting.js", "deco.css", "manifest.webmanifest", "deco-180.png", "deco-192.png", "deco-512.png", "limelight-latin-400.woff2", "jost-latin-400.woff2", "jost-latin-600.woff2"];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))))});
 self.addEventListener('fetch',e=>{

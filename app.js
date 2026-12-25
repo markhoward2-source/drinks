@@ -2,6 +2,14 @@ const $=i=>document.getElementById(i);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const btn=(text,fn,c)=>{const b=el('button',c,text);b.type='button';b.onclick=fn;return b};
 const CUSTOM='Something else…';
+/* The Gatsby Scale. Saved as 1-5, so earlier star ratings carry straight over. */
+const SCALE=[null,
+  ['Valley of Ashes','Never again','<path d="M4 18h16M6 18l4-6 3 4 2-3 3 5"/><path d="M9 8h.01M13 6h.01M16 9h.01"/>'],
+  ['East Egg','All pedigree, no charm','<path d="M12 4c3.500 0 6 5.500 6 9.500a6 6 0 0 1-12 0C6 9.500 8.500 4 12 4z"/>'],
+  ['West Egg','Fun, a bit flashy','<path d="M12 6c2.800 0 4.800 4.500 4.800 7.600a4.800 4.800 0 0 1-9.600 0C7.200 10.500 9.200 6 12 6z"/><path d="M12 1v2M4 5l2 2M20 5l-2 2M2 13h2M20 13h2"/>'],
+  ['The Party','I’d serve it to guests','<path d="M5 7h14c0 4-3 6-7 6S5 11 5 7zM12 13v7M8 20h8"/><path d="M8 3h.01M12 2h.01M16 3h.01"/>'],
+  ['The Green Light','The one I keep reaching for','<circle cx="12" cy="12" r="4.500" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M20 4l-3 3M7 17l-3 3"/>']];
+const badge=n=>{const s=el('span','badge r'+n);s.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+SCALE[n][2]+'</svg>';return s};
 let db=null,drinks=[],filter='All',editing=null,rating=0,mode='types',mcat='Whisky',picked={};
 const words=d=>Object.values(d.tags||{}).flat();
 
@@ -34,8 +42,8 @@ function render(){
     const b=btn(null,()=>openForm(d),'card');
     let pic;if(d.photo){pic=el('img');pic.src=d.photo;pic.alt=''}else pic=el('span','ph',title(d)[0].toUpperCase());
     const t=el('span','info'),top=el('span','row'),bottom=el('span','row');
-    const r=el('span','stars',d.rating?'★'.repeat(d.rating):'');if(d.rating)r.setAttribute('aria-label',d.rating+' stars');
-    top.append(el('strong','',title(d)),r);
+    top.append(el('strong','',title(d)));
+    if(SCALE[d.rating]){const r=el('span','rank r'+d.rating);r.append(badge(d.rating),el('span','',SCALE[d.rating][0]));top.append(r)}
     bottom.append(el('span','meta',[sub(d),...words(d),d.again?'':'Not again'].filter(Boolean).join(' · ')),el('span','meta price',d.price||''));
     t.append(top,bottom);
     b.append(pic,t);return b}));
@@ -92,7 +100,12 @@ function suggest(){
   const hits=q&&!exact?cat.brands.filter(([b])=>b.toLowerCase().includes(q)).slice(0,6):[];
   $('sugs').replaceChildren(...hits.map(([b,t])=>btn(b,()=>{$('brand').value=b;if(t&&!$('style').value)fillStyles(t);suggest()})));
 }
-function setRating(n){rating=n;$('rate').replaceChildren(...[1,2,3,4,5].map(i=>{const b=btn(i<=n?'★':'☆',e=>{e.preventDefault();setRating(i)});b.setAttribute('aria-label',i+' stars');return b}))}
+function setRating(n){
+  rating=n;
+  $('rate').replaceChildren(...[5,4,3,2,1].map(i=>{
+    const b=btn(null,e=>{e.preventDefault();setRating(rating===i?0:i)},'level r'+i),t=el('span');
+    t.append(el('strong','',SCALE[i][0]),el('span','meta',SCALE[i][1]));b.append(badge(i),t);b.setAttribute('aria-pressed',rating===i);return b}));
+}
 function openForm(d,preset){
   editing=d||null;const v=d||preset||{};
   $('f').reset();$('err').textContent='';

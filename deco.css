@@ -37,7 +37,6 @@ button{padding:8px 14px;cursor:pointer}
 .row>:last-child{flex:none}
 .info strong{font-size:17px;font-weight:600;line-height:1.3}
 .meta{color:var(--dim);font-size:14px}
-.stars{color:var(--gold);font-size:14px;letter-spacing:1px}
 .empty{text-align:center;padding:30px 10px}
 .empty p{margin:4px 0}
 footer{margin-top:34px;text-align:center}
@@ -57,8 +56,6 @@ form{display:flex;flex-direction:column;gap:12px}
 form .head{margin-bottom:-6px}
 label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--dim);min-width:0}
 .two{display:grid;grid-template-columns:2fr 1fr;gap:8px}
-#rate{display:flex}
-#rate button{border:0;background:none;font-size:34px;color:var(--gold);padding:0 7px}
 .check{flex-direction:row;align-items:center;gap:10px;font-size:16px;color:var(--ink)}
 .check input{width:22px;min-height:22px;height:22px}
 #prev{max-height:180px;max-width:100%;align-self:flex-start}
@@ -77,3 +74,20 @@ details[open] summary::after{content:"▴"}
 .val{margin-left:auto;text-align:right;color:var(--dim);font-weight:400;font-size:15px}
 details .chips.wrap{padding:4px 10px 10px}
 details input{width:calc(100% - 20px);margin:0 10px 10px;background:var(--bg)}
+/* the Gatsby Scale */
+.field{font-size:14px;font-weight:600;color:var(--dim)}
+#rate{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+.level{display:flex;align-items:center;gap:12px;text-align:left;width:100%}
+.level>span:last-child{display:flex;flex-direction:column;line-height:1.25}
+.level strong{font-size:16px}
+.level .meta{font-weight:400}
+.level[aria-pressed=true]{background:var(--card);color:var(--ink);border:2px solid var(--gold)}
+.badge{display:inline-flex;flex:none;width:30px;height:30px;color:var(--gold)}
+.badge svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.600;stroke-linecap:round;stroke-linejoin:round}
+.r1{--tone:#9a958a}.r5{--tone:#4fd68a}
+:root[data-look=ivory] .r1{--tone:#6b665c}
+:root[data-look=ivory] .r5{--tone:#0f7a45}
+.badge.r1,.badge.r5,.rank.r1,.rank.r5{color:var(--tone)}
+.badge.r5 svg{filter:drop-shadow(0 0 3px currentColor)}
+.rank{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--gold)}
+.rank .badge{width:16px;height:16px;align-self:center}
