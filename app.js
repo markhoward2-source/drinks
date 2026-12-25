@@ -10,7 +10,7 @@ const SCALE=[null,
   ['Old Sport','A trusty favourite of mine','<path d="M5 7h14c0 4-3 6-7 6S5 11 5 7zM12 13v7M8 20h8"/><path d="M8 3h.01M12 2h.01M16 3h.01"/>'],
   ['The Green Light','The one I keep reaching for','<circle cx="12" cy="12" r="4.500" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M20 4l-3 3M7 17l-3 3"/>']];
 const badge=n=>{const s=el('span','badge r'+n);s.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+SCALE[n][2]+'</svg>';return s};
-let db=null,drinks=[],filter='All',editing=null,rating=0,mode='types',mcat='Whisky',picked={};
+let db=null,drinks=[],filter='All',editing=null,rating=0,mode='types',mcat='Whisky',picked={},formNo=0;
 const words=d=>Object.values(d.tags||{}).flat();
 
 /* Drinks saved by earlier versions have only a name and a category. Work out type and brand from the name. */
@@ -120,7 +120,7 @@ function setRating(n){
     t.append(el('strong','',SCALE[i][0]),el('span','meta',SCALE[i][1]));b.append(badge(i),t);b.setAttribute('aria-pressed',rating===i);return b}));
 }
 function openForm(d,preset){
-  editing=d||null;const v=d||preset||{};
+  editing=d||null;formNo++;$('linkmsg').textContent='';$('fill').disabled=false;const v=d||preset||{};
   $('f').reset();$('err').textContent='';
   $('ft').textContent=d?'Edit drink':'Add a drink';
   $('cat').value=CATALOG[v.type]?v.type:'Beer';
