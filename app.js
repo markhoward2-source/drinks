@@ -39,7 +39,7 @@ function render(){
     .sort((a,b)=>s==='rating'?b.rating-a.rating||b.added-a.added:s==='new'?b.added-a.added:key(a).localeCompare(key(b)));
   $('count').textContent=drinks.length+(drinks.length===1?' drink':' drinks');
   $('list').replaceChildren(...show.map(d=>{
-    const b=btn(null,()=>openForm(d),'card');
+    const b=btn(null,()=>openForm(d),d.rating===5?'card top':'card');
     let pic;if(d.photo){pic=el('img');pic.src=d.photo;pic.alt=''}else pic=el('span','ph',title(d)[0].toUpperCase());
     const t=el('span','info'),top=el('span','row'),bottom=el('span','row');
     top.append(el('strong','',title(d)));

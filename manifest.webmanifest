@@ -8,25 +8,25 @@
  "theme_color": "#0d0f12",
  "icons": [
   {
-   "src": "deco-192.png",
+   "src": "lantern-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "deco-192.png",
+   "src": "lantern-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "maskable"
   },
   {
-   "src": "deco-512.png",
+   "src": "lantern-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "deco-512.png",
+   "src": "lantern-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"

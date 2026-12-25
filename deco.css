@@ -91,3 +91,16 @@ details input{width:calc(100% - 20px);margin:0 10px 10px;background:var(--bg)}
 .badge.r5 svg{filter:drop-shadow(0 0 3px currentColor)}
 .rank{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--gold)}
 .rank .badge{width:16px;height:16px;align-self:center}
+/* green light accents */
+:root{--glow:#4fd68a}
+:root[data-look=ivory]{--glow:#0f7a45}
+.fan{position:relative}
+.fan::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--glow);box-shadow:0 0 8px 3px var(--glow),0 0 26px 10px color-mix(in srgb,var(--glow) 45%,transparent);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.fan::after{animation:none}}
+#add{box-shadow:0 0 0 1px var(--glow),0 0 16px color-mix(in srgb,var(--glow) 60%,transparent)}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--glow);box-shadow:0 0 12px color-mix(in srgb,var(--glow) 55%,transparent)}
+.card.top{border-color:var(--glow);box-shadow:0 0 12px color-mix(in srgb,var(--glow) 40%,transparent)}
+.card.top .ph,.card.top img{border-color:var(--glow)}
+.card.top .ph{color:var(--glow);text-shadow:0 0 8px var(--glow)}
+.level.r5[aria-pressed=true]{border-color:var(--glow);box-shadow:0 0 14px color-mix(in srgb,var(--glow) 55%,transparent)}
