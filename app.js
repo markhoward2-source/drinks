@@ -2,7 +2,8 @@ const $=i=>document.getElementById(i);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const btn=(text,fn,c)=>{const b=el('button',c,text);b.type='button';b.onclick=fn;return b};
 const CUSTOM='Something else…';
-let db=null,drinks=[],filter='All',editing=null,rating=0,mode='types',mcat='Whisky';
+let db=null,drinks=[],filter='All',editing=null,rating=0,mode='types',mcat='Whisky',picked={};
+const words=d=>Object.values(d.tags||{}).flat();
 
 /* Drinks saved by earlier versions have only a name and a category. Work out type and brand from the name. */
 const RENAMED={'Cider':'Cider & ginger beer','Other spirit':'Other','London dry':'London dry'};
@@ -26,7 +27,7 @@ function render(){
   $('chips').replaceChildren(...(cats.length>2?cats:[]).map(c=>{const b=btn(c,()=>{filter=c;render()});b.setAttribute('aria-pressed',c===filter);return b}));
   const q=$('q').value.trim().toLowerCase(),s=$('sort').value;
   const key=d=>s==='brand'?d.brand||title(d):d.style||d.type;
-  const show=drinks.filter(d=>(filter==='All'||d.type===filter)&&[d.brand,d.name,d.style,d.type,d.notes,d.place].join(' ').toLowerCase().includes(q))
+  const show=drinks.filter(d=>(filter==='All'||d.type===filter)&&[d.brand,d.name,d.style,d.type,d.notes,d.place,...words(d)].join(' ').toLowerCase().includes(q))
     .sort((a,b)=>s==='rating'?b.rating-a.rating||b.added-a.added:s==='new'?b.added-a.added:key(a).localeCompare(key(b)));
   $('count').textContent=drinks.length+(drinks.length===1?' drink':' drinks');
   $('list').replaceChildren(...show.map(d=>{
@@ -36,7 +37,7 @@ function render(){
     t.append(el('strong','',title(d)),el('span','meta',sub(d)));
     const r=el('span','stars',d.rating?'★'.repeat(d.rating)+'☆'.repeat(5-d.rating):'Not rated');
     const extra=el('span','extra');extra.append(r,el('span','meta',[d.price,d.place,d.again?'':'Not again'].filter(Boolean).join(' · ')));
-    t.append(extra);if(d.notes)t.append(el('span','notes',d.notes));
+    t.append(extra);if(words(d).length)t.append(el('span','notes tags',words(d).join(', ')));if(d.notes)t.append(el('span','notes',d.notes));
     b.append(pic,t);return b}));
   if(!show.length){const e=el('div','empty');e.append(el('p','',drinks.length?'Nothing matches that search.':'Your cabinet is empty.'));if(!drinks.length)e.append(el('p','meta','Browse the menu and tap a favourite to start.'));$('list').append(e)}
 }
@@ -67,6 +68,18 @@ function renderMenu(){
 }
 
 /* form */
+function fillTasting(){
+  $('tasting').replaceChildren(...TASTING[$('cat').value].map(([head,list])=>{
+    const chosen=picked[head]||(picked[head]=[]);
+    const box=el('details'),top=el('summary'),val=el('span','val'),chips=el('div','chips wrap');
+    const show=()=>val.textContent=chosen.join(', ')||'Choose';
+    const chip=w=>{const b=btn(w,()=>{const i=chosen.indexOf(w);i<0?chosen.push(w):chosen.splice(i,1);b.setAttribute('aria-pressed',i<0);show()});b.setAttribute('aria-pressed',chosen.includes(w));return b};
+    chips.append(...[...new Set([...list,...chosen])].map(chip));
+    const own=el('input');own.placeholder='Add your own word';own.maxLength=30;own.setAttribute('aria-label','Your own '+head.toLowerCase()+' word');
+    const addOwn=()=>{const w=own.value.trim();own.value='';if(!w||chosen.includes(w))return;const old=[...chips.children].find(b=>b.textContent.toLowerCase()===w.toLowerCase());if(old){if(old.getAttribute('aria-pressed')!=='true')old.click()}else{chosen.push(w);chips.append(chip(w));show()}};
+    own.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addOwn()}};own.onchange=addOwn;
+    top.append(el('span','',head),val);show();box.append(top,chips,own);return box}));
+}
 function fillStyles(value){
   const list=CATALOG[$('cat').value].types,known=!value||list.includes(value);
   $('style').replaceChildren(new Option('Not sure',''),...list.map(t=>new Option(t,t)),new Option(CUSTOM,CUSTOM));
@@ -88,7 +101,7 @@ function openForm(d,preset){
   fillStyles(v.style);
   for(const k of['brand','name','notes','place','price'])$(k).value=v[k]||'';
   if(d)$('again').checked=!!d.again;
-  setRating(v.rating||0);suggest();
+  setRating(v.rating||0);suggest();picked=Object.fromEntries(Object.entries(v.tags||{}).map(([k,a])=>[k,[...a]]));fillTasting();
   $('prev').hidden=!v.photo;if(v.photo)$('prev').src=v.photo;
   $('del').hidden=!d;$('del').textContent='Delete';
   $('dlg').showModal();$('dlg').scrollTop=0;
@@ -106,7 +119,7 @@ const put=list=>tx('readwrite',o=>{for(const d of list)o.put(d)});
 async function load(){drinks=(await tx('readonly',o=>o.getAll())).map(upgrade);render()}
 
 $('cat').append(...Object.keys(CATALOG).map(c=>new Option(c,c)));
-$('cat').onchange=()=>{fillStyles('');suggest()};
+$('cat').onchange=()=>{fillStyles('');suggest();picked={};fillTasting()};
 $('style').onchange=()=>{$('custom').hidden=$('style').value!==CUSTOM;if(!$('custom').hidden)$('custom').focus()};
 $('brand').oninput=suggest;
 $('photo').onchange=()=>{const f=$('photo').files[0];if(f){$('prev').src=URL.createObjectURL(f);$('prev').hidden=false}};
@@ -133,7 +146,7 @@ $('f').onsubmit=async e=>{
   const old=editing,id=old?.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   try{
     const f=$('photo').files[0],photo=f?await shrink(f):old?.photo||'';
-    await put([{id,type:$('cat').value,style,brand,name,rating,notes:$('notes').value.trim(),place:$('place').value.trim(),price:$('price').value.trim(),again:$('again').checked,photo,added:old?.added||Date.now()}]);
+    await put([{id,type:$('cat').value,style,brand,name,rating,tags:Object.fromEntries(TASTING[$('cat').value].map(([h])=>[h,picked[h]||[]])),notes:$('notes').value.trim(),place:$('place').value.trim(),price:$('price').value.trim(),again:$('again').checked,photo,added:old?.added||Date.now()}]);
     await load();$('dlg').close();
   }catch(x){$('err').textContent='That didn’t save. Your phone may be low on space. Try again.'}
   $('save').disabled=false;
@@ -154,7 +167,7 @@ $('file').onchange=async()=>{
   const f=$('file').files[0];if(!f)return;
   try{
     const str=v=>typeof v==='string'?v:'';
-    const list=JSON.parse(await f.text()).filter(d=>d&&str(d.id)).map(d=>({id:d.id,name:str(d.name),type:str(d.type)||'Other',...(typeof d.brand==='string'?{brand:d.brand,style:str(d.style)}:{}),rating:Math.min(5,Math.max(0,Math.round(d.rating)||0)),notes:str(d.notes),place:str(d.place),price:str(d.price),again:!!d.again,photo:str(d.photo).startsWith('data:image/')?d.photo:'',added:Number(d.added)||Date.now()})).map(upgrade);
+    const list=JSON.parse(await f.text()).filter(d=>d&&str(d.id)).map(d=>({id:d.id,name:str(d.name),type:str(d.type)||'Other',...(typeof d.brand==='string'?{brand:d.brand,style:str(d.style)}:{}),rating:Math.min(5,Math.max(0,Math.round(d.rating)||0)),notes:str(d.notes),place:str(d.place),price:str(d.price),again:!!d.again,tags:Object.fromEntries(Object.entries(d.tags&&typeof d.tags==='object'?d.tags:{}).filter(([,a])=>Array.isArray(a)).map(([k,a])=>[k,a.filter(w=>typeof w==='string')])),photo:str(d.photo).startsWith('data:image/')?d.photo:'',added:Number(d.added)||Date.now()})).map(upgrade);
     if(!list.length)throw 0;
     await put(list);await load();$('msg').textContent='Restored '+list.length+' from your backup.';
   }catch(x){$('msg').textContent='That file isn’t a drinks backup.'}
