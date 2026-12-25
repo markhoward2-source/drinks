@@ -44,7 +44,7 @@ function render(){
     const t=el('span','info'),top=el('span','row'),bottom=el('span','row');
     top.append(el('strong','',title(d)));
     if(SCALE[d.rating]){const r=el('span','rank r'+d.rating);r.append(badge(d.rating),el('span','',SCALE[d.rating][0]));top.append(r)}
-    bottom.append(el('span','meta',[sub(d),...words(d),d.again?'':'Not again'].filter(Boolean).join(' · ')),el('span','meta price',d.price||''));
+    bottom.append(el('span','meta',[sub(d),d.again?'':'Not again'].filter(Boolean).join(' · ')),el('span','meta price',d.price||''));
     t.append(top,bottom);
     b.append(pic,t);return b}));
   if(!show.length){const e=el('div','empty');e.append(el('p','',drinks.length?'Nothing matches that search.':'Your cabinet is empty.'));if(!drinks.length)e.append(el('p','meta','Browse the menu and tap a favourite to start.'));$('list').append(e)}
