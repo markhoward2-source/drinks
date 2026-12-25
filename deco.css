@@ -104,11 +104,3 @@ input:focus,select:focus,textarea:focus{outline:1px solid var(--glow);box-shadow
 .card.top .ph,.card.top img{border-color:var(--glow)}
 .card.top .ph{color:var(--glow);text-shadow:0 0 8px var(--glow)}
 .level.r5[aria-pressed=true]{border-color:var(--glow);box-shadow:0 0 14px color-mix(in srgb,var(--glow) 55%,transparent)}
-/* link filling */
-#linkbox{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);padding:10px}
-#linkmsg{margin:0;font-size:15px;color:var(--dim)}
-#linkmsg:empty{display:none}
-#key{min-width:0}
-.seg #savekey{flex:none}
-#hand{display:flex;flex-direction:column;gap:6px}
-#hand[hidden]{display:none}
