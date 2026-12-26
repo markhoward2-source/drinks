@@ -256,3 +256,23 @@ details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 #rate button.cell.r5[aria-pressed=true]{background:var(--glow);border-color:var(--glow);box-shadow:0 0 12px color-mix(in srgb,var(--glow) 55%,transparent)}
 #rate button.cell[aria-pressed=true]::after{background:var(--on);border-color:var(--on);opacity:1}
 #ratenote{margin:8px 0 0;min-height:2.6em;font-size:13px;font-weight:400;color:var(--dim)}
+/* at home, the log */
+#house{margin-top:4px}
+#lognote,#phouse{margin:6px 0;font-size:13px;color:var(--dim);min-height:1.3em}
+#phouse{text-align:center}
+#lognote:empty,#phouse:empty{display:none}
+#list .home strong::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:.45em;background:var(--dim);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1l7 6h-2v8H9.500v-4h-3v4H3V7H1z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1l7 6h-2v8H9.500v-4h-3v4H3V7H1z'/%3E%3C/svg%3E") center/contain no-repeat}
+#phad[hidden]{display:none}
+/* almanac */
+#aopen{width:100%}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 4px}
+.stats div{border:1px solid var(--line);padding:12px 4px;text-align:center}
+.stats b{display:block;font:34px var(--display);color:var(--gold);line-height:1.1;font-variant-numeric:tabular-nums}
+.stats span{font-size:12px;color:var(--dim);line-height:1.2;display:block}
+.bar{display:grid;grid-template-columns:96px 1fr 22px;gap:8px;align-items:center;margin:7px 0;font-size:14px}
+.bar i{height:8px;background:var(--gold);transform-origin:left;transform:scaleX(var(--w))}
+.bar span:last-child{text-align:right;color:var(--dim)}
+.arow{display:flex;align-items:baseline;gap:8px;margin:8px 0}
+.arow .leader{flex:1;min-width:16px;border-bottom:1px dotted var(--line)}
+.arow span:last-child{color:var(--dim);font-size:13px;white-space:nowrap}
+#f .actions #share{font:600 13px var(--body);letter-spacing:.14em;text-transform:uppercase}

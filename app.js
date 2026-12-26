@@ -11,7 +11,19 @@ const SCALE=[null,
   ['The Green Light','The best there is','<circle cx="12" cy="12" r="4.500" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M20 4l-3 3M7 17l-3 3"/>']];
 /* How often I have it, saved as 1-3 (0 = not said) */
 const OFTEN=['','Rarely','Sometimes','Often'];
-const often=d=>d.want?'':OFTEN[d.freq]||'';
+/* Dates I had it. After a month of logging, how often is worked out from these. */
+const day=(t=new Date(Date.now()-4*36e5))=>t.toLocaleDateString('en-CA'); // a drink after midnight counts as last night
+const daysAgo=s=>Math.round((Date.parse(day())-Date.parse(s))/864e5);
+const lastHad=d=>d.log?.length?daysAgo(d.log.reduce((a,b)=>a>b?a:b)):null;
+const ago=n=>n<1?'today':n===1?'yesterday':n<14?n+' days ago':n<60?Math.round(n/7)+' weeks ago':Math.round(n/30)+' months ago';
+function logged(d){
+  const log=d.log||[];if(d.rating<2||log.length<3)return 0;
+  const span=Math.max(...log.map(daysAgo));if(span<30)return 0;
+  const perMonth=log.filter(x=>daysAgo(x)<60).length/(Math.min(60,span)/30);
+  return perMonth>=4?3:perMonth>=1.5?2:1;
+}
+const freqOf=d=>logged(d)||d.freq||0;
+const often=d=>d.want?'':OFTEN[freqOf(d)]||'';
 const badge=n=>{const s=el('span','badge r'+n);s.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+SCALE[n][2]+'</svg>';return s};
 let db=null,drinks=[],filter='All',editing=null,rating=0,freq=0,mode='brands',mcat='Whisky',picked={},shelf='had',want=false,wantLabel='Want to try';
 // remove any API key saved by the old auto-fill feature
@@ -45,9 +57,9 @@ function render(){
   const q=$('q').value.trim().toLowerCase(),s=$('sort').value;
   const key=d=>s==='brand'?d.brand||title(d):d.style||d.type;
   const show=onShelf.filter(d=>(filter==='All'||d.type===filter)&&[d.brand,d.name,d.style,d.type,d.notes,d.place,d.recipe,...words(d)].join(' ').toLowerCase().includes(q))
-    .sort((a,b)=>s==='rating'?b.rating-a.rating||(b.freq||0)-(a.freq||0)||b.added-a.added:s==='new'?b.added-a.added:key(a).localeCompare(key(b)));
+    .sort((a,b)=>s==='rating'?b.rating-a.rating||freqOf(b)-freqOf(a)||b.added-a.added:s==='new'?b.added-a.added:key(a).localeCompare(key(b)));
   const open=d=>()=>openForm(d),level=d=>d.want?'':SCALE[d.rating]?.[0]||'';
-  const tone=d=>!d.want&&d.rating===5?' top':'';
+  const tone=d=>(!d.want&&d.rating===5?' top':'')+(!d.want&&d.home?' home':'');
   if(document.documentElement.dataset.layout==='ledger'){
     $('list').replaceChildren(...Object.keys(CATALOG).flatMap(cat=>{
       const group=show.filter(d=>d.type===cat);if(!group.length)return [];
@@ -74,18 +86,48 @@ function setWant(w){
 const showRecipe=()=>$('recipebox').hidden=$('cat').value!=='Cocktail'&&!$('recipe').value;
 
 /* Tonight's Pour: a random pick from your top two levels */
-const favourites=()=>drinks.filter(d=>!d.want&&d.rating>=4);
+/* If anything is marked At home, Pour sticks to the house: favourites first */
+function favourites(){
+  const fav=drinks.filter(d=>!d.want&&d.rating>=4),house=drinks.filter(d=>!d.want&&d.home&&d.rating!==1);
+  if(!house.length)return fav;
+  const best=house.filter(d=>d.rating>=4);
+  return best.length?best:house;
+}
 let poured=null;
+/* rarely had, or not for a month: twice as likely */
+const overdue=d=>freqOf(d)===1||lastHad(d)>=30;
 function pour(){
   const all=favourites(),pool=all.length>1?all.filter(d=>d.id!==poured):all;
-  const bag=pool.flatMap(x=>x.freq===1?[x,x]:[x]);
+  const bag=pool.flatMap(x=>overdue(x)?[x,x]:[x]);
   const d=bag[Math.floor(Math.random()*bag.length)];
   poured=d?.id;
   $('pname').textContent=d?title(d):'Nothing to pour yet';
-  $('pmeta').textContent=d?[sub(d),SCALE[d.rating][0],often(d)].filter(Boolean).join(' · '):'Rate a drink '+SCALE[4][0]+' or '+SCALE[5][0]+' first.';
+  $('pmeta').textContent=d?[sub(d),SCALE[d.rating]?.[0],often(d)].filter(Boolean).join(' · '):'Rate a drink '+SCALE[4][0]+' or '+SCALE[5][0]+', or mark one At home.';
+  $('phouse').textContent=d?[d.home?'In the house':'',lastHad(d)===null?'':'Last had '+ago(lastHad(d))].filter(Boolean).join(' · '):'';
   $('precipe').textContent=d?d.recipe||d.notes||'':'';
   $('pagain').hidden=all.length<2;
+  $('phad').hidden=!d;if(d)markHad($('phad'),d);
   if(!$('pourbox').open)$('pourbox').showModal();
+  if(window.fillGlass)fillGlass(d?.type);
+}
+
+/* Had one tonight: tap to log, tap again to undo */
+const hadToday=d=>!!d.log?.includes(day());
+function markHad(b,d){
+  const on=d?hadToday(d):logNew;
+  b.textContent=on?'✓ Had one tonight':'Had one tonight';b.setAttribute('aria-pressed',on);
+}
+async function toggleHad(d){
+  const t=day();
+  d.log=hadToday(d)?d.log.filter(x=>x!==t):[...d.log||[],t];
+  await put([d]);render();
+}
+let home=false,logNew=false;
+function houseRow(){
+  $('athome').setAttribute('aria-pressed',home);$('athome').textContent=home?'✓ At home':'At home';
+  markHad($('hadone'),editing&&!editing.want?editing:null);
+  const d=editing,n=d?lastHad(d):null;
+  $('lognote').textContent=[n===null?'':'Last had '+ago(n),d&&logged({...d,rating})?'How often now comes from your log':''].filter(Boolean).join(' · ');
 }
 
 /* Backup nudge: counts new entries since the last backup */
@@ -191,7 +233,9 @@ function openForm(d,preset){
   fillStyles(v.style);
   for(const k of['brand','name','notes','place','price'])$(k).value=v[k]||'';
   $('recipe').value=v.recipe||'';showRecipe();setWant(d?!!d.want:shelf==='want');
-  setRating(v.rating||0,v.freq||0);$('sugs').replaceChildren();picked=Object.fromEntries(Object.entries(v.tags||{}).map(([k,a])=>[k,[...a]]));fillTasting();
+  home=!!v.home;logNew=false;
+  setRating(v.rating||0,d?freqOf(d):0);houseRow();
+  $('share').hidden=!d;$('sugs').replaceChildren();picked=Object.fromEntries(Object.entries(v.tags||{}).map(([k,a])=>[k,[...a]]));fillTasting();
   $('prev').hidden=!v.photo;if(v.photo)$('prev').src=v.photo;
   $('del').hidden=!d;$('del').textContent='Delete';
   $('dlg').showModal();$('dlg').scrollTop=0;
@@ -214,6 +258,10 @@ $('style').onchange=()=>{$('custom').hidden=$('style').value!==CUSTOM;if(!$('cus
 $('brand').oninput=typedBrand;
 $('photo').onchange=()=>{const f=$('photo').files[0];if(f){$('prev').src=URL.createObjectURL(f);$('prev').hidden=false}};
 $('add').onclick=()=>openForm();
+/* both apply straight away to a saved drink, and on Save for a new one */
+$('athome').onclick=async()=>{home=!home;if(editing&&!editing.want){editing.home=home;await put([editing]);render()}houseRow()};
+$('hadone').onclick=async()=>{if(editing&&!editing.want)await toggleHad(editing);else logNew=!logNew;houseRow()};
+$('phad').onclick=async()=>{const d=drinks.find(x=>x.id===poured);await toggleHad(d);markHad($('phad'),d)};
 $('cog').onclick=()=>{$('msg').textContent='';$('settings').showModal()};$('sclose').onclick=()=>$('settings').close();
 for(const b of $('shelf').children)b.onclick=()=>{shelf=b.dataset.shelf;filter='All';render()};
 for(const b of $('had').children)b.onclick=()=>setWant(b.dataset.want==='1');
@@ -253,7 +301,7 @@ $('f').onsubmit=async e=>{
   const old=editing,id=old?.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   try{
     const f=$('photo').files[0],photo=f?await shrink(f):old?.photo||'';
-    await put([{id,type:$('cat').value,style,brand,name,rating:want?0:rating,freq:want?0:freq,want,recipe:$('recipe').value.trim(),tags:Object.fromEntries(TASTING[$('cat').value].map(([h])=>[h,picked[h]||[]])),notes:$('notes').value.trim(),place:$('place').value.trim(),price:$('price').value.trim(),again:old?.again,photo,added:old?.added||Date.now()}]);
+    await put([{id,type:$('cat').value,style,brand,name,rating:want?0:rating,freq:want?0:freq,want,home:!want&&home,log:!want&&!old&&logNew?[day()]:old?.log||[],recipe:$('recipe').value.trim(),tags:Object.fromEntries(TASTING[$('cat').value].map(([h])=>[h,picked[h]||[]])),notes:$('notes').value.trim(),place:$('place').value.trim(),price:$('price').value.trim(),again:old?.again,photo,added:old?.added||Date.now()}]);
     if(!old)unsaved(unsaved()+1);
     shelf=want?'want':'had';await load();$('dlg').close();
   }catch(x){$('err').textContent='That didn’t save. Your phone may be low on space. Try again.'}
@@ -276,7 +324,7 @@ $('file').onchange=async()=>{
   const f=$('file').files[0];if(!f)return;
   try{
     const str=v=>typeof v==='string'?v:'';
-    const list=JSON.parse(await f.text()).filter(d=>d&&str(d.id)).map(d=>({id:d.id,name:str(d.name),type:str(d.type)||'Other',...(typeof d.brand==='string'?{brand:d.brand,style:str(d.style)}:{}),rating:Math.min(5,Math.max(0,Math.round(d.rating)||0)),freq:Math.min(3,Math.max(0,Math.round(d.freq)||0)),notes:str(d.notes),place:str(d.place),price:str(d.price),again:!!d.again,want:!!d.want,recipe:str(d.recipe),tags:Object.fromEntries(Object.entries(d.tags&&typeof d.tags==='object'?d.tags:{}).filter(([,a])=>Array.isArray(a)).map(([k,a])=>[k,a.filter(w=>typeof w==='string')])),photo:str(d.photo).startsWith('data:image/')?d.photo:'',added:Number(d.added)||Date.now()})).map(upgrade);
+    const list=JSON.parse(await f.text()).filter(d=>d&&str(d.id)).map(d=>({id:d.id,name:str(d.name),type:str(d.type)||'Other',...(typeof d.brand==='string'?{brand:d.brand,style:str(d.style)}:{}),rating:Math.min(5,Math.max(0,Math.round(d.rating)||0)),freq:Math.min(3,Math.max(0,Math.round(d.freq)||0)),notes:str(d.notes),place:str(d.place),price:str(d.price),again:!!d.again,home:!!d.home,log:(Array.isArray(d.log)?d.log:[]).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x)),want:!!d.want,recipe:str(d.recipe),tags:Object.fromEntries(Object.entries(d.tags&&typeof d.tags==='object'?d.tags:{}).filter(([,a])=>Array.isArray(a)).map(([k,a])=>[k,a.filter(w=>typeof w==='string')])),photo:str(d.photo).startsWith('data:image/')?d.photo:'',added:Number(d.added)||Date.now()})).map(upgrade);
     if(!list.length)throw 0;
     await put(list);unsaved(0);await load();$('msg').textContent='Restored '+list.length+' from your backup.';
   }catch(x){$('msg').textContent='That file isn’t a drinks backup.'}
