@@ -191,6 +191,7 @@ $('style').onchange=()=>{$('custom').hidden=$('style').value!==CUSTOM;if(!$('cus
 $('brand').oninput=typedBrand;
 $('photo').onchange=()=>{const f=$('photo').files[0];if(f){$('prev').src=URL.createObjectURL(f);$('prev').hidden=false}};
 $('add').onclick=()=>openForm();
+$('cog').onclick=()=>{$('msg').textContent='';$('settings').showModal()};$('sclose').onclick=()=>$('settings').close();
 for(const b of $('shelf').children)b.onclick=()=>{shelf=b.dataset.shelf;filter='All';render()};
 for(const b of $('had').children)b.onclick=()=>setWant(b.dataset.want==='1');
 $('pour').onclick=pour;$('pagain').onclick=pour;$('pclose').onclick=()=>$('pourbox').close();
