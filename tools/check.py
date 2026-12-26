@@ -56,6 +56,7 @@ with sync_playwright() as p:
         boxes=g.evaluate('''()=>{pour();const a=[$('glass').clientWidth||Math.round($('glass').getBoundingClientRect().width),parseInt(getComputedStyle($('glass')).height)];$('pourbox').close();
           stamp();const s=document.querySelector('.stamp');const b=[s.offsetWidth,s.offsetHeight];s.remove();return {pour:a,seal:b}}''')
         if g.evaluate("(()=>{pour();const p=art().pour,b=document.getElementById('floor');const bad=!b||+b.getAttribute('y')+ +b.getAttribute('height')>p.bottom;document.getElementById('pourbox').close();return bad})()"): misses.append('pour: the stream can fall below the bottom of the vessel')
+        if not g.evaluate("!!EGGS[family()]"): misses.append('Easter egg: EGGS has nothing for this theme')
         for n,w in (('pour',[150,170]),('seal',[96,96])):
             if boxes[n]!=w: misses.append(f'{n}: box {boxes[n]}, blueprint {w}')
         print(k,'OK' if not misses else '');bad+=len(misses)

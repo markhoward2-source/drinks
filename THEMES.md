@@ -15,7 +15,7 @@ A new theme supplies: title, Settings label, light/dark, 8 colours, 2 fonts, sca
 card border and picture shape, optionally one header animation.
 
 Also an entry in `ART` in `flourish.js`: empty-screen line, pour (vessel on 120x136, shown at 150x170),
-empty drawing (64x64), save seal (96x96) and share-card frame. Page style for the Almanac goes in `flourish.css`.
+empty drawing (64x64), save seal (96x96) and share-card frame. And an Easter egg in `eggs.js` (tap the emblem). Page style for the Almanac goes in `flourish.css`.
 
 Build: edit `tools/build_looks.py` (words, colours, emblem, card style), `tools/navs.py` (icons),
 `tools/glyphs.py` (plus); if the font runs small or large set `--s` in `deco.css`;
