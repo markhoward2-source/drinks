@@ -10,7 +10,7 @@ const SCALE=[null,
   ['Old Sport','A trusty favourite of mine','<path d="M5 7h14c0 4-3 6-7 6S5 11 5 7zM12 13v7M8 20h8"/><path d="M8 3h.01M12 2h.01M16 3h.01"/>'],
   ['The Green Light','The one I keep reaching for','<circle cx="12" cy="12" r="4.500" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M20 4l-3 3M7 17l-3 3"/>']];
 const badge=n=>{const s=el('span','badge r'+n);s.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+SCALE[n][2]+'</svg>';return s};
-let db=null,drinks=[],filter='All',editing=null,rating=0,mode='types',mcat='Whisky',picked={},shelf='had',want=false,wantLabel='Want to try';
+let db=null,drinks=[],filter='All',editing=null,rating=0,mode='brands',mcat='Whisky',picked={},shelf='had',want=false,wantLabel='Want to try';
 // remove any API key saved by the old auto-fill feature
 try{localStorage.removeItem('drinks-claude-key')}catch(e){}
 const words=d=>Object.values(d.tags||{}).flat();
