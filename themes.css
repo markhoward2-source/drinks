@@ -7,3 +7,8 @@
 :root[data-look=dracula] #list .card{border:1px solid var(--line);box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 5px var(--line);padding:18px 16px;margin-bottom:10px}
 :root[data-look=dracula] #list .card::before,:root[data-look=dracula] #list .card::after{display:none}
 :root[data-look=dracula] #list .card .ph,:root[data-look=dracula] #list .card img{border-radius:50%/62% 62% 38% 38%;outline:0}
+:root[data-look=moby]{--bg:#081827;--card:#0e2338;--ink:#eef0e6;--dim:#9cb2c2;--line:#294761;--gold:#dfa943;--glow:#dfa943;--on:#14100a;--second:#74bccd;--display:Fell,serif;--body:Fell,serif;color-scheme:dark}
+:root[data-look=moby] body{background:linear-gradient(#0d2845,transparent 420px) no-repeat,var(--bg)}
+:root[data-look=moby] #list .card{border-top:3px double var(--gold);border-bottom:3px double var(--gold);margin-bottom:10px;padding:14px 8px}
+:root[data-look=moby] #list .card::before,:root[data-look=moby] #list .card::after{display:none}
+:root[data-look=moby] #list .card .ph,:root[data-look=moby] #list .card img{width:48px;height:48px;border-radius:50%}

@@ -230,3 +230,5 @@ details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 /* themed looks use their own accent for the top level */
 :root:not([data-look=noir]):not([data-look=ivory]) .r5{--tone:var(--glow)}
 :root:not([data-look=noir]):not([data-look=ivory]) #quote{font-size:13.5px}
+#shelf button{white-space:nowrap}
+:root:not([data-look=noir]):not([data-look=ivory]) #shelf button{letter-spacing:.11em}
