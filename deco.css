@@ -131,3 +131,30 @@ input:focus,select:focus,textarea:focus{outline:1px solid var(--glow);box-shadow
 #cog{padding:0;display:grid;place-items:center;color:var(--gold)}
 #cog svg{width:34px;height:34px}
 #settings h2:not(#st){margin:18px 0 8px}#settings .head{margin-bottom:0}
+/* layouts: Marquee and Ledger */
+body{padding-bottom:110px}
+header{text-align:center;padding-top:22px}
+#bar{display:flex;align-items:center;justify-content:center;gap:20px;border-bottom:1px solid var(--line);margin-bottom:4px}
+#shelf{display:flex;gap:26px;margin:0}
+#shelf button,#find{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:10px 0;min-height:46px;color:var(--dim);box-shadow:none}
+#shelf button[aria-pressed=true]{background:none;color:var(--gold);border-bottom-color:var(--gold)}
+#find{width:36px;color:var(--gold)}#find svg{width:22px;height:22px;vertical-align:middle}
+#finder{padding-top:8px}#finder[hidden]{display:none}
+nav{grid-template-columns:1fr 1fr 64px 1fr 1fr;align-items:center;gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:var(--gold);box-shadow:none;padding:0}
+#add{width:58px;height:58px;min-height:58px;border-radius:50%;margin-top:-30px;background:var(--gold);color:var(--on);font-size:32px;line-height:1;box-shadow:0 0 0 1px var(--glow),0 0 16px color-mix(in srgb,var(--glow) 60%,transparent)}
+#cog{justify-self:center;width:48px}
+#list .card{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:16px 2px;gap:14px;margin:0;width:100%}
+#list .card .info{display:flex;flex-direction:column;gap:3px;text-align:left}
+#list .card.top .meta{color:var(--glow)}
+#list .card.top .ph,#list .card.top img{box-shadow:0 0 10px color-mix(in srgb,var(--glow) 45%,transparent)}
+[data-layout=ledger] header{border-bottom:3px double var(--gold);padding-bottom:8px}
+[data-layout=ledger] #bar{justify-content:space-between;border-bottom:0}
+#list h3{font:12px Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin:18px 0 0;text-align:left}
+#list .entry{display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;text-align:left;color:var(--ink)}
+.entry .line{display:flex;align-items:baseline;gap:8px}
+.entry .leader{flex:1;min-width:16px;border-bottom:1px dotted var(--line)}
+.entry .lvl{font-family:Limelight,serif;font-size:14px;color:var(--gold);white-space:nowrap}
+.entry.top .lvl{color:var(--glow)}
+.entry .meta{display:block}
+nav #pour{margin:0;width:100%}

@@ -35,7 +35,6 @@ function render(){
   const onShelf=drinks.filter(d=>!!d.want===(shelf==='want'));
   const wanted=drinks.filter(d=>d.want).length;
   for(const b of $('shelf').children){b.setAttribute('aria-pressed',b.dataset.shelf===shelf);if(b.dataset.shelf==='want')b.textContent='Want to try'+(wanted?' ('+wanted+')':'')}
-  $('pour').hidden=shelf!=='had'||!favourites().length;
   nudge();
   const cats=['All',...Object.keys(CATALOG).filter(c=>onShelf.some(d=>d.type===c))];
   if(!cats.includes(filter))filter='All';
@@ -44,16 +43,21 @@ function render(){
   const key=d=>s==='brand'?d.brand||title(d):d.style||d.type;
   const show=onShelf.filter(d=>(filter==='All'||d.type===filter)&&[d.brand,d.name,d.style,d.type,d.notes,d.place,d.recipe,...words(d)].join(' ').toLowerCase().includes(q))
     .sort((a,b)=>s==='rating'?b.rating-a.rating||b.added-a.added:s==='new'?b.added-a.added:key(a).localeCompare(key(b)));
-  $('count').textContent=(drinks.length-wanted)+(drinks.length-wanted===1?' drink':' drinks');
-  $('list').replaceChildren(...show.map(d=>{
-    const b=btn(null,()=>openForm(d),d.rating===5&&!d.want?'card top':'card');
+  const open=d=>()=>openForm(d),level=d=>d.want?'':SCALE[d.rating]?.[0]||'';
+  const tone=d=>!d.want&&d.rating===5?' top':'';
+  if(document.documentElement.dataset.layout==='ledger'){
+    $('list').replaceChildren(...Object.keys(CATALOG).flatMap(cat=>{
+      const group=show.filter(d=>d.type===cat);if(!group.length)return [];
+      return [el('h3','',cat),...group.map(d=>{
+        const b=btn(null,open(d),'entry'+tone(d)),line=el('span','line');
+        line.append(el('strong','',title(d)),el('span','leader'),el('span','lvl',level(d)));
+        b.append(line,el('span','meta',d.style||d.type));return b})];
+    }));
+  }else $('list').replaceChildren(...show.map(d=>{
+    const b=btn(null,open(d),'card'+tone(d));
     let pic;if(d.photo){pic=el('img');pic.src=d.photo;pic.alt=''}else pic=el('span','ph',title(d)[0].toUpperCase());
-    const t=el('span','info'),top=el('span','row'),bottom=el('span','row');
-    top.append(el('strong','',title(d)));
-    if(d.want)top.append(el('span','rank','Want to try'));
-    else if(SCALE[d.rating]){const r=el('span','rank r'+d.rating);r.append(badge(d.rating),el('span','',SCALE[d.rating][0]));top.append(r)}
-    bottom.append(el('span','meta',sub(d)),el('span','meta price',d.price||''));
-    t.append(top,bottom);
+    const t=el('span','info');
+    t.append(el('strong','',title(d)),el('span','meta',[d.style||d.type,level(d)].filter(Boolean).join(' · ')));
     b.append(pic,t);return b}));
   if(!show.length){const e=el('div','empty');e.append(el('p','',onShelf.length?'Nothing matches that search.':shelf==='want'?'Nothing on your list yet.':'Your cellar is empty.'));if(!onShelf.length)e.append(el('p','meta',shelf==='want'?'Add a bottle someone recommends and choose Want to try.':'Browse the menu and tap a favourite to start.'));$('list').append(e)}
 }
@@ -71,10 +75,12 @@ const favourites=()=>drinks.filter(d=>!d.want&&d.rating>=4);
 let poured=null;
 function pour(){
   const all=favourites(),pool=all.length>1?all.filter(d=>d.id!==poured):all;
-  const d=pool[Math.floor(Math.random()*pool.length)];if(!d)return;
-  poured=d.id;
-  $('pname').textContent=title(d);$('pmeta').textContent=sub(d)+' · '+SCALE[d.rating][0];
-  $('precipe').textContent=d.recipe||d.notes||'';
+  const d=pool[Math.floor(Math.random()*pool.length)];
+  poured=d?.id;
+  $('pname').textContent=d?title(d):'Nothing to pour yet';
+  $('pmeta').textContent=d?sub(d)+' · '+SCALE[d.rating][0]:'Rate a drink Old Sport or The Green Light first.';
+  $('precipe').textContent=d?d.recipe||d.notes||'':'';
+  $('pagain').hidden=all.length<2;
   if(!$('pourbox').open)$('pourbox').showModal();
 }
 
@@ -200,6 +206,17 @@ $('cancel').onclick=()=>$('dlg').close();
 $('browse').onclick=()=>{$('mq').value='';renderMenu();$('menu').showModal();$('menu').scrollTop=0;$('close').focus()};
 $('close').onclick=()=>$('menu').close();
 for(const b of $('mode').children)b.onclick=()=>{mode=b.dataset.mode;renderMenu()};
+function layout(n){
+  document.documentElement.dataset.layout=n;
+  try{localStorage.setItem('drinks-layout',n)}catch(e){}
+  for(const b of $('layouts').children)b.setAttribute('aria-pressed',b.dataset.layout===n);
+}
+for(const b of $('layouts').children)b.onclick=()=>{layout(b.dataset.layout);render()};
+layout(document.documentElement.dataset.layout);
+$('find').onclick=()=>{
+  const open=$('finder').hidden;$('finder').hidden=!open;$('find').setAttribute('aria-expanded',open);
+  if(open)$('q').focus();else{$('q').value='';filter='All';render()}
+};
 $('mq').oninput=renderMenu;$('q').oninput=render;$('sort').onchange=render;
 function look(n){
   document.documentElement.dataset.look=n;
