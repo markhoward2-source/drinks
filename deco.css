@@ -115,3 +115,16 @@ input:focus,select:focus,textarea:focus{outline:1px solid var(--glow);box-shadow
 #crows li.best{border-color:var(--glow);box-shadow:0 0 12px color-mix(in srgb,var(--glow) 40%,transparent)}
 #crows li.best output{color:var(--glow);font-weight:600}
 #quote{margin:6px auto 0;padding:0 8px;max-width:34ch;min-height:5.6em;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.4;font-style:italic;color:var(--dim)}
+/* shelves, pour, backup nudge */
+#shelf{margin-bottom:8px}
+#pour{width:100%;margin-bottom:8px;border-color:var(--glow)}
+#pour[hidden],#nudge[hidden],#tried[hidden],#recipebox[hidden]{display:none}
+#nudge{border:1px solid var(--gold);padding:8px 10px;margin-bottom:10px}
+#nudge p{margin:0 0 6px;font-size:15px}
+#tried{display:contents}
+#pourbox{height:auto;padding-bottom:24px}
+#pourbox p{text-align:center}
+#pname{font:28px Limelight,serif;color:var(--gold);margin:18px 0 4px}
+#pmeta{color:var(--dim);margin:0}
+#precipe{white-space:pre-line}
+#pagain{width:100%;margin-top:8px}
