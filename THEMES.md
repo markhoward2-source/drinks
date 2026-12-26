@@ -7,6 +7,9 @@ Mark’s Cabinet is the app name (small, top). Each theme has its own large titl
 The measurements are in `blueprint.css` (loaded last) and enforced by `python3 tools/check.py`
 (360 x 740 screen; needs `pip install playwright`).
 
+Books still in copyright get our own header lines (start each with ~), never quotations, and original artwork only.
+Modern-novel themes live in `tools/more.py` and `art-more.js`.
+
 A new theme supplies: title, Settings label, light/dark, 8 colours, 2 fonts, scale title,
 5 levels (name + meaning), 3 quotes, 24x24 emblem, 4 icons (24x24), add-button art (72x72), a plus design,
 card border and picture shape, optionally one header animation.

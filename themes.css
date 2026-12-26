@@ -36,3 +36,56 @@
 :root[data-look=hemingway] #list .card::before,:root[data-look=hemingway] #list .card::after{display:none}
 :root[data-look=hemingway] #list .card .ph,:root[data-look=hemingway] #list .card img{border-radius:2px;transform:rotate(-3deg);outline:0}
 :root[data-look=hemingway] #list .card.top{box-shadow:none!important;border:2px solid var(--gold)}
+@font-face{font-family:Bodoni;src:url(bodoni-moda-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Work;src:url(work-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Work;src:url(work-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+:root[data-look=bond]{--bg:#0a0a0d;--card:#16161c;--ink:#f2efe8;--dim:#a9a6a0;--line:#35353f;--gold:#d6b15c;--glow:#d6b15c;--on:#12100a;--second:#b8303e;--display:Bodoni,serif;--body:Work,sans-serif;color-scheme:dark}
+:root[data-look=bond] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23d6b15c' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E")}
+:root[data-look=bond] body{background:radial-gradient(90% 380px at 50% 0,#23232d,transparent) no-repeat,var(--bg)}
+:root[data-look=bond] #list .card{border:1px solid var(--line);border-left:3px solid var(--gold)}
+:root[data-look=bond] #list .card::before,:root[data-look=bond] #list .card::after{display:none}
+:root[data-look=bond] #list .card .ph,:root[data-look=bond] #list .card img{border-radius:50%;outline:0}
+@font-face{font-family:Mincho;src:url(zen-old-mincho-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Mincho;src:url(zen-old-mincho-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+:root[data-look=murakami]{--bg:#101a33;--card:#17244a;--ink:#eef0fa;--dim:#a9b3d4;--line:#31427a;--gold:#f0c75e;--glow:#f0c75e;--on:#141a2c;--second:#e2797f;--display:Mincho,serif;--body:Mincho,serif;color-scheme:dark}
+:root[data-look=murakami] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23f0c75e' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E")}
+:root[data-look=murakami] body{background:linear-gradient(#1c2b57,transparent 420px) no-repeat,var(--bg)}
+:root[data-look=murakami] #list .card{border:1px solid var(--line);border-radius:10px;background:var(--card)}
+:root[data-look=murakami] #list .card::before,:root[data-look=murakami] #list .card::after{display:none}
+:root[data-look=murakami] #list .card .ph,:root[data-look=murakami] #list .card img{border-radius:50%;outline:0}
+@font-face{font-family:Alfa;src:url(alfa-slab-one-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+:root[data-look=meridian]{--bg:#190c07;--card:#26140b;--ink:#eeddc1;--dim:#bd9f80;--line:#54301c;--gold:#dd5a2e;--glow:#dd5a2e;--on:#fff3e2;--second:#caa25a;--display:Alfa,serif;--body:Fell,serif;color-scheme:dark}
+:root[data-look=meridian] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23dd5a2e' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E")}
+:root[data-look=meridian] body{background:linear-gradient(#6b1f0e,#3a1409 150px,transparent 420px) no-repeat,var(--bg)}
+:root[data-look=meridian] #list .card{border-top:1px solid var(--gold);border-bottom:4px solid var(--line);border-radius:2px}
+:root[data-look=meridian] #list .card::before,:root[data-look=meridian] #list .card::after{display:none}
+:root[data-look=meridian] #list .card .ph,:root[data-look=meridian] #list .card img{border-radius:2px;outline:0}
+@font-face{font-family:Oswald;src:url(oswald-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Oswald;src:url(oswald-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+:root[data-look=orwell]{--bg:#d9d7d0;--card:#e9e7e0;--ink:#151515;--dim:#474540;--line:#94918a;--gold:#a8131a;--glow:#a8131a;--on:#ffffff;--second:#3d4a52;--display:Oswald,sans-serif;--body:Oswald,sans-serif;color-scheme:light}
+:root[data-look=orwell] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a8131a' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E")}
+:root[data-look=orwell] .ph{text-shadow:none!important;box-shadow:none!important}
+:root[data-look=orwell] #list .card.top{box-shadow:0 0 0 2px var(--gold)}
+:root[data-look=orwell] #list .card.top .meta{font-weight:700}
+:root[data-look=orwell] #list .card{border:2px solid var(--ink);border-radius:0}
+:root[data-look=orwell] #list .card::before,:root[data-look=orwell] #list .card::after{display:none}
+:root[data-look=orwell] #list .card .ph,:root[data-look=orwell] #list .card img{border-radius:0;outline:0}
+@font-face{font-family:Righteous;src:url(righteous-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+:root[data-look=lot49]{--bg:#f3e7c3;--card:#fbf3d9;--ink:#2a1c3c;--dim:#5b4c6c;--line:#c8b074;--gold:#76298a;--glow:#76298a;--on:#fffaf0;--second:#c65312;--display:Righteous,sans-serif;--body:Work,sans-serif;color-scheme:light}
+:root[data-look=lot49] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2376298a' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E")}
+:root[data-look=lot49] .ph{text-shadow:none!important;box-shadow:none!important}
+:root[data-look=lot49] #list .card.top{box-shadow:0 0 0 2px var(--gold)}
+:root[data-look=lot49] #list .card.top .meta{font-weight:700}
+:root[data-look=lot49] body{background:repeating-radial-gradient(circle at 50% -40px,transparent 0 34px,rgba(198,83,18,.13) 34px 46px) no-repeat,var(--bg);background-size:100% 420px}
+:root[data-look=lot49] #list .card{border:2px dotted var(--gold);border-radius:4px;background:var(--card)}
+:root[data-look=lot49] #list .card::before,:root[data-look=lot49] #list .card::after{display:none}
+:root[data-look=lot49] #list .card .ph,:root[data-look=lot49] #list .card img{border-radius:2px;outline:0}
+@font-face{font-family:Archivo;src:url(archivo-black-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+:root[data-look=noise]{--bg:#f3f6f5;--card:#ffffff;--ink:#16201f;--dim:#505c5a;--line:#c9d4d1;--gold:#0d6d62;--glow:#0d6d62;--on:#ffffff;--second:#c22f5c;--display:Archivo,sans-serif;--body:Work,sans-serif;color-scheme:light}
+:root[data-look=noise] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230d6d62' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E")}
+:root[data-look=noise] .ph{text-shadow:none!important;box-shadow:none!important}
+:root[data-look=noise] #list .card.top{box-shadow:0 0 0 2px var(--gold)}
+:root[data-look=noise] #list .card.top .meta{font-weight:700}
+:root[data-look=noise] #list .card{border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:6px;background:var(--card)}
+:root[data-look=noise] #list .card::before,:root[data-look=noise] #list .card::after{display:none}
+:root[data-look=noise] #list .card .ph,:root[data-look=noise] #list .card img{border-radius:6px;outline:0}

@@ -6,6 +6,7 @@ let QUOTES=[
   'Open the whiskey, Tom, and I’ll make you a mint julep.'
 ];
 let quoteNo=Math.floor(Math.random()*QUOTES.length);
-function quote(){$('quote').textContent='“'+QUOTES[quoteNo++%QUOTES.length]+'”'}
+/* a leading ~ marks a line of our own, shown without quote marks */
+function quote(){const t=QUOTES[quoteNo++%QUOTES.length];$('quote').textContent=t[0]==='~'?t.slice(1):'“'+t+'”'}
 function setQuotes(list){QUOTES=list;quoteNo=Math.floor(Math.random()*list.length);quote()}
 quote();setInterval(quote,12000);

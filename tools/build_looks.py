@@ -46,7 +46,10 @@ CRESTS={
 'moby':'<circle cx="12" cy="5" r="2.500"/><path d="M12 7.500V21M7 10h10M4 14c0 4 4 7 8 7s8-3 8-7M4 14l-2 2M4 14l2 2M20 14l-2 2M20 14l2 2"/>',
 'austen':'<path d="M12 21V8M12 8c-4 0-6-2-6-5 4 0 6 2 6 5zM12 8c4 0 6-2 6-5-4 0-6 2-6 5zM12 15c-4 0-7-2-7-5 4 0 7 2 7 5zM12 15c4 0 7-2 7-5-4 0-7 2-7 5z"/>',
 'hemingway':'<circle cx="12" cy="14" r="5" fill="currentColor" stroke="none"/><path d="M12 3v3M4 6l2.500 2.500M20 6l-2.500 2.500M1 14h3M20 14h3M2 20h20"/>'}
+import more
+T.update(more.T)
 def build(keys):
+    CRESTS.update(more.CRESTS);SETS.update(more.SETS)
     css='/* literary looks (generated) */\n';data={};files=[]
     for k in keys:
         t=T[k];S=SETS[t['n']]
@@ -64,7 +67,8 @@ def build(keys):
             for part in re.findall(r'[^{}]+\{[^{}]*\}',line):
                 s,body=part.split('{',1);css+=','.join(f'{sel} {x}' for x in s.split(','))+'{'+body+'\n'
         ic=lambda body,w=S['w']:f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" style="color:var(--gold)" stroke-width="{w}">{body}</svg>'
-        add='<svg viewBox="-2 -2 76 76" aria-hidden="true">'+S['add']('var(--gold)','var(--bg)','var(--on)').replace(plus('var(--on)',46 if k=='dracula' else 36),glyph(k,'var(--gold)','var(--on)','var(--on)',46 if k=='dracula' else 36))+'</svg>'
+        if k in more.T: add='<svg viewBox="-2 -2 76 76" aria-hidden="true">'+S['add']('var(--gold)','var(--bg)','var(--on)')+'</svg>'
+        else: add='<svg viewBox="-2 -2 76 76" aria-hidden="true">'+S['add']('var(--gold)','var(--bg)','var(--on)').replace(plus('var(--on)',46 if k=='dracula' else 36),glyph(k,'var(--gold)','var(--on)','var(--on)',46 if k=='dracula' else 36))+'</svg>'
         data[k]=dict(name=t['name'],scale=t['scale'],levels=t['levels'],quotes=t['quotes'],bg=t['bg'],crest=ic(CRESTS[k],1.2),
             nav=dict(browse=ic(S['menu']),compare=ic(S['value']),add=add,pour=ic(S['pour']),cog=ic(S['cog'])))
     open(R+'themes.css','w').write(css)

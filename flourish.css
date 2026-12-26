@@ -11,3 +11,25 @@
 :root[data-look=austen] #abody h3{font-style:italic;text-transform:none;letter-spacing:.04em}
 /* a typed sheet */
 :root[data-look=hemingway] #abody h3{border-bottom:2px dashed var(--dim);padding-bottom:3px}
+/* header movement for the modern themes */
+#fx .glide{top:124px;left:18%;width:26px;height:2px;background:linear-gradient(90deg,transparent,var(--ink),transparent);animation:glide 6s ease-in-out infinite}
+@keyframes glide{0%,55%{opacity:0;transform:translateX(0)}65%{opacity:1}90%,100%{opacity:0;transform:translateX(220px)}}
+#fx .moon2{top:30px;right:16%;width:13px;height:13px;border-radius:50%;background:#9fd6a8;opacity:.8;animation:rise 9s ease-in-out infinite alternate}
+@keyframes rise{to{transform:translateY(16px);opacity:.35}}
+#fx .dust{top:118px;left:-10px;width:5px;height:5px;border-radius:50%;background:var(--second);animation:blow 9s linear infinite;opacity:0}
+#fx .dust.d2{top:64px;animation-delay:4s}
+@keyframes blow{10%{opacity:.7}100%{opacity:0;transform:translate(380px,-22px)}}
+#fx .watch{top:44px;right:14%;width:8px;height:8px;border-radius:50%;background:var(--gold);animation:watch 4s steps(1) infinite}
+@keyframes watch{70%{opacity:.15}80%{opacity:1}}
+#fx .ring{top:30px;left:50%;width:46px;height:46px;margin-left:-23px;border:1.5px solid var(--second);border-radius:50%;opacity:0;animation:ring 4s ease-out infinite}
+#fx .ring.r2{animation-delay:2s}
+@keyframes ring{10%{opacity:.6}100%{opacity:0;transform:scale(2.3)}}
+#fx .static{left:0;right:0;top:122px;height:5px;opacity:.35;background:repeating-linear-gradient(90deg,var(--dim) 0 2px,transparent 2px 5px,var(--dim) 5px 6px,transparent 6px 11px);animation:noise .5s steps(3) infinite}
+@keyframes noise{to{background-position:11px 0}}
+/* Almanac pages */
+:root[data-look=bond] #abody .stats>div{border-color:var(--gold);border-radius:50%/14px}
+:root[data-look=murakami] #abody .stats>div{border-radius:14px;background:var(--card)}
+:root[data-look=meridian] #abody h3{border-bottom:3px double var(--line);padding-bottom:3px}
+:root[data-look=orwell] #abody .stats>div{border:2px solid var(--ink);border-radius:0}
+:root[data-look=lot49] #abody{border:2px dotted var(--gold);padding:10px 12px}
+:root[data-look=noise] #abody{font-variant-numeric:tabular-nums;background:var(--card);border-top:4px solid var(--gold);padding:12px}

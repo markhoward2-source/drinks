@@ -48,7 +48,7 @@ function dress(){
   const look=document.documentElement.dataset.look;
   fx.innerHTML=look==='dracula'?'<i class="drop"></i>'
     :look==='moby'?'<i class="swell"><svg viewBox="0 0 480 10" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 5q15-6 30 0t30 0'+'t30 0'.repeat(14)+'"/></svg></i>'
-    :look==='austen'?[[8,0],[22,4.5],[74,2],[88,7],[62,9]].map(([x,d])=>`<i class="petal" style="left:${x}%;animation-delay:${d}s"></i>`).join(''):'';
+    :look==='austen'?[[8,0],[22,4.5],[74,2],[88,7],[62,9]].map(([x,d])=>`<i class="petal" style="left:${x}%;animation-delay:${d}s"></i>`).join(''):(typeof ART==='object'&&ART[look]?.fx)||'';
   showQuote();
 }
 new MutationObserver(dress).observe(document.documentElement,{attributeFilter:['data-look']});
