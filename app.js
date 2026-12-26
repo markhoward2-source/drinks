@@ -6,11 +6,14 @@ const CUSTOM='Something else…';
 const SCALE=[null,
   ['Valley of Ashes','Not for me again','<path d="M4 18h16M6 18l4-6 3 4 2-3 3 5"/><path d="M9 8h.01M13 6h.01M16 9h.01"/>'],
   ['East Egg','Looks the part, doesn’t do it for me','<path d="M12 4c3.500 0 6 5.500 6 9.500a6 6 0 0 1-12 0C6 9.500 8.500 4 12 4z"/>'],
-  ['West Egg','I enjoy it now and then','<path d="M12 6c2.800 0 4.800 4.500 4.800 7.600a4.800 4.800 0 0 1-9.600 0C7.200 10.500 9.200 6 12 6z"/><path d="M12 1v2M4 5l2 2M20 5l-2 2M2 13h2M20 13h2"/>'],
-  ['Old Sport','A trusty favourite of mine','<path d="M5 7h14c0 4-3 6-7 6S5 11 5 7zM12 13v7M8 20h8"/><path d="M8 3h.01M12 2h.01M16 3h.01"/>'],
-  ['The Green Light','The one I keep reaching for','<circle cx="12" cy="12" r="4.500" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M20 4l-3 3M7 17l-3 3"/>']];
+  ['West Egg','I enjoy it','<path d="M12 6c2.800 0 4.800 4.500 4.800 7.600a4.800 4.800 0 0 1-9.600 0C7.200 10.500 9.200 6 12 6z"/><path d="M12 1v2M4 5l2 2M20 5l-2 2M2 13h2M20 13h2"/>'],
+  ['Old Sport','A real favourite','<path d="M5 7h14c0 4-3 6-7 6S5 11 5 7zM12 13v7M8 20h8"/><path d="M8 3h.01M12 2h.01M16 3h.01"/>'],
+  ['The Green Light','The best there is','<circle cx="12" cy="12" r="4.500" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M20 4l-3 3M7 17l-3 3"/>']];
+/* How often I have it, saved as 1-3 (0 = not said) */
+const OFTEN=['','Rarely','Sometimes','Often'];
+const often=d=>d.want?'':OFTEN[d.freq]||'';
 const badge=n=>{const s=el('span','badge r'+n);s.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+SCALE[n][2]+'</svg>';return s};
-let db=null,drinks=[],filter='All',editing=null,rating=0,mode='brands',mcat='Whisky',picked={},shelf='had',want=false,wantLabel='Want to try';
+let db=null,drinks=[],filter='All',editing=null,rating=0,freq=0,mode='brands',mcat='Whisky',picked={},shelf='had',want=false,wantLabel='Want to try';
 // remove any API key saved by the old auto-fill feature
 try{localStorage.removeItem('drinks-claude-key')}catch(e){}
 const words=d=>Object.values(d.tags||{}).flat();
@@ -42,7 +45,7 @@ function render(){
   const q=$('q').value.trim().toLowerCase(),s=$('sort').value;
   const key=d=>s==='brand'?d.brand||title(d):d.style||d.type;
   const show=onShelf.filter(d=>(filter==='All'||d.type===filter)&&[d.brand,d.name,d.style,d.type,d.notes,d.place,d.recipe,...words(d)].join(' ').toLowerCase().includes(q))
-    .sort((a,b)=>s==='rating'?b.rating-a.rating||b.added-a.added:s==='new'?b.added-a.added:key(a).localeCompare(key(b)));
+    .sort((a,b)=>s==='rating'?b.rating-a.rating||(b.freq||0)-(a.freq||0)||b.added-a.added:s==='new'?b.added-a.added:key(a).localeCompare(key(b)));
   const open=d=>()=>openForm(d),level=d=>d.want?'':SCALE[d.rating]?.[0]||'';
   const tone=d=>!d.want&&d.rating===5?' top':'';
   if(document.documentElement.dataset.layout==='ledger'){
@@ -51,13 +54,13 @@ function render(){
       return [el('h3','',cat),...group.map(d=>{
         const b=btn(null,open(d),'entry'+tone(d)),line=el('span','line');
         line.append(el('strong','',title(d)),el('span','leader'),el('span','lvl',level(d)));
-        b.append(line,el('span','meta',d.style||d.type));return b})];
+        b.append(line,el('span','meta',[d.style||d.type,often(d)].filter(Boolean).join(' · ')));return b})];
     }));
   }else $('list').replaceChildren(...show.map(d=>{
     const b=btn(null,open(d),'card'+tone(d));
     let pic;if(d.photo){pic=el('img');pic.src=d.photo;pic.alt=''}else pic=el('span','ph',title(d)[0].toUpperCase());
     const t=el('span','info');
-    t.append(el('strong','',title(d)),el('span','meta',[d.style||d.type,level(d)].filter(Boolean).join(' · ')));
+    t.append(el('strong','',title(d)),el('span','meta',[d.style||d.type,level(d),often(d)].filter(Boolean).join(' · ')));
     b.append(pic,t);return b}));
   if(!show.length){const e=el('div','empty');e.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h44c0 12-10 19-22 19S10 26 10 14zM32 33v20M20 55h24M15 21h34"/><circle cx="27" cy="8" r="1.5"/><circle cx="36" cy="4" r="2"/><circle cx="42" cy="9" r="1"/></svg>';e.append(el('p','',onShelf.length?'Nothing matches that search.':shelf==='want'?'Nothing on your list yet.':'Your cellar is empty.'));if(!onShelf.length)e.append(el('p','meta',shelf==='want'?'Add a bottle someone recommends and choose Want to try.':'Browse the menu and tap a favourite to start.'));$('list').append(e)}
 }
@@ -75,10 +78,11 @@ const favourites=()=>drinks.filter(d=>!d.want&&d.rating>=4);
 let poured=null;
 function pour(){
   const all=favourites(),pool=all.length>1?all.filter(d=>d.id!==poured):all;
-  const d=pool[Math.floor(Math.random()*pool.length)];
+  const bag=pool.flatMap(x=>x.freq===1?[x,x]:[x]);
+  const d=bag[Math.floor(Math.random()*bag.length)];
   poured=d?.id;
   $('pname').textContent=d?title(d):'Nothing to pour yet';
-  $('pmeta').textContent=d?sub(d)+' · '+SCALE[d.rating][0]:'Rate a drink '+SCALE[4][0]+' or '+SCALE[5][0]+' first.';
+  $('pmeta').textContent=d?[sub(d),SCALE[d.rating][0],often(d)].filter(Boolean).join(' · '):'Rate a drink '+SCALE[4][0]+' or '+SCALE[5][0]+' first.';
   $('precipe').textContent=d?d.recipe||d.notes||'':'';
   $('pagain').hidden=all.length<2;
   if(!$('pourbox').open)$('pourbox').showModal();
@@ -160,11 +164,24 @@ function typedBrand(){
   if(exact.length)useBrand(exact.find(h=>h[1]===$('cat').value)||exact[0]);
   suggest();
 }
-function setRating(n){
-  rating=n;
-  $('rate').replaceChildren(...[5,4,3,2,1].map(i=>{
-    const b=btn(null,e=>{e.preventDefault();setRating(rating===i?0:i)},'level r'+i),t=el('span');
-    t.append(el('strong','',SCALE[i][0]),el('span','meta',SCALE[i][1]));b.append(badge(i),t);b.setAttribute('aria-pressed',rating===i);return b}));
+/* The grid: rows are how much I like it, columns how often I have it. Never again has no frequency. */
+function setRating(n,f=0){
+  rating=n;freq=n>1?f:0;
+  const pick=(n,f)=>e=>{e.preventDefault();rating===n&&freq===f?setRating(0):setRating(n,f)};
+  const cells=[el('span'),...OFTEN.slice(1).map(x=>el('span','colhead',x))];
+  for(const i of[5,4,3,2,1]){
+    const name=btn(null,pick(i,i===rating?freq:0),'level r'+i);
+    name.append(badge(i),el('strong','',SCALE[i][0]));name.setAttribute('aria-pressed',rating===i);
+    if(i===rating&&freq)name.onclick=e=>{e.preventDefault();setRating(0)};
+    cells.push(name);
+    for(const f of i>1?[1,2,3]:[0]){
+      const c=btn(i>1?null:SCALE[1][1],pick(i,f),'cell r'+i+(i>1?'':' wide'));
+      c.setAttribute('aria-label',SCALE[i][0]+(f?', '+OFTEN[f]:''));
+      c.setAttribute('aria-pressed',rating===i&&freq===f);cells.push(c);
+    }
+  }
+  $('rate').replaceChildren(...cells);
+  $('ratenote').textContent=rating?[SCALE[rating][0]+': '+SCALE[rating][1],OFTEN[freq]].filter(Boolean).join(' · '):'Tap where it sits: how much, and how often.';
 }
 function openForm(d,preset){
   editing=d||null;const v=d||preset||{};
@@ -174,7 +191,7 @@ function openForm(d,preset){
   fillStyles(v.style);
   for(const k of['brand','name','notes','place','price'])$(k).value=v[k]||'';
   $('recipe').value=v.recipe||'';showRecipe();setWant(d?!!d.want:shelf==='want');
-  setRating(v.rating||0);$('sugs').replaceChildren();picked=Object.fromEntries(Object.entries(v.tags||{}).map(([k,a])=>[k,[...a]]));fillTasting();
+  setRating(v.rating||0,v.freq||0);$('sugs').replaceChildren();picked=Object.fromEntries(Object.entries(v.tags||{}).map(([k,a])=>[k,[...a]]));fillTasting();
   $('prev').hidden=!v.photo;if(v.photo)$('prev').src=v.photo;
   $('del').hidden=!d;$('del').textContent='Delete';
   $('dlg').showModal();$('dlg').scrollTop=0;
@@ -236,7 +253,7 @@ $('f').onsubmit=async e=>{
   const old=editing,id=old?.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   try{
     const f=$('photo').files[0],photo=f?await shrink(f):old?.photo||'';
-    await put([{id,type:$('cat').value,style,brand,name,rating:want?0:rating,want,recipe:$('recipe').value.trim(),tags:Object.fromEntries(TASTING[$('cat').value].map(([h])=>[h,picked[h]||[]])),notes:$('notes').value.trim(),place:$('place').value.trim(),price:$('price').value.trim(),again:old?.again,photo,added:old?.added||Date.now()}]);
+    await put([{id,type:$('cat').value,style,brand,name,rating:want?0:rating,freq:want?0:freq,want,recipe:$('recipe').value.trim(),tags:Object.fromEntries(TASTING[$('cat').value].map(([h])=>[h,picked[h]||[]])),notes:$('notes').value.trim(),place:$('place').value.trim(),price:$('price').value.trim(),again:old?.again,photo,added:old?.added||Date.now()}]);
     if(!old)unsaved(unsaved()+1);
     shelf=want?'want':'had';await load();$('dlg').close();
   }catch(x){$('err').textContent='That didn’t save. Your phone may be low on space. Try again.'}
@@ -259,7 +276,7 @@ $('file').onchange=async()=>{
   const f=$('file').files[0];if(!f)return;
   try{
     const str=v=>typeof v==='string'?v:'';
-    const list=JSON.parse(await f.text()).filter(d=>d&&str(d.id)).map(d=>({id:d.id,name:str(d.name),type:str(d.type)||'Other',...(typeof d.brand==='string'?{brand:d.brand,style:str(d.style)}:{}),rating:Math.min(5,Math.max(0,Math.round(d.rating)||0)),notes:str(d.notes),place:str(d.place),price:str(d.price),again:!!d.again,want:!!d.want,recipe:str(d.recipe),tags:Object.fromEntries(Object.entries(d.tags&&typeof d.tags==='object'?d.tags:{}).filter(([,a])=>Array.isArray(a)).map(([k,a])=>[k,a.filter(w=>typeof w==='string')])),photo:str(d.photo).startsWith('data:image/')?d.photo:'',added:Number(d.added)||Date.now()})).map(upgrade);
+    const list=JSON.parse(await f.text()).filter(d=>d&&str(d.id)).map(d=>({id:d.id,name:str(d.name),type:str(d.type)||'Other',...(typeof d.brand==='string'?{brand:d.brand,style:str(d.style)}:{}),rating:Math.min(5,Math.max(0,Math.round(d.rating)||0)),freq:Math.min(3,Math.max(0,Math.round(d.freq)||0)),notes:str(d.notes),place:str(d.place),price:str(d.price),again:!!d.again,want:!!d.want,recipe:str(d.recipe),tags:Object.fromEntries(Object.entries(d.tags&&typeof d.tags==='object'?d.tags:{}).filter(([,a])=>Array.isArray(a)).map(([k,a])=>[k,a.filter(w=>typeof w==='string')])),photo:str(d.photo).startsWith('data:image/')?d.photo:'',added:Number(d.added)||Date.now()})).map(upgrade);
     if(!list.length)throw 0;
     await put(list);unsaved(0);await load();$('msg').textContent='Restored '+list.length+' from your backup.';
   }catch(x){$('msg').textContent='That file isn’t a drinks backup.'}

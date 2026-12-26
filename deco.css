@@ -240,3 +240,19 @@ details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 [data-layout=ledger] #list h3:not(:first-child){margin-top:12px;padding-top:20px}
 [data-layout=ledger] #list h3:not(:first-child)::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:linear-gradient(90deg,transparent,var(--gold) 50%,transparent) center/100% 1px no-repeat;opacity:.7}
 [data-layout=ledger] #list h3:not(:first-child)::after{content:"";position:absolute;top:1px;left:50%;width:5px;height:5px;margin-left:-3px;transform:rotate(45deg);background:var(--gold)}
+/* rating grid */
+#rate{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:4px;align-items:stretch}
+#rate .colhead{font-size:12px;letter-spacing:.02em;color:var(--dim);text-align:center;align-self:end;padding-bottom:2px}
+#rate button{margin:0;min-height:42px;border-radius:2px;box-shadow:none;letter-spacing:0;text-transform:none}
+#rate button.level{gap:7px;padding:4px 2px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink)}
+#rate button.level strong{font-size:13.5px;line-height:1.15}
+#rate button.level .badge{flex:none;width:20px;height:20px}
+#rate button.level .badge svg{width:20px;height:20px}
+#rate button.level[aria-pressed=true]{background:none;border:0;border-bottom:2px solid var(--gold);box-shadow:none}
+#rate button.cell{display:flex;align-items:center;justify-content:center;padding:0;background:none;border:1px solid var(--line);color:var(--dim)}
+#rate button.cell:not(.wide)::after{content:"";width:8px;height:8px;border:1px solid var(--dim);transform:rotate(45deg);opacity:.7}
+#rate button.cell.wide{grid-column:span 3;font-size:14px}
+#rate button.cell[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--on)}
+#rate button.cell.r5[aria-pressed=true]{background:var(--glow);border-color:var(--glow);box-shadow:0 0 12px color-mix(in srgb,var(--glow) 55%,transparent)}
+#rate button.cell[aria-pressed=true]::after{background:var(--on);border-color:var(--on);opacity:1}
+#ratenote{margin:8px 0 0;min-height:2.6em;font-size:13px;font-weight:400;color:var(--dim)}
