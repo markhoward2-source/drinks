@@ -8,7 +8,7 @@ def face(fam,pkg,w=400,style='normal'):
 FELL=[('Fell','im-fell-english'),('Fell','im-fell-english',400,'italic')]
 CORM=[('Corm','cormorant-garamond'),('Corm','cormorant-garamond',400,'italic'),('Corm','cormorant-garamond',700)]
 T={
-'dracula':dict(n='1',name='Carfax Cellar',label='Dracula',scheme='dark',bg='#0e0708',card='#1a0c0f',ink='#efe2d2',dim='#b49c8e',line='#4d2329',accent='#e0465a',on='#fff5ef',second='#c7a574',
+'dracula':dict(n='1',name='Carfax Abbey',label='Dracula',scheme='dark',bg='#0e0708',card='#1a0c0f',ink='#efe2d2',dim='#b49c8e',line='#4d2329',accent='#e0465a',on='#fff5ef',second='#c7a574',
  display='Cinzel,serif',body='Fell,serif',faces=[('Cinzel','cinzel',700)]+FELL,tabs=['The Crypt','Untasted'],scale='The Blood Scale',
  levels=[('Staked','Never again'),('Pale Shadow','Looks the part, doesn’t do it for me'),('Passing Guest','I enjoy it'),('Night Caller','A real favourite'),('Life’s Blood','The best there is')],
  quotes=['I have dined already, and I do not sup.','Listen to them, the children of the night. What music they make!','Welcome to my house! Enter freely and of your own will!'],
@@ -16,7 +16,7 @@ T={
 #list .card{border:1px solid var(--line);box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 5px var(--line)}
 #list .card::before,#list .card::after{display:none}
 #list .card .ph,#list .card img{border-radius:50%/62% 62% 38% 38%;outline:0}'''),
-'moby':dict(n='2',name='Pequod Cellar',label='Moby-Dick',scheme='dark',bg='#081827',card='#0e2338',ink='#eef0e6',dim='#9cb2c2',line='#294761',accent='#dfa943',on='#14100a',second='#74bccd',
+'moby':dict(n='2',name='The Spouter-Inn',label='Moby-Dick',scheme='dark',bg='#081827',card='#0e2338',ink='#eef0e6',dim='#9cb2c2',line='#294761',accent='#dfa943',on='#14100a',second='#74bccd',
  display='Fell,serif',body='Fell,serif',faces=FELL,tabs=['The Hold','On the Horizon'],scale='The Mariner’s Scale',
  levels=[('Man Overboard','Never again'),('Becalmed','Looks the part, doesn’t do it for me'),('Fair Weather','I enjoy it'),('Shipmate','A real favourite'),('The White Whale','The best there is')],
  quotes=['Better sleep with a sober cannibal than a drunken Christian.','Call me Ishmael.','I love to sail forbidden seas, and land on barbarous coasts.'],
@@ -24,15 +24,15 @@ T={
 #list .card{border-top:3px double var(--gold);border-bottom:3px double var(--gold)}
 #list .card::before,#list .card::after{display:none}
 #list .card .ph,#list .card img{border-radius:50%}'''),
-'austen':dict(n='4',name='Pemberley Cellar',label='Austen',scheme='light',bg='#f5f0e3',card='#fdfaf2',ink='#27322b',dim='#56625a',line='#c3cdbc',accent='#4d6b55',on='#fffdf6',second='#94495c',
- display='Corm,serif',body='Corm,serif',faces=CORM,tabs=['My Cellar','To Be Tried'],scale='The Scale of Regard',
+'austen':dict(n='4',name='Pemberley Parlour',label='Austen',scheme='light',bg='#f5f0e3',card='#fdfaf2',ink='#27322b',dim='#56625a',line='#c3cdbc',accent='#4d6b55',on='#fffdf6',second='#94495c',
+ display='Corm,serif',body='Corm,serif',faces=CORM,tabs=['My Collection','To Be Tried'],scale='The Scale of Regard',
  levels=[('Insupportable','Never again'),('Tolerable','Looks the part, doesn’t do it for me'),('Pleasant Enough','I enjoy it'),('Very Agreeable','A real favourite'),('Most Ardently','The best there is')],
  quotes=['…too much of Mr. Weston’s good wine.','There is nothing like staying at home for real comfort.','It is a truth universally acknowledged…'],
  css='''h1{font-weight:700;letter-spacing:.02em}
 #list .card{border:1px solid var(--gold);border-radius:16px;background:var(--card)}
 #list .card::before,#list .card::after{display:none}
 #list .card .ph,#list .card img{border-radius:50%}'''),
-'hemingway':dict(n='5',name='Finca Cellar',label='Hemingway',scheme='light',bg='#eaddbd',card='#f4ead1',ink='#2b2118',dim='#5f4e38',line='#b9a57f',accent='#a23c22',on='#fff8e8',second='#245767',
+'hemingway':dict(n='5',name='The Finca Bar',label='Hemingway',scheme='light',bg='#eaddbd',card='#f4ead1',ink='#2b2118',dim='#5f4e38',line='#b9a57f',accent='#a23c22',on='#fff8e8',second='#245767',
  display='Elite,monospace',body='Elite,monospace',faces=[('Elite','special-elite')],tabs=['The Tab','Next Round'],scale='The Sun Scale',
  levels=[('No Good','Never again'),('Not Much','Looks the part, doesn’t do it for me'),('All Right','I enjoy it'),('A Fine One','A real favourite'),('True & Good','The best there is')],
  quotes=['This wine is too good for toast-drinking, my dear.','Isn’t it pretty to think so?','You can’t get away from yourself by moving from one place to another.'],

@@ -74,7 +74,7 @@ function almanac(){
   const out=[],head=t=>out.push(el('h3','',t));
   const list=(t,rows)=>{if(!rows.length)return;head(t);for(const [d,note] of rows){const p=el('p','arow');p.append(el('strong','',title(d)),el('span','leader'),el('span','',note));out.push(p)}};
   const stats=el('div','stats');
-  for(const [n,t] of[[fresh.length,'new to the cellar'],[pours.reduce((n,p)=>n+p[1],0),'pours logged'],[top.length,SCALE[5][0]]]){const s=el('div');s.append(el('b','',n),el('span','',t));s.firstChild.dataset.n=n;stats.append(s)}
+  for(const [n,t] of[[fresh.length,'new to the cabinet'],[pours.reduce((n,p)=>n+p[1],0),'pours logged'],[top.length,SCALE[5][0]]]){const s=el('div');s.append(el('b','',n),el('span','',t));s.firstChild.dataset.n=n;stats.append(s)}
   out.push(stats);
   if(cats.length){head('What filled the glass');for(const [c,n] of cats){const r=el('div','bar'),track=el('i');track.style.setProperty('--w',n/cats[0][1]);r.append(el('span','',c),track,el('span','',n));out.push(r)}}
   list('Most poured',pours.slice(0,3).map(([d,n])=>[d,n+(n>1?' times':' time')]));
