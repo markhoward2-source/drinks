@@ -9,7 +9,10 @@ The measurements are in `blueprint.css` (loaded last) and enforced by `python3 t
 
 A new theme supplies: title, Settings label, light/dark, 8 colours, 2 fonts, scale title,
 5 levels (name + meaning), 3 quotes, 24x24 emblem, 4 icons (24x24), add-button art (72x72), a plus design,
-card border and picture shape, optionally one animation.
+card border and picture shape, optionally one header animation.
+
+Also an entry in `ART` in `flourish.js`: empty-screen line, pour (vessel on 120x136, shown at 150x170),
+empty drawing (64x64), save seal (96x96) and share-card frame. Page style for the Almanac goes in `flourish.css`.
 
 Build: edit `tools/build_looks.py` (words, colours, emblem, card style), `tools/navs.py` (icons),
 `tools/glyphs.py` (plus); if the font runs small or large set `--s` in `deco.css`;

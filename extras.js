@@ -13,7 +13,7 @@ async function card(d){
   const bg=css('--bg'),ink=css('--ink'),dim=css('--dim'),gold=css('--gold'),glow=css('--glow'),display=css('--display'),body=css('--body');
   await Promise.all([document.fonts.load('80px '+display),document.fonts.load('40px '+body)]).catch(()=>{});
   base.fillStyle=bg;base.fillRect(0,0,W,H);
-  base.strokeStyle=gold;base.lineWidth=4;base.strokeRect(36,36,W-72,H-72);base.lineWidth=1.5;base.strokeRect(52,52,W-104,H-104);
+  base.strokeStyle=gold;art().frame(base,W,H);base.setLineDash([]);
   x.strokeStyle=gold;
   x.textAlign='center';x.textBaseline='alphabetic';
   let y=180;
@@ -75,6 +75,7 @@ function almanac(){
   const list=(t,rows)=>{if(!rows.length)return;head(t);for(const [d,note] of rows){const p=el('p','arow');p.append(el('strong','',title(d)),el('span','leader'),el('span','',note));out.push(p)}};
   const stats=el('div','stats');
   for(const [n,t] of[[fresh.length,'new to the cabinet'],[pours.reduce((n,p)=>n+p[1],0),'pours logged'],[top.length,SCALE[5][0]]]){const s=el('div');s.append(el('b','',n),el('span','',t));s.firstChild.dataset.n=n;stats.append(s)}
+  const badge=el('div');badge.innerHTML=seal('crest2');const stampText=badge.querySelector('text');if(stampText)stampText.textContent=year;out.unshift(badge.firstChild);
   out.push(stats);
   if(cats.length){head('What filled the glass');for(const [c,n] of cats){const r=el('div','bar'),track=el('i');track.style.setProperty('--w',n/cats[0][1]);r.append(el('span','',c),track,el('span','',n));out.push(r)}}
   list('Most poured',pours.slice(0,3).map(([d,n])=>[d,n+(n>1?' times':' time')]));

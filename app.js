@@ -74,7 +74,7 @@ function render(){
     const t=el('span','info');
     t.append(el('strong','',title(d)),el('span','meta',[d.style||d.type,level(d),often(d)].filter(Boolean).join(' · ')));
     b.append(pic,t);return b}));
-  if(!show.length){const e=el('div','empty');e.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h44c0 12-10 19-22 19S10 26 10 14zM32 33v20M20 55h24M15 21h34"/><circle cx="27" cy="8" r="1.5"/><circle cx="36" cy="4" r="2"/><circle cx="42" cy="9" r="1"/></svg>';e.append(el('p','',onShelf.length?'Nothing matches that search.':shelf==='want'?'Nothing on your list yet.':'Your cellar is empty.'));if(!onShelf.length)e.append(el('p','meta',shelf==='want'?'Add a bottle someone recommends and choose Want to try.':'Browse the menu and tap a favourite to start.'));$('list').append(e)}
+  if(!show.length){const e=el('div','empty');const a=typeof ART==='object'?art():null;e.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true">'+(a?a.empty:'')+'</svg>';if(a&&!onShelf.length)e.append(el('p','flavour',a.line));e.append(el('p','',onShelf.length?'Nothing matches that search.':shelf==='want'?'Nothing on your list yet.':'Your cabinet is empty.'));if(!onShelf.length)e.append(el('p','meta',shelf==='want'?'Add a bottle someone recommends and choose Want to try.':'Browse the menu and tap a favourite to start.'));$('list').append(e)}
 }
 
 /* had it, or want to try it */
@@ -303,7 +303,7 @@ $('f').onsubmit=async e=>{
     const f=$('photo').files[0],photo=f?await shrink(f):old?.photo||'';
     await put([{id,type:$('cat').value,style,brand,name,rating:want?0:rating,freq:want?0:freq,want,home:!want&&home,log:!want&&!old&&logNew?[day()]:old?.log||[],recipe:$('recipe').value.trim(),tags:Object.fromEntries(TASTING[$('cat').value].map(([h])=>[h,picked[h]||[]])),notes:$('notes').value.trim(),place:$('place').value.trim(),price:$('price').value.trim(),again:old?.again,photo,added:old?.added||Date.now()}]);
     if(!old)unsaved(unsaved()+1);
-    shelf=want?'want':'had';await load();$('dlg').close();
+    shelf=want?'want':'had';await load();$('dlg').close();window.stamp?.();
   }catch(x){$('err').textContent='That didn’t save. Your phone may be low on space. Try again.'}
   $('save').disabled=false;
 };

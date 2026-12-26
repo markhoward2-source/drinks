@@ -25,25 +25,6 @@ $('rate').addEventListener('click',()=>{
   });
 });
 
-/* pour: the glass fills, then the drink is revealed */
-const LIQUID={Whisky:'#c9822f',Rum:'#8a3f1d',Gin:'#bfe3df',Vodka:'#d7e6ee',Tequila:'#e6cf7a',Brandy:'#a4521f',Liqueur:'#7b3b52','Red wine':'#7c1f35','White wine':'#e3d58b',Wine:'#7c1f35',Sparkling:'#eddc9a',Beer:'#e3a12c','Cider & ginger beer':'#d9a441',Cocktail:'#d6604d'};
-function fillGlass(category){
-  let g=$('glass');
-  if(!g){$('pname').insertAdjacentHTML('beforebegin','<svg id="glass" viewBox="0 0 120 136" aria-hidden="true"><defs><clipPath id="bowl"><path d="M18 30H102C102 58 84 76 60 76S18 58 18 30Z"/></clipPath></defs><rect id="stream" x="58.500" y="-6" width="3" height="80" rx="1.500"/><g clip-path="url(#bowl)"><g id="liquid"><path id="wave" d="M-60 40q15-6 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0V90H-60Z"/></g><g id="fizz" fill="#fff"><circle cx="42" cy="70" r="2"/><circle cx="62" cy="72" r="1.500"/><circle cx="76" cy="68" r="2.500"/><circle cx="54" cy="66" r="1.200"/></g></g><path d="M18 30H102C102 58 84 76 60 76S18 58 18 30ZM60 76V124M36 126H84" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/></svg>');g=$('glass')}
-  const colour=LIQUID[category]||'#d9a441';
-  $('wave').setAttribute('fill',colour);$('stream').setAttribute('fill',colour);
-  for(const a of g.getAnimations({subtree:true}))a.cancel();
-  const still=calm();
-  $('stream').style.opacity=0;$('fizz').style.opacity=0;
-  if(still)return;
-  $('liquid').animate([{transform:'translateY(42px)'},{transform:'translateY(0)'}],{duration:1150,delay:220,easing:'cubic-bezier(.4,0,.25,1)',fill:'backwards'});
-  $('wave').animate([{transform:'translateX(0)'},{transform:'translateX(60px)'}],{duration:900,iterations:3,easing:'linear'});
-  $('stream').animate([{opacity:1,transform:'translateY(-40px) scaleY(.4)'},{opacity:1,transform:'none',offset:.2},{opacity:1,transform:'none',offset:.85},{opacity:0,transform:'translateY(50px) scaleY(.2)'}],{duration:1300});
-  [...$('fizz').children].forEach((b,i)=>b.animate([{transform:'translateY(0)',opacity:0},{opacity:.8,offset:.2},{transform:'translateY(-28px)',opacity:0}],{duration:1100,delay:1000+i*230,iterations:2,fill:'backwards'}));
-  $('fizz').style.opacity=1;
-  ['pname','pmeta','phouse','precipe'].forEach((id,i)=>$(id)?.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:480,delay:1150+i*90,easing:EASE,fill:'backwards'}));
-}
-
 /* quotes fade in; in Hemingway they are typed */
 function showQuote(){
   const q=$('quote');if(q.firstElementChild||calm())return;

@@ -1,0 +1,13 @@
+/* fixed boxes for each theme's drawings, and how the Almanac pages are dressed */
+.stamp{position:fixed;left:50%;top:44%;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;z-index:40;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
+.stamp svg{display:block;width:96px;height:96px}
+#abody .crest2{display:block;width:64px;height:64px;margin:0 auto 6px}
+.empty .flavour{font-style:italic;color:var(--gold)}
+:root[data-look=dracula] #abody .stats>div{border:1px solid var(--line);box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4px var(--line)}
+/* a ship's log: ruled lines and a red margin */
+:root[data-look=moby] #abody{background:repeating-linear-gradient(transparent 0 27px,color-mix(in srgb,var(--line) 70%,transparent) 27px 28px);border-left:2px solid color-mix(in srgb,#c25544 70%,transparent);padding-left:10px}
+/* a diary: a bound page */
+:root[data-look=austen] #abody{background:var(--card);border:1px solid var(--line);border-radius:4px 16px 16px 4px;box-shadow:inset 8px 0 0 var(--line);padding:14px 12px 14px 18px}
+:root[data-look=austen] #abody h3{font-style:italic;text-transform:none;letter-spacing:.04em}
+/* a typed sheet */
+:root[data-look=hemingway] #abody h3{border-bottom:2px dashed var(--dim);padding-bottom:3px}
