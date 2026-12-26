@@ -130,3 +130,4 @@ input:focus,select:focus,textarea:focus{outline:1px solid var(--glow);box-shadow
 #pagain{width:100%;margin-top:8px}
 #cog{padding:0;display:grid;place-items:center;color:var(--gold)}
 #cog svg{width:34px;height:34px}
+#settings h2:not(#st){margin:18px 0 8px}#settings .head{margin-bottom:0}
