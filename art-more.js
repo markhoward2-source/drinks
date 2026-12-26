@@ -12,7 +12,7 @@ Object.assign(ART,{
       front:P('M28 30H104L66 76ZM66 76V124M44 126H88',LINE)+`<g class="olive">${P('M62 56L96 16',LINE)}${ell(74,42,7,6,'#7c8c3a')}</g>`,
       move:g=>{anim(g,'.shaker',[{rotate:'0deg'},{rotate:'-14deg'},{rotate:'14deg'},{rotate:'-9deg'},{rotate:'0deg'}],{duration:420,iterations:3});anim(g,'.olive',[{opacity:0,translate:'0 -26px'},{opacity:1,translate:'0 0'}],{duration:500,delay:1250,fill:'backwards'})}},
     empty:P('M12 14h40L32 36zM32 36v18M20 56h24M36 26l10-16'),
-    seal:seal96(circ(48,48,33,`fill="none" stroke="${G}" stroke-width="8" stroke-dasharray="13 13"`)+P('M28 40l20 9 20-9v18l-20-9-20 9z',`fill="${G}"`)),
+    seal:seal96(circ(48,48,33,`fill="none" stroke="${G}" stroke-width="8" pathLength="16" stroke-dasharray=".5 .5" stroke-dashoffset=".25"`)+P('M28 40l20 9 20-9v18l-20-9-20 9z',`fill="${G}"`)),
     frame(x,W,H){boxes(x,W,H);x.lineWidth=14;x.setLineDash([46,46]);x.strokeRect(58,58,W-116,H-116);x.setLineDash([])}},
   murakami:{line:'The stool by the window is free.',fx:'<i class="moon2"></i>',
     /* a tall highball, a record turning behind it */
@@ -30,7 +30,7 @@ Object.assign(ART,{
       front:P('M36 58H84V112Q84 120 76 120H44Q36 120 36 112ZM36 68H84M84 72c22 0 20 34 0 32',LINE),
       move:g=>anim(g,'.sun',[{translate:'0 -26px',opacity:.2},{translate:'0 0',opacity:1}],{duration:2200,easing:'ease-out',fill:'backwards'})},
     empty:P('M18 24h28v26q0 6-6 6H24q-6 0-6-6zM46 30c12 0 12 20 0 18M6 60h52')+P('M22 16a10 10 0 0 1 20 0'),
-    seal:seal96(P('M22 58a26 26 0 0 1 52 0z',`fill="${G}"`)+P('M14 58h68M26 68h16l6-6 8 0 6 6h10',LINE)),
+    seal:seal96(P('M22 58a26 26 0 0 1 52 0z',`fill="${G}"`)+P('M14 58h68M24 68h16l4-6h8l4 6h16',LINE)),
     frame(x,W,H){x.lineWidth=6;x.strokeRect(40,40,W-80,H-80);x.lineWidth=2;for(let i=80;i<W-60;i+=52)for(const[b,d]of[[46,1],[H-46,-1]]){x.beginPath();x.moveTo(i-20,b);x.lineTo(i,b+d*26);x.lineTo(i+20,b);x.stroke()}}},
   orwell:{line:'No ration has been issued.',fx:'<i class="watch"></i>',
     /* a ruled gin tumbler under a watching eye */
@@ -38,7 +38,7 @@ Object.assign(ART,{
       front:P('M38 50H82L78 122H42ZM39 70h9M40 88h9M41 106h9M22 128h76',LINE)+`<g class="eye">${P('M4 26c8-12 32-12 40 0-8 12-32 12-40 0z',`fill="var(--card)" stroke="var(--ink)" stroke-width="2.500"`)}${circ(24,26,7,`fill="${G}"`)}${circ(24,26,2.5,'fill="var(--ink)"')}</g>`,
       move:g=>anim(g,'.eye',[{scale:'1 0'},{scale:'1 1',offset:.25},{scale:'1 1',offset:.6},{scale:'1 .05',offset:.68},{scale:'1 1',offset:.76},{scale:'1 1'}],{duration:2600,fill:'backwards'})},
     empty:P('M18 18h28l-4 40H22zM20 30h7M21 42h7M8 8l48 0'),
-    seal:`<g transform="rotate(-7 48 48)">${P('M8 20h80v56H8z',`fill="var(--card)" stroke="${G}" stroke-width="5"`)}${P('M20 48c10-15 46-15 56 0-10 15-46 15-56 0z',`fill="none" stroke="${G}" stroke-width="3"`)}${circ(48,48,7,`fill="${G}"`)}</g>`,
+    seal:`<g>${P('M8 20h80v56H8z',`fill="var(--card)" stroke="${G}" stroke-width="5"`)}${P('M20 48c10-15 46-15 56 0-10 15-46 15-56 0z',`fill="none" stroke="${G}" stroke-width="3"`)}${circ(48,48,7,`fill="${G}"`)}</g>`,
     frame(x,W,H){x.lineWidth=18;x.strokeRect(40,40,W-80,H-80);x.lineWidth=3;x.strokeRect(70,70,W-140,H-140)}},
   lot49:{line:'No mail, and no drinks either.',fx:'<i class="ring"></i><i class="ring r2"></i>',
     /* a pilsner beside a muted post horn */
@@ -55,7 +55,7 @@ Object.assign(ART,{
       front:P('M32 40H88M36 40H84L76 118H44ZM39 66h42M41 90h38',LINE)+`<g stroke="var(--ink)">${[40,44,47,52,55,61,64,68,73,76,80].map((x,i)=>`<path d="M${x} 124v12" stroke-width="${i%3?1:2.5}"/>`).join('')}</g>`+[[14,40],[24,62],[10,86],[100,34],[108,70],[96,96],[20,108],[104,112]].map(([x,y])=>`<rect class="speck" x="${x}" y="${y}" width="5" height="3" fill="var(--second)"/>`).join(''),
       move:g=>anim(g,'.speck',[{opacity:0},{opacity:1},{opacity:0},{opacity:.8},{opacity:.3}],i=>({duration:700,delay:i*90,iterations:3,fill:'both'}))},
     empty:P('M18 14h28l-4 42H22zM16 14h32M4 60h56')+P('M6 24h6M52 32h6M8 40h4'),
-    seal:seal96([24,30,35,43,48,56,61,66,72].map((x,i)=>`<path d="M${x} 30v36" stroke="${G}" stroke-width="${i%2?2:4}"/>`).join('')),
+    seal:seal96([24,30,35,43,48,53,61,66,72].map((x,i)=>`<path d="M${x} 30v36" stroke="${G}" stroke-width="${i%2?2:4}"/>`).join('')),
     frame(x,W,H){x.lineWidth=2;x.strokeRect(40,40,W-80,H-80);x.fillStyle=x.strokeStyle;x.fillRect(40,40,W-80,20);for(let i=90,k=0;i<W-100;i+=14+(k%4)*7,k++)x.fillRect(i,H-96,3+(k%3)*3,40)}}
 });
 dress();render();

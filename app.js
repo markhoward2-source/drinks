@@ -169,18 +169,36 @@ function renderMenu(){
 }
 
 /* form */
+let shownTypical='',useState;
 function fillTasting(){
-  $('tasting').replaceChildren(...TASTING[$('cat').value].map(([head,list])=>{
+  const typ=window.typical?.();shownTypical=JSON.stringify(typ);
+  const open=[...$('tasting').querySelectorAll('details[open] summary span:first-child')].map(x=>x.textContent);
+  const boxes=TASTING[$('cat').value].map(([head,list],i)=>{
     const chosen=picked[head]||(picked[head]=[]);
     const box=el('details'),top=el('summary'),val=el('span','val'),chips=el('div','chips wrap');
     const show=()=>val.textContent=chosen.join(', ')||'Choose';
-    const chip=w=>{const b=btn(w,()=>{const i=chosen.indexOf(w);i<0?chosen.push(w):chosen.splice(i,1);b.setAttribute('aria-pressed',i<0);show()});b.setAttribute('aria-pressed',chosen.includes(w));return b};
-    chips.append(...[...new Set([...list,...chosen])].map(chip));
+    const usual=typ?.words[i]||[];
+    const chip=w=>{const b=btn(w,()=>{const i=chosen.indexOf(w);i<0?chosen.push(w):chosen.splice(i,1);b.setAttribute('aria-pressed',i<0);show()});b.setAttribute('aria-pressed',chosen.includes(w));if(usual.includes(w))b.className='typ';return b};
+    chips.append(...[...new Set([...usual,...list,...chosen])].map(chip));
     const own=el('input');own.placeholder='Add your own word';own.maxLength=30;own.setAttribute('aria-label','Your own '+head.toLowerCase()+' word');
     const addOwn=()=>{const w=own.value.trim();own.value='';if(!w||chosen.includes(w))return;const old=[...chips.children].find(b=>b.textContent.toLowerCase()===w.toLowerCase());if(old){if(old.getAttribute('aria-pressed')!=='true')old.click()}else{chosen.push(w);chips.append(chip(w));show()}};
     own.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addOwn()}};own.onchange=addOwn;
-    top.append(el('span','',head),val);show();box.append(top,chips,own);return box}));
+    top.append(el('span','',head),val);show();box.append(top,chips,own);box.open=open.includes(head);return box});
+  if(typ){
+    const card=el('div','typical');
+    const use=btn('Use typical',()=>{TASTING[$('cat').value].forEach(([head],i)=>picked[head]=[...new Set([...picked[head]||[],...typ.words[i]||[]])]);fillTasting()});
+    useState=()=>{const have=TASTING[$('cat').value].every(([head],i)=>(typ.words[i]||[]).every(w=>picked[head]?.includes(w)));use.textContent=have?'✓ Added':'Use typical';use.disabled=have};
+    useState();
+    card.append(el('p','','Typical: '+typ.from),el('p','meta',typ.words.map(w=>w.join(', ').toLowerCase()).join(' · ')),use);
+    boxes.unshift(card);
+  }
+  $('tasting').replaceChildren(...boxes);
 }
+/* redraw only when the suggestion changes, so typing is not interrupted */
+function retaste(){if(JSON.stringify(window.typical?.())!==shownTypical)fillTasting()}
+for(const id of['brand','name','style','cat'])for(const ev of['input','change'])$(id).addEventListener(ev,()=>setTimeout(retaste));
+$('tasting').addEventListener('click',e=>{if(e.target.closest('.chips'))useState?.()});
+$('sugs').addEventListener('click',()=>setTimeout(retaste));
 function fillStyles(value){
   const list=CATALOG[$('cat').value].types,known=!value||list.includes(value);
   $('style').replaceChildren(new Option('Not sure',''),...list.map(t=>new Option(t,t)),new Option(CUSTOM,CUSTOM));
