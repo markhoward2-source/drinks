@@ -75,7 +75,7 @@ function fillGlass(category){
   const wave=`M-60 ${p.top}q15-6 30 0`+'t30 0'.repeat(7)+`V150H-60Z`;
   const fizz=[[44,0,2],[56,4,1.5],[66,2,2.5],[52,8,1.2]].map(([x,y,r])=>`<circle cx="${x}" cy="${p.bottom-6-y}" r="${r}"/>`).join('');
   $('glass')?.remove();
-  $('pname').insertAdjacentHTML('beforebegin',`<svg id="glass" viewBox="0 0 120 136" aria-hidden="true"><defs><clipPath id="bowl"><path d="${p.bowl}"/></clipPath></defs>${p.back||''}<rect id="stream" x="58.500" y="${p.from??-6}" width="3" height="${p.bottom-(p.from??-6)}" rx="1.500" fill="${colour}" opacity="0"/><g clip-path="url(#bowl)"><g id="liquid"><path id="wave" d="${wave}" fill="${colour}"/></g>${p.inside||''}<g id="fizz" fill="#fff" opacity="0">${fizz}</g></g>${p.front}</svg>`);
+  $('pname').insertAdjacentHTML('beforebegin',`<svg id="glass" viewBox="0 0 120 136" aria-hidden="true"><defs><clipPath id="bowl"><path d="${p.bowl}"/></clipPath><clipPath id="fall"><rect id="floor" x="0" y="-60" width="120" height="${p.bottom+60}"/></clipPath></defs>${p.back||''}<g clip-path="url(#fall)"><rect id="stream" x="58.500" y="${p.from??-6}" width="3" height="${p.bottom-(p.from??-6)}" rx="1.500" fill="${colour}" opacity="0"/></g><g clip-path="url(#bowl)"><g id="liquid"><path id="wave" d="${wave}" fill="${colour}"/></g>${p.inside||''}<g id="fizz" fill="#fff" opacity="0">${fizz}</g></g>${p.front}</svg>`);
   const g=$('glass');
   for(const e of g.querySelectorAll('.glint,.flame,.bead,.ladle,.petal2,.mint,.ice'))e.style.transformBox='fill-box';
   g.querySelectorAll('.glint,.flame,.mint,.ice').forEach(e=>e.style.transformOrigin=e.classList.contains('flame')?'bottom':'center');
@@ -83,7 +83,7 @@ function fillGlass(category){
   if(calm()){g.querySelectorAll('.bead,.petal2').forEach(e=>e.remove());return}
   $('liquid').animate([{transform:`translateY(${depth}px)`},{transform:'translateY(0)'}],{duration:1150,delay:220,easing:'cubic-bezier(.4,0,.25,1)',fill:'backwards'});
   $('wave').animate([{transform:'translateX(0)'},{transform:'translateX(60px)'}],{duration:900,iterations:3,easing:'linear'});
-  $('stream').animate([{opacity:1,transform:'translateY(-30px)'},{opacity:1,transform:'none',offset:.2},{opacity:1,transform:'none',offset:.85},{opacity:0,transform:'translateY(24px)'}],{duration:1300});
+  $('stream').animate([{opacity:1,transform:'translateY(-30px)'},{opacity:1,transform:'none',offset:.2},{opacity:1,transform:'none',offset:.85},{opacity:1,transform:`translateY(${p.bottom-(p.from??-6)}px)`}],{duration:1400,fill:'forwards'});
   $('fizz').setAttribute('opacity',1);
   [...$('fizz').children].forEach((b,i)=>b.animate([{transform:'translateY(0)',opacity:0},{opacity:.8,offset:.2},{transform:'translateY(-24px)',opacity:0}],{duration:1100,delay:1000+i*230,iterations:2,fill:'both'}));
   p.move?.(g);
