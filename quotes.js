@@ -1,5 +1,5 @@
 /* Rotating lines from The Great Gatsby (1925) */
-const QUOTES=[
+let QUOTES=[
   'In his blue gardens men and girls came and went like moths among the whisperings and the champagne and the stars.',
   'I had taken two finger-bowls of champagne, and the scene had changed before my eyes into something significant, elemental, and profound.',
   'I have been drunk just twice in my life, and the second time was that afternoon.',
@@ -7,4 +7,5 @@ const QUOTES=[
 ];
 let quoteNo=Math.floor(Math.random()*QUOTES.length);
 function quote(){$('quote').textContent='“'+QUOTES[quoteNo++%QUOTES.length]+'”'}
+function setQuotes(list){QUOTES=list;quoteNo=Math.floor(Math.random()*list.length);quote()}
 quote();setInterval(quote,12000);

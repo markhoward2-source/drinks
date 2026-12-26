@@ -10,7 +10,7 @@ const SCALE=[null,
   ['Old Sport','A trusty favourite of mine','<path d="M5 7h14c0 4-3 6-7 6S5 11 5 7zM12 13v7M8 20h8"/><path d="M8 3h.01M12 2h.01M16 3h.01"/>'],
   ['The Green Light','The one I keep reaching for','<circle cx="12" cy="12" r="4.500" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M20 4l-3 3M7 17l-3 3"/>']];
 const badge=n=>{const s=el('span','badge r'+n);s.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+SCALE[n][2]+'</svg>';return s};
-let db=null,drinks=[],filter='All',editing=null,rating=0,mode='types',mcat='Whisky',picked={},shelf='had',want=false;
+let db=null,drinks=[],filter='All',editing=null,rating=0,mode='types',mcat='Whisky',picked={},shelf='had',want=false,wantLabel='Want to try';
 // remove any API key saved by the old auto-fill feature
 try{localStorage.removeItem('drinks-claude-key')}catch(e){}
 const words=d=>Object.values(d.tags||{}).flat();
@@ -34,7 +34,7 @@ const sub=d=>[d.style&&d.style!==title(d)?d.style:'',d.type].filter(Boolean).joi
 function render(){
   const onShelf=drinks.filter(d=>!!d.want===(shelf==='want'));
   const wanted=drinks.filter(d=>d.want).length;
-  for(const b of $('shelf').children){b.setAttribute('aria-pressed',b.dataset.shelf===shelf);if(b.dataset.shelf==='want')b.textContent='Want to try'+(wanted?' ('+wanted+')':'')}
+  for(const b of $('shelf').children){b.setAttribute('aria-pressed',b.dataset.shelf===shelf);if(b.dataset.shelf==='want')b.textContent=wantLabel+(wanted?' ('+wanted+')':'')}
   nudge();
   const cats=['All',...Object.keys(CATALOG).filter(c=>onShelf.some(d=>d.type===c))];
   if(!cats.includes(filter))filter='All';
@@ -78,7 +78,7 @@ function pour(){
   const d=pool[Math.floor(Math.random()*pool.length)];
   poured=d?.id;
   $('pname').textContent=d?title(d):'Nothing to pour yet';
-  $('pmeta').textContent=d?sub(d)+' · '+SCALE[d.rating][0]:'Rate a drink Old Sport or The Green Light first.';
+  $('pmeta').textContent=d?sub(d)+' · '+SCALE[d.rating][0]:'Rate a drink '+SCALE[4][0]+' or '+SCALE[5][0]+' first.';
   $('precipe').textContent=d?d.recipe||d.notes||'':'';
   $('pagain').hidden=all.length<2;
   if(!$('pourbox').open)$('pourbox').showModal();
@@ -220,7 +220,7 @@ $('find').onclick=()=>{
 $('mq').oninput=renderMenu;$('q').oninput=render;$('sort').onchange=render;
 function look(n){
   document.documentElement.dataset.look=n;
-  document.querySelector('meta[name=theme-color]').content=n==='ivory'?'#f6f0e1':'#0d0f12';
+  if(window.applyTheme)applyTheme(n);
   try{localStorage.setItem('drinks-look',n)}catch(e){}
   for(const b of $('looks').children)b.setAttribute('aria-pressed',b.dataset.look===n);
 }

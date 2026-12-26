@@ -10,11 +10,12 @@
 <meta name="theme-color" content="#0d0f12">
 <meta name="apple-mobile-web-app-title" content="Drinks">
 <link rel="stylesheet" href="deco.css">
-<script>try{document.documentElement.dataset.look=localStorage.getItem('drinks-look')==='ivory'?'ivory':'noir';document.documentElement.dataset.layout=localStorage.getItem('drinks-layout')==='ledger'?'ledger':'marquee'}catch(e){document.documentElement.dataset.look='noir';document.documentElement.dataset.layout='marquee'}</script>
+<link rel="stylesheet" href="themes.css">
+<script>try{const l=localStorage.getItem('drinks-look');document.documentElement.dataset.look=["noir","ivory","dracula"].includes(l)?l:'noir';document.documentElement.dataset.layout=localStorage.getItem('drinks-layout')==='ledger'?'ledger':'marquee'}catch(e){document.documentElement.dataset.look='noir';document.documentElement.dataset.layout='marquee'}</script>
 </head>
 <body>
 <main>
-<header><div class="fan"></div><h1>West Egg Cellar</h1><div class="rule" aria-hidden="true"><i></i></div><p id="quote"></p></header>
+<header><div id="crest"></div><div class="fan"></div><h1>West Egg Cellar</h1><div class="rule" aria-hidden="true"><i></i></div><p id="quote"></p></header>
 <div id="nudge" hidden><p id="nudgetext"></p><div class="seg"><button type="button" id="nback">Back up</button><button type="button" id="nlater">Later</button></div></div>
 <div id="bar"><div id="shelf"><button type="button" data-shelf="had">My drinks</button><button type="button" data-shelf="want">Want to try</button></div><button type="button" id="find" aria-label="Search and sort" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500 21 21"/></svg></button></div>
 <div id="finder" hidden>
@@ -48,12 +49,12 @@
 <h2>Layout</h2>
 <div class="seg" id="layouts"><button type="button" data-layout="marquee">Marquee</button><button type="button" data-layout="ledger">Ledger</button></div>
 <h2>Look</h2>
-<div class="seg" id="looks"><button type="button" data-look="noir">Noir</button><button type="button" data-look="ivory">Ivory</button></div>
+<div class="seg" id="looks"><button type="button" data-look="noir">Gatsby Noir</button><button type="button" data-look="ivory">Gatsby Ivory</button><button type="button" data-look="dracula">Dracula</button></div>
 <h2>Your data</h2>
 <div class="seg"><button type="button" id="backup">Back up</button><button type="button" id="restore">Restore</button></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <p id="msg" role="status"></p>
-<p class="ver">Version 27</p>
+<p class="ver">Version 28</p>
 </dialog>
 
 <dialog id="calc" aria-labelledby="ct">
@@ -72,7 +73,7 @@
 <label>Type<select id="style"></select></label>
 <input id="custom" maxlength="60" placeholder="Name the type" aria-label="Custom type" hidden>
 <label>Label or edition (optional)<input id="name" maxlength="80" placeholder="e.g. 12 year old, Black Label"></label>
-<div id="tried"><div class="field">The Gatsby Scale<div id="rate"></div></div>
+<div id="tried"><div class="field"><span id="scalename">The Gatsby Scale</span><div id="rate"></div></div>
 <div id="tasting"></div></div>
 <label id="recipebox">Recipe<textarea id="recipe" rows="5" maxlength="2000" placeholder="Measures and method"></textarea></label>
 <label>Notes<textarea id="notes" rows="3" maxlength="1000" placeholder="What you liked about it"></textarea></label>
@@ -88,5 +89,6 @@
 <script src="app.js"></script>
 <script src="quotes.js"></script>
 <script src="calc.js"></script>
+<script src="themes.js"></script>
 </body>
 </html>

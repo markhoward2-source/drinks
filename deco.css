@@ -1,16 +1,16 @@
 @font-face{font-family:Limelight;src:url(limelight-latin-400.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Jost;src:url(jost-latin-400.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Jost;src:url(jost-latin-600.woff2) format('woff2');font-weight:500 700;font-display:swap}
-:root{--bg:#0d0f12;--card:#15191d;--ink:#f4eedf;--dim:#bdb49e;--line:#443d2b;--gold:#dcba6a;--on:#15110a;--bad:#ff9d95;color-scheme:dark}
+:root{--display:Limelight,serif;--body:Jost,system-ui,sans-serif;--bg:#0d0f12;--card:#15191d;--ink:#f4eedf;--dim:#bdb49e;--line:#443d2b;--gold:#dcba6a;--on:#15110a;--bad:#ff9d95;color-scheme:dark}
 :root[data-look=ivory]{--bg:#f6f0e1;--card:#fffaf0;--ink:#1d1a14;--dim:#5c5443;--line:#cdbd92;--gold:#7a5a12;--on:#fffaf0;--bad:#a1241c;color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:17px/1.4 Jost,system-ui,sans-serif}
+body{font:17px/1.4 var(--body)}
 main{max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(100px + env(safe-area-inset-bottom))}
 header{text-align:center}
 .fan{height:34px;max-width:120px;margin:0 auto 4px;border-bottom:2px solid var(--gold);border-radius:120px 120px 0 0/68px 68px 0 0;background:repeating-conic-gradient(from -90deg at 50% 100%,var(--gold) 0 2deg,transparent 2deg 15deg)}
-h1,h2{font-family:Limelight,serif;font-weight:400;color:var(--gold);margin:0;letter-spacing:.04em}
+h1,h2{font-family:var(--display);font-weight:400;color:var(--gold);margin:0;letter-spacing:.04em}
 h1{font-size:25px}
 h2{font-size:20px}
 h3{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);margin:18px 0 8px;display:flex;align-items:center;gap:10px}
@@ -30,7 +30,7 @@ button{padding:8px 14px;cursor:pointer}
 #list{display:flex;flex-direction:column;gap:5px;margin-top:10px}
 .card{display:flex;gap:10px;text-align:left;align-items:center;padding:5px 10px 5px 5px;width:100%;min-height:52px;border-left:3px solid var(--gold)}
 .card img,.ph{width:40px;height:40px;object-fit:cover;flex:none;border-radius:20px 20px 2px 2px;border:1px solid var(--gold)}
-.ph{display:grid;place-items:center;font:18px Limelight,serif;color:var(--gold)}
+.ph{display:grid;place-items:center;font:18px var(--display);color:var(--gold)}
 .info{display:flex;flex-direction:column;min-width:0;flex:1}
 .row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .row>:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -124,7 +124,7 @@ input:focus,select:focus,textarea:focus{outline:1px solid var(--glow);box-shadow
 #tried{display:contents}
 #pourbox{height:auto;padding-bottom:24px}
 #pourbox p{text-align:center}
-#pname{font:28px Limelight,serif;color:var(--gold);margin:18px 0 4px}
+#pname{font:28px var(--display);color:var(--gold);margin:18px 0 4px}
 #pmeta{color:var(--dim);margin:0}
 #precipe{white-space:pre-line}
 #pagain{width:100%;margin-top:8px}
@@ -150,11 +150,11 @@ nav button{background:none;border:0;color:var(--gold);box-shadow:none;padding:0}
 #list .card.top .ph,#list .card.top img{box-shadow:0 0 10px color-mix(in srgb,var(--glow) 45%,transparent)}
 [data-layout=ledger] header{border-bottom:3px double var(--gold);padding-bottom:8px}
 [data-layout=ledger] #bar{justify-content:space-between;border-bottom:0}
-#list h3{font:12px Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin:18px 0 0;text-align:left}
+#list h3{font:12px var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin:18px 0 0;text-align:left}
 #list .entry{display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;text-align:left;color:var(--ink)}
 .entry .line{display:flex;align-items:baseline;gap:8px}
 .entry .leader{flex:1;min-width:16px;border-bottom:1px dotted var(--line)}
-.entry .lvl{font-family:Limelight,serif;font-size:14px;color:var(--gold);white-space:nowrap}
+.entry .lvl{font-family:var(--display);font-size:14px;color:var(--gold);white-space:nowrap}
 .entry.top .lvl{color:var(--glow)}
 .entry .meta{display:block}
 nav #pour{margin:0;width:100%}
@@ -217,4 +217,16 @@ details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 #precipe:empty{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #nudge button{white-space:nowrap}
-#list .card .ph{font:600 20px Jost,sans-serif;padding-top:2px}
+#list .card .ph{font:600 20px var(--body);padding-top:2px}
+/* theming */
+#crest{display:none}
+#crest svg{width:46px;height:46px}
+:root:not([data-look=noir]):not([data-look=ivory]) #crest{display:block;margin:0 auto 2px}
+:root:not([data-look=noir]):not([data-look=ivory]) header .fan,:root:not([data-look=noir]):not([data-look=ivory]) .rule i{display:none}
+:root:not([data-look=noir]):not([data-look=ivory]) .rule::before{height:1px;border:0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+:root:not([data-look=noir]):not([data-look=ivory]) .rule::after{display:none}
+:root:not([data-look=noir]):not([data-look=ivory]) .rank.r4,:root:not([data-look=noir]):not([data-look=ivory]) .entry:not(.top) .lvl{color:var(--second)}
+#looks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+/* themed looks use their own accent for the top level */
+:root:not([data-look=noir]):not([data-look=ivory]) .r5{--tone:var(--glow)}
+:root:not([data-look=noir]):not([data-look=ivory]) #quote{font-size:13.5px}

@@ -1,0 +1,9 @@
+/* literary looks (generated) */
+@font-face{font-family:Cinzel;src:url(cinzel-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Fell;src:url(im-fell-english-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Fell;src:url(im-fell-english-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root[data-look=dracula]{--bg:#0e0708;--card:#1a0c0f;--ink:#efe2d2;--dim:#b49c8e;--line:#4d2329;--gold:#e0465a;--glow:#e0465a;--on:#fff5ef;--second:#c7a574;--display:Cinzel,serif;--body:Fell,serif;color-scheme:dark}
+:root[data-look=dracula] body{background:radial-gradient(120% 420px at 50% 0,#3d0b13,transparent) no-repeat,var(--bg)}
+:root[data-look=dracula] #list .card{border:1px solid var(--line);box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 5px var(--line);padding:18px 16px;margin-bottom:10px}
+:root[data-look=dracula] #list .card::before,:root[data-look=dracula] #list .card::after{display:none}
+:root[data-look=dracula] #list .card .ph,:root[data-look=dracula] #list .card img{border-radius:50%/62% 62% 38% 38%;outline:0}
