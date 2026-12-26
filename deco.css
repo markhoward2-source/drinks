@@ -158,3 +158,4 @@ nav button{background:none;border:0;color:var(--gold);box-shadow:none;padding:0}
 .entry.top .lvl{color:var(--glow)}
 .entry .meta{display:block}
 nav #pour{margin:0;width:100%}
+#add{justify-self:center}
