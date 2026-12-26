@@ -275,4 +275,48 @@ details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 .arow{display:flex;align-items:baseline;gap:8px;margin:8px 0}
 .arow .leader{flex:1;min-width:16px;border-bottom:1px dotted var(--line)}
 .arow span:last-child{color:var(--dim);font-size:13px;white-space:nowrap}
-#f .actions #share{font:600 13px var(--body);letter-spacing:.14em;text-transform:uppercase}
+
+/* one size system. --s nudges it for lettering that runs small or large */
+:root{--s:1;--h:44px}
+:root[data-look=austen]{--s:1.14}
+:root[data-look=hemingway]{--s:.95}
+body,:root[data-look] body{font-size:calc(15.5px*var(--s))}
+h1{font-size:24px}
+h2{font-size:calc(18px*var(--s))}
+input,select,textarea{font-size:calc(16px*var(--s));font-weight:400;min-height:var(--h)}
+label,.field{font-size:calc(13px*var(--s))}
+.meta,.val,.bar,#nudge p,#ratenote,#lognote,#phouse,#msg,.ver,#crows output{font-size:calc(13px*var(--s))}
+.info strong,.entry strong{font-size:calc(15.5px*var(--s))}
+.entry .lvl{font-size:calc(13px*var(--s))}
+#pname{font-size:calc(26px*var(--s))}
+#pmeta{font-size:calc(14px*var(--s));text-align:center;margin:0}
+#list h3,h3{font-size:calc(12px*var(--s))}
+summary{min-height:var(--h);font-size:calc(14px*var(--s))}
+
+/* every action button: same height, lettering and corners */
+#f .seg button,#f .actions button,#menu .seg button,#pourbox .seg button,#settings .seg button,#calc .seg button,#years button,#aopen,.filebtn{
+  font:600 calc(12px*var(--s))/1.25 var(--body);letter-spacing:.11em;text-transform:uppercase;height:var(--h);min-height:var(--h);margin:0;padding:0 6px;border-radius:2px}
+.seg{align-items:stretch}
+#settings .seg button{letter-spacing:.07em}
+#pourbox .seg{margin-top:18px}
+#pourbox .seg button[hidden]{display:none}
+#house{margin-top:12px}
+.actions{align-items:stretch}
+
+/* choices and chips: same height and lettering */
+.chips button,.grid button{font-size:calc(14px*var(--s));font-weight:400;border-radius:2px}
+.chips button{min-height:36px;padding:0 12px}
+.grid button{min-height:var(--h);padding:6px 10px}
+#rate button{min-height:40px}
+#rate button.level strong{font-size:calc(13px*var(--s))}
+#rate button.cell.wide{font-size:calc(13px*var(--s))}
+#rate .colhead{font-size:calc(11.5px*var(--s))}
+.head .x{width:40px;height:40px;min-height:40px}
+#crows button{width:var(--h);height:var(--h);min-height:var(--h);padding:0}
+#shelf button{font-size:calc(12px*var(--s))}
+#nudge .seg button{font-size:calc(11.5px*var(--s))}
+#crows output::first-line{font-size:calc(15px*var(--s))}
+:root[data-look=ivory],:root[data-look=austen],:root[data-look=hemingway]{--bad:#a3261f}
+:root[data-look=austen] :is(#f,#pourbox) .seg button{letter-spacing:.06em}
+:root[data-look=austen] #rate button.level{gap:5px}
+:root[data-look=austen] #rate button.level strong{font-size:14px}
