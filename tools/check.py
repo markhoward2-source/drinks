@@ -48,6 +48,7 @@ with sync_playwright() as p:
                 for label,w,v in zip(('top','width','height'),want,got):
                     if w is not None and abs(w-v)>1: misses.append(f'{name}: {label} {v}, blueprint {w}')
                 if name=='emblem' and abs(got[0]+got[2]-78)>1: misses.append(f'emblem: bottom edge {got[0]+got[2]}, blueprint 78')
+            if layout=='marquee' and g.evaluate("[...document.querySelectorAll('#shelf button,nav button span')].map(e=>e.textContent.trim()).join()")!='My drinks,Want to try,Menu,Value,Pour,Settings': misses.append('labels: tabs and bottom bar must read the same in every theme')
             if layout=='marquee' and g.evaluate("(h=>h.scrollWidth>h.clientWidth)(document.querySelector('header h1'))"): misses.append('title: theme name is too wide')
             if layout=='marquee' and g.evaluate("(q=>q.scrollHeight>q.clientHeight+1)(document.getElementById('quote'))"): misses.append('quote: longest one is cut off (3 lines at most)')
         print(k,'OK' if not misses else '');bad+=len(misses)
