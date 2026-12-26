@@ -59,7 +59,7 @@ function render(){
     const t=el('span','info');
     t.append(el('strong','',title(d)),el('span','meta',[d.style||d.type,level(d)].filter(Boolean).join(' · ')));
     b.append(pic,t);return b}));
-  if(!show.length){const e=el('div','empty');e.append(el('p','',onShelf.length?'Nothing matches that search.':shelf==='want'?'Nothing on your list yet.':'Your cellar is empty.'));if(!onShelf.length)e.append(el('p','meta',shelf==='want'?'Add a bottle someone recommends and choose Want to try.':'Browse the menu and tap a favourite to start.'));$('list').append(e)}
+  if(!show.length){const e=el('div','empty');e.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h44c0 12-10 19-22 19S10 26 10 14zM32 33v20M20 55h24M15 21h34"/><circle cx="27" cy="8" r="1.5"/><circle cx="36" cy="4" r="2"/><circle cx="42" cy="9" r="1"/></svg>';e.append(el('p','',onShelf.length?'Nothing matches that search.':shelf==='want'?'Nothing on your list yet.':'Your cellar is empty.'));if(!onShelf.length)e.append(el('p','meta',shelf==='want'?'Add a bottle someone recommends and choose Want to try.':'Browse the menu and tap a favourite to start.'));$('list').append(e)}
 }
 
 /* had it, or want to try it */
@@ -94,7 +94,7 @@ function unsaved(n){
 }
 function nudge(){
   const n=unsaved();$('nudge').hidden=n<3;
-  $('nudgetext').textContent=n+' drinks added since your last backup.';
+  $('nudgetext').textContent=n+' new since backup';
 }
 
 /* menu */
@@ -220,6 +220,7 @@ $('find').onclick=()=>{
 $('mq').oninput=renderMenu;$('q').oninput=render;$('sort').onchange=render;
 function look(n){
   document.documentElement.dataset.look=n;
+  document.querySelector('meta[name=theme-color]').content=n==='ivory'?'#f6f0e1':'#0d0f12';
   try{localStorage.setItem('drinks-look',n)}catch(e){}
   for(const b of $('looks').children)b.setAttribute('aria-pressed',b.dataset.look===n);
 }
@@ -268,6 +269,6 @@ $('file').onchange=async()=>{
 const req=indexedDB.open('my-drinks-cabinet',1);
 req.onupgradeneeded=()=>req.result.createObjectStore('drinks',{keyPath:'id'});
 req.onsuccess=async()=>{db=req.result;await load();$('add').disabled=false};
-req.onerror=()=>{$('count').textContent='Couldn’t open storage. Turn off private browsing and reopen.'};
+req.onerror=()=>{$('list').textContent='Couldn’t open storage. Turn off private browsing and reopen.'};
 navigator.storage?.persist?.();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');

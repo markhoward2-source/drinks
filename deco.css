@@ -179,3 +179,42 @@ nav button svg,#cog svg{width:28px;height:28px}
 nav button span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;line-height:1}
 #add{justify-self:center;justify-content:center;width:72px;height:72px;min-height:72px;margin-top:-34px;background:none;border-radius:0;box-shadow:none}
 #add svg{width:72px;height:72px;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--glow) 65%,transparent))}
+/* polish */
+button,summary,label{-webkit-tap-highlight-color:transparent}
+button,summary{user-select:none;transition:transform .08s,background-color .15s,border-color .15s}
+button:active:not(:disabled){transform:scale(.97)}
+:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+/* sheets */
+dialog{height:100dvh;max-height:100dvh;margin:auto auto 0;border-top:0}
+.head{margin:0 -14px;padding:14px 14px 10px;z-index:3;background:var(--bg);border-top:3px double var(--gold)}
+.head::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:1px;background:linear-gradient(90deg,var(--gold),transparent);opacity:.7}
+form .head{margin-bottom:0}
+.head h2{margin:0}
+.head .x{width:44px;min-height:44px;padding:0;border-radius:50%;background:none;display:grid;place-items:center;color:var(--gold);border-color:var(--gold)}
+.x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
+#settings,#pourbox{height:auto;max-height:90dvh;padding-bottom:calc(28px + env(safe-area-inset-bottom));animation:rise .22s ease-out}
+@keyframes rise{from{transform:translateY(24px);opacity:0}}
+/* action buttons read as one family */
+.seg button:not([data-layout]):not([data-look]),#pagain,#save,#del,#pour.primary{text-transform:uppercase;letter-spacing:.14em;font-size:13px}
+/* one chevron for every dropdown */
+select{appearance:none;padding-right:34px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a8862f' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center}
+summary::after,details[open] summary::after{content:"";width:7px;height:7px;flex:none;border:solid var(--gold);border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-2px,-2px)}
+details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.filebtn{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px dashed var(--gold);color:var(--gold);text-transform:uppercase;letter-spacing:.14em;font-size:13px;cursor:pointer;position:relative}
+.filebtn input{position:absolute;inset:0;opacity:0}
+.chips:not(.wrap){mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:28px}
+/* backup reminder: one quiet line */
+#nudge{display:flex;align-items:center;gap:8px;border:0;border-bottom:1px solid var(--line);padding:2px 0;margin:6px 0 0}
+#nudge p{flex:1;margin:0;font-size:13px;color:var(--dim)}
+#nudge .seg{display:flex;gap:0;margin:0}
+#nudge .seg button{background:none;border:0;color:var(--gold);min-height:40px;padding:0 8px;font-size:12px}
+#nudge[hidden]{display:none}
+/* monograms, empty shelf, figures */
+#list .card .ph{font-size:23px;padding-top:4px}
+.empty svg{width:72px;height:72px;fill:none;stroke:var(--gold);stroke-width:1.2;margin-bottom:6px}
+#crows output{white-space:pre-line;font-variant-numeric:tabular-nums}
+#crows output::first-line{font-size:18px;font-weight:600}
+#precipe:empty{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#nudge button{white-space:nowrap}
+#list .card .ph{font:600 20px Jost,sans-serif;padding-top:2px}

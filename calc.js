@@ -24,7 +24,7 @@ function totals(){
     li.classList.toggle('best',!!top);
     const note=!k?(c?' · Add % to compare':''):got.length<2?'':top?' · Best value':' · '+Math.round((k/best-1)*100)+'% dearer';
     li.querySelector('output').textContent=!c?'Enter volume and price':
-      (each[i]?'$'+each[i].toFixed(2)+' per standard drink ('+std[i].toFixed(1)+' in total) · ':'')+'$'+(c*100).toFixed(2)+' per 100 ml'+note;
+      (each[i]?'$'+each[i].toFixed(2)+' per standard drink\n'+std[i].toFixed(1)+' standard drinks · ':'')+'$'+(c*100).toFixed(2)+' per 100 ml'+note;
   });
   try{localStorage.setItem(CALC,JSON.stringify(rows))}catch(e){}
 }
