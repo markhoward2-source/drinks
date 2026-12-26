@@ -22,7 +22,8 @@
 
 /* rows (Ledger) */
 :root[data-look] #list .entry{padding:7px 0}
-:root[data-look] #list .entry .line{height:22px;line-height:22px}
+:root[data-look] #list .entry .line{min-height:22px;line-height:22px}
+:root[data-look] #list .entry strong{min-width:0;line-height:20px}
 :root[data-look] #list .entry .meta{line-height:18px}
 :root[data-look] #list h3{line-height:18px;height:auto}
 :root[data-look] #list h3 :is(span,b){line-height:18px}

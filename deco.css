@@ -261,7 +261,7 @@ details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 #lognote,#phouse{margin:6px 0;font-size:13px;color:var(--dim);min-height:1.3em}
 #phouse{text-align:center}
 #lognote:empty,#phouse:empty{display:none}
-#list .home strong::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:.45em;background:var(--dim);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1l7 6h-2v8H9.500v-4h-3v4H3V7H1z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1l7 6h-2v8H9.500v-4h-3v4H3V7H1z'/%3E%3C/svg%3E") center/contain no-repeat}
+#list .home .meta::before{content:"";display:inline-block;width:.85em;height:.85em;margin-right:.45em;vertical-align:-.05em;background:var(--dim);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1l7 6h-2v8H9.500v-4h-3v4H3V7H1z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1l7 6h-2v8H9.500v-4h-3v4H3V7H1z'/%3E%3C/svg%3E") center/contain no-repeat}
 #phad[hidden]{display:none}
 /* almanac */
 #aopen{width:100%}
