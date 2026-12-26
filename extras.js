@@ -27,7 +27,7 @@ async function card(d){
     x.fillStyle=glow;x.shadowColor=glow;x.shadowBlur=40;x.beginPath();x.arc(W/2,190,16,0,7);x.fill();x.shadowBlur=0;
   }
   const text=(t,size,face,colour,gap,max=1)=>{x.font=size+'px '+face;x.fillStyle=colour;for(const l of lines(x,t,W-200,max)){y+=gap;x.fillText(l,W/2,y)}};
-  y=230;text('West Egg Cellar',46,display,gold,45);
+  y=230;text(document.querySelector('h1').textContent,46,display,gold,45);
   if(d.photo){
     const img=await picture(d.photo);
     if(img){const r=170,k=Math.max(2*r/img.width,2*r/img.height);y+=60;x.save();x.beginPath();x.arc(W/2,y+r,r,0,7);x.clip();x.drawImage(img,W/2-img.width*k/2,y+r-img.height*k/2,img.width*k,img.height*k);x.restore();x.lineWidth=4;x.beginPath();x.arc(W/2,y+r,r+10,0,7);x.stroke();y+=2*r}
@@ -52,7 +52,7 @@ $('share').onclick=async()=>{
     const c=await card(d),blob=await new Promise(ok=>c.toBlob(ok,'image/png'));
     const name=title(d).replace(/[^\p{L}\p{N} ]/gu,'').trim()||'Drink';
     const file=new File([blob],name+'.png',{type:'image/png'});
-    if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],text:title(d)+' · West Egg Cellar'});return}catch(x){if(x.name==='AbortError')return}}
+    if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],text:title(d)+' · '+document.querySelector('h1').textContent});return}catch(x){if(x.name==='AbortError')return}}
     const a=el('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();
     $('err').textContent='Picture saved to your downloads.';
   }catch(x){$('err').textContent='Couldn’t make the picture. Try again.'}

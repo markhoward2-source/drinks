@@ -1,0 +1,33 @@
+/* THE BLUEPRINT: size and position for every look. Loaded last. See THEMES.md.
+   A look may change colour, lettering, borders, corner shape and artwork. Nothing in here. */
+
+/* header: app name 14, emblem 46, theme title 36, divider 8, quote 54 */
+:root[data-look] #owner{height:14px;margin:-6px 0 0;font:400 11px/14px var(--body);letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;text-align:center;color:var(--dim);white-space:nowrap}
+:root[data-look] header .fan{margin:12px auto 0;height:34px;max-width:120px}
+:root[data-look] #crest{height:46px;margin:0 auto}
+:root[data-look] #crest svg{display:block;width:46px;height:46px;margin:0 auto}
+:root[data-look] header h1{height:36px;line-height:36px;margin:6px 0 4px;font-size:27px;white-space:nowrap}
+:root[data-look] header .rule{box-sizing:border-box;width:230px;height:8px;margin:0 auto}
+:root[data-look] #quote{width:100%;max-width:320px;height:54px;min-height:0;margin:8px auto 0;padding:0;overflow:hidden;font-size:13px;line-height:18px}
+
+/* tabs */
+:root[data-look] #bar{height:46px}
+:root[data-look] #shelf button{height:46px;min-height:46px;line-height:20px}
+
+/* cards (Marquee) */
+:root[data-look] #list .card{box-sizing:border-box;min-height:84px;margin:0 0 10px;padding:12px 10px;gap:14px}
+:root[data-look] #list .card :is(.ph,img){box-sizing:border-box;flex:none;width:48px;height:48px}
+:root[data-look] #list .card strong{display:block;line-height:20px}
+:root[data-look] #list .card .meta{display:block;line-height:18px}
+
+/* rows (Ledger) */
+:root[data-look] #list .entry{padding:7px 0}
+:root[data-look] #list .entry .line{height:22px;line-height:22px}
+:root[data-look] #list .entry .meta{line-height:18px}
+:root[data-look] #list h3{line-height:18px;height:auto}
+:root[data-look] #list h3 :is(span,b){line-height:18px}
+
+/* bottom bar: icons 28 in a 24 grid, add button art in a 72 box */
+:root[data-look] nav button svg{width:28px;height:28px}
+:root[data-look] nav button span{line-height:10px;font-size:10px}
+:root[data-look] #add,:root[data-look] #add svg{width:72px;height:72px;min-height:72px}

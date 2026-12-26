@@ -5,15 +5,15 @@
 :root[data-look=dracula]{--bg:#0e0708;--card:#1a0c0f;--ink:#efe2d2;--dim:#b49c8e;--line:#4d2329;--gold:#e0465a;--glow:#e0465a;--on:#fff5ef;--second:#c7a574;--display:Cinzel,serif;--body:Fell,serif;color-scheme:dark}
 :root[data-look=dracula] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23e0465a' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E")}
 :root[data-look=dracula] body{background:radial-gradient(120% 420px at 50% 0,#3d0b13,transparent) no-repeat,var(--bg)}
-:root[data-look=dracula] #list .card{border:1px solid var(--line);box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 5px var(--line);padding:18px 16px;margin-bottom:10px}
+:root[data-look=dracula] #list .card{border:1px solid var(--line);box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 5px var(--line)}
 :root[data-look=dracula] #list .card::before,:root[data-look=dracula] #list .card::after{display:none}
 :root[data-look=dracula] #list .card .ph,:root[data-look=dracula] #list .card img{border-radius:50%/62% 62% 38% 38%;outline:0}
 :root[data-look=moby]{--bg:#081827;--card:#0e2338;--ink:#eef0e6;--dim:#9cb2c2;--line:#294761;--gold:#dfa943;--glow:#dfa943;--on:#14100a;--second:#74bccd;--display:Fell,serif;--body:Fell,serif;color-scheme:dark}
 :root[data-look=moby] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23dfa943' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E")}
 :root[data-look=moby] body{background:linear-gradient(#0d2845,transparent 420px) no-repeat,var(--bg)}
-:root[data-look=moby] #list .card{border-top:3px double var(--gold);border-bottom:3px double var(--gold);margin-bottom:10px;padding:14px 8px}
+:root[data-look=moby] #list .card{border-top:3px double var(--gold);border-bottom:3px double var(--gold)}
 :root[data-look=moby] #list .card::before,:root[data-look=moby] #list .card::after{display:none}
-:root[data-look=moby] #list .card .ph,:root[data-look=moby] #list .card img{width:48px;height:48px;border-radius:50%}
+:root[data-look=moby] #list .card .ph,:root[data-look=moby] #list .card img{border-radius:50%}
 @font-face{font-family:Corm;src:url(cormorant-garamond-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:Corm;src:url(cormorant-garamond-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:Corm;src:url(cormorant-garamond-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
@@ -22,19 +22,17 @@
 :root[data-look=austen] .ph{text-shadow:none!important;box-shadow:none!important}
 :root[data-look=austen] #list .card.top{box-shadow:0 0 0 2px var(--gold)}
 :root[data-look=austen] #list .card.top .meta{font-weight:700}
-:root[data-look=austen] body{font-size:19px}
 :root[data-look=austen] h1{font-weight:700;letter-spacing:.02em}
-:root[data-look=austen] #list .card{border:1px solid var(--gold);border-radius:16px;background:var(--card);margin-bottom:10px;padding:14px}
+:root[data-look=austen] #list .card{border:1px solid var(--gold);border-radius:16px;background:var(--card)}
 :root[data-look=austen] #list .card::before,:root[data-look=austen] #list .card::after{display:none}
-:root[data-look=austen] #list .card .ph,:root[data-look=austen] #list .card img{width:48px;height:48px;border-radius:50%}
+:root[data-look=austen] #list .card .ph,:root[data-look=austen] #list .card img{border-radius:50%}
 @font-face{font-family:Elite;src:url(special-elite-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 :root[data-look=hemingway]{--bg:#eaddbd;--card:#f4ead1;--ink:#2b2118;--dim:#5f4e38;--line:#b9a57f;--gold:#a23c22;--glow:#a23c22;--on:#fff8e8;--second:#245767;--display:Elite,monospace;--body:Elite,monospace;color-scheme:light}
 :root[data-look=hemingway] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a23c22' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E")}
 :root[data-look=hemingway] .ph{text-shadow:none!important;box-shadow:none!important}
 :root[data-look=hemingway] #list .card.top{box-shadow:0 0 0 2px var(--gold)}
 :root[data-look=hemingway] #list .card.top .meta{font-weight:700}
-:root[data-look=hemingway] body{font-size:16px}
-:root[data-look=hemingway] #list .card{border-bottom:2px dashed var(--dim);padding:16px 6px}
+:root[data-look=hemingway] #list .card{border-bottom:2px dashed var(--dim)}
 :root[data-look=hemingway] #list .card::before,:root[data-look=hemingway] #list .card::after{display:none}
 :root[data-look=hemingway] #list .card .ph,:root[data-look=hemingway] #list .card img{border-radius:2px;transform:rotate(-3deg);outline:0}
 :root[data-look=hemingway] #list .card.top{box-shadow:none!important;border:2px solid var(--gold)}

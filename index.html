@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>West Egg Cellar</title>
+<title>Mark’s Cabinet</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="glow-180.png">
 <link rel="icon" href="glow-192.png">
@@ -12,11 +12,12 @@
 <link rel="stylesheet" href="deco.css">
 <link rel="stylesheet" href="themes.css">
 <link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="blueprint.css">
 <script>try{const l=localStorage.getItem('drinks-look');document.documentElement.dataset.look=["noir","ivory","dracula","moby","austen","hemingway"].includes(l)?l:'noir';document.documentElement.dataset.layout=localStorage.getItem('drinks-layout')==='ledger'?'ledger':'marquee'}catch(e){document.documentElement.dataset.look='noir';document.documentElement.dataset.layout='marquee'}</script>
 </head>
 <body>
 <main>
-<header><div id="crest"></div><div class="fan"></div><h1>West Egg Cellar</h1><div class="rule" aria-hidden="true"><i></i></div><p id="quote"></p></header>
+<header><p id="owner">Mark’s Cabinet</p><div id="crest"></div><div class="fan"></div><h1>West Egg Cellar</h1><div class="rule" aria-hidden="true"><i></i></div><p id="quote"></p></header>
 <div id="nudge" hidden><p id="nudgetext"></p><div class="seg"><button type="button" id="nback">Back up</button><button type="button" id="nlater">Later</button></div></div>
 <div id="bar"><div id="shelf"><button type="button" data-shelf="had">My drinks</button><button type="button" data-shelf="want">Want to try</button></div><button type="button" id="find" aria-label="Search and sort" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500 21 21"/></svg></button></div>
 <div id="finder" hidden>
@@ -50,13 +51,13 @@
 <button type="button" id="aopen">The Almanac: your year in drinks</button>
 <h2>Layout</h2>
 <div class="seg" id="layouts"><button type="button" data-layout="marquee">Marquee</button><button type="button" data-layout="ledger">Ledger</button></div>
-<h2>Look</h2>
+<h2>Themes</h2>
 <div class="seg" id="looks"><button type="button" data-look="noir">Gatsby Noir</button><button type="button" data-look="ivory">Gatsby Ivory</button><button type="button" data-look="dracula">Dracula</button><button type="button" data-look="moby">Moby-Dick</button><button type="button" data-look="austen">Austen</button><button type="button" data-look="hemingway">Hemingway</button></div>
 <h2>Your data</h2>
 <div class="seg"><button type="button" id="backup">Back up</button><button type="button" id="restore">Restore</button></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <p id="msg" role="status"></p>
-<p class="ver">Version 36</p>
+<p class="ver">Version 37</p>
 </dialog>
 
 <dialog id="almanac" aria-labelledby="atitle">
