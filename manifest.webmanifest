@@ -1,6 +1,6 @@
 {
- "name": "My drinks cabinet",
- "short_name": "Drinks",
+ "name": "West Egg Cellar",
+ "short_name": "West Egg Cellar",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

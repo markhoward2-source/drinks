@@ -49,7 +49,7 @@ function render(){
     bottom.append(el('span','meta',[sub(d),d.again?'':'Not again'].filter(Boolean).join(' · ')),el('span','meta price',d.price||''));
     t.append(top,bottom);
     b.append(pic,t);return b}));
-  if(!show.length){const e=el('div','empty');e.append(el('p','',drinks.length?'Nothing matches that search.':'Your cabinet is empty.'));if(!drinks.length)e.append(el('p','meta','Browse the menu and tap a favourite to start.'));$('list').append(e)}
+  if(!show.length){const e=el('div','empty');e.append(el('p','',drinks.length?'Nothing matches that search.':'Your cellar is empty.'));if(!drinks.length)e.append(el('p','meta','Browse the menu and tap a favourite to start.'));$('list').append(e)}
 }
 
 /* menu */
