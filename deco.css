@@ -232,3 +232,11 @@ details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 :root:not([data-look=noir]):not([data-look=ivory]) #quote{font-size:13.5px}
 #shelf button{white-space:nowrap}
 :root:not([data-look=noir]):not([data-look=ivory]) #shelf button{letter-spacing:.11em}
+/* ledger: dividers only between drink types */
+#list .entry,#list .entry.top{border:0;padding:7px 0}
+#list .entry::before,#list .entry::after{content:none}
+[data-layout=ledger] #list h3::after{content:none}
+[data-layout=ledger] #list h3{position:relative;margin-top:8px;padding-top:6px}
+[data-layout=ledger] #list h3:not(:first-child){margin-top:12px;padding-top:20px}
+[data-layout=ledger] #list h3:not(:first-child)::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:linear-gradient(90deg,transparent,var(--gold) 50%,transparent) center/100% 1px no-repeat;opacity:.7}
+[data-layout=ledger] #list h3:not(:first-child)::after{content:"";position:absolute;top:1px;left:50%;width:5px;height:5px;margin-left:-3px;transform:rotate(45deg);background:var(--gold)}
