@@ -49,7 +49,7 @@ const sub=d=>[d.style&&d.style!==title(d)?d.style:'',d.type].filter(Boolean).joi
 function render(){
   const onShelf=drinks.filter(d=>!!d.want===(shelf==='want'));
   const wanted=drinks.filter(d=>d.want).length;
-  for(const b of $('shelf').children){b.setAttribute('aria-pressed',b.dataset.shelf===shelf);if(b.dataset.shelf==='want')b.textContent=wantLabel+(wanted?' ('+wanted+')':'')}
+  for(const b of $('shelf').querySelectorAll('[data-shelf]')){b.setAttribute('aria-pressed',b.dataset.shelf===shelf);if(b.dataset.shelf==='want')b.textContent=wantLabel+(wanted?' ('+wanted+')':'')}
   nudge();
   const cats=['All',...Object.keys(CATALOG).filter(c=>onShelf.some(d=>d.type===c))];
   if(!cats.includes(filter))filter='All';
@@ -281,7 +281,7 @@ $('athome').onclick=async()=>{home=!home;if(editing&&!editing.want){editing.home
 $('hadone').onclick=async()=>{if(editing&&!editing.want)await toggleHad(editing);else logNew=!logNew;houseRow()};
 $('phad').onclick=async()=>{const d=drinks.find(x=>x.id===poured);await toggleHad(d);markHad($('phad'),d)};
 $('cog').onclick=()=>{$('msg').textContent='';$('settings').showModal()};$('sclose').onclick=()=>$('settings').close();
-for(const b of $('shelf').children)b.onclick=()=>{shelf=b.dataset.shelf;filter='All';render()};
+for(const b of $('shelf').querySelectorAll('[data-shelf]'))b.onclick=()=>{shelf=b.dataset.shelf;filter='All';render()};
 for(const b of $('had').children)b.onclick=()=>setWant(b.dataset.want==='1');
 $('pour').onclick=pour;$('pagain').onclick=pour;$('pclose').onclick=()=>$('pourbox').close();
 $('nback').onclick=()=>$('backup').click();$('nlater').onclick=()=>{unsaved(0);nudge()};
