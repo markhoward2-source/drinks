@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Drinks">
 <link rel="stylesheet" href="deco.css">
 <link rel="stylesheet" href="themes.css">
-<script>try{const l=localStorage.getItem('drinks-look');document.documentElement.dataset.look=["noir","ivory","dracula","moby"].includes(l)?l:'noir';document.documentElement.dataset.layout=localStorage.getItem('drinks-layout')==='ledger'?'ledger':'marquee'}catch(e){document.documentElement.dataset.look='noir';document.documentElement.dataset.layout='marquee'}</script>
+<script>try{const l=localStorage.getItem('drinks-look');document.documentElement.dataset.look=["noir","ivory","dracula","moby","austen"].includes(l)?l:'noir';document.documentElement.dataset.layout=localStorage.getItem('drinks-layout')==='ledger'?'ledger':'marquee'}catch(e){document.documentElement.dataset.look='noir';document.documentElement.dataset.layout='marquee'}</script>
 </head>
 <body>
 <main>
@@ -49,7 +49,7 @@
 <h2>Layout</h2>
 <div class="seg" id="layouts"><button type="button" data-layout="marquee">Marquee</button><button type="button" data-layout="ledger">Ledger</button></div>
 <h2>Look</h2>
-<div class="seg" id="looks"><button type="button" data-look="noir">Gatsby Noir</button><button type="button" data-look="ivory">Gatsby Ivory</button><button type="button" data-look="dracula">Dracula</button><button type="button" data-look="moby">Moby-Dick</button></div>
+<div class="seg" id="looks"><button type="button" data-look="noir">Gatsby Noir</button><button type="button" data-look="ivory">Gatsby Ivory</button><button type="button" data-look="dracula">Dracula</button><button type="button" data-look="moby">Moby-Dick</button><button type="button" data-look="austen">Austen</button></div>
 <h2>Your data</h2>
 <div class="seg"><button type="button" id="backup">Back up</button><button type="button" id="restore">Restore</button></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
