@@ -24,3 +24,6 @@ run `python3 tools/build_looks.py`, then `python3 tools/check.py`.
 ## Illustrations
 
 Painted art lives in `art/` (WebP). It is drawn by code: `tools/art/heroes.js` (one emblem per theme, plus the pieces that move in the Easter eggs and pour) and built with `python3 tools/art/render.py`. A new theme adds `HERO.name`, which becomes its bare-shelf plate (400x300), and any `FIG` pieces it needs. Add new files to the list in `sw.js` so they work offline. Flat single-colour shapes are not the standard: give figures shading, texture and line.
+
+## Games
+Each theme has one game in themegames.js: a GAMES entry with `look`, and a PLAY function with the same id.

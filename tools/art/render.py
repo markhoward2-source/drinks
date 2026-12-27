@@ -1,7 +1,7 @@
 import base64,pathlib,sys
 from playwright.sync_api import sync_playwright
 here=pathlib.Path(__file__).parent;out=here.parent.parent/'art';out.mkdir(exist_ok=True)
-src=(here/'kit.js').read_text()+(here/'heroes.js').read_text()
+src=''.join((here/f).read_text() for f in ('kit.js','heroes.js','games_art.js'))
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page();errs=[];g.on('pageerror',lambda e:errs.append(str(e)))
     g.set_content('<canvas></canvas>');g.add_script_tag(content=src)

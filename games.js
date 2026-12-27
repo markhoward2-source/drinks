@@ -64,7 +64,13 @@ const rise=nodes=>[...nodes].forEach((n,i)=>move(n,[{opacity:0,transform:'transl
 function hub(){
   stopGame();$('gtitle').textContent='The Study';const best=bests();
   const list=el('div','tiles');
-  for(const g of GAMES){
+  const own=GAMES.find(g=>g.look&&g.look===(document.documentElement.dataset.look||'noir'));
+  if(own){
+    const t=btn(null,()=>start(own.id),'tile feature'),pic=el('img');pic.alt='';pic.src='art/'+(own.look==='noir'?'gatsby':own.look==='ivory'?'champagne':own.look)+'.webp';
+    t.append(el('small','','This theme’s game'),pic,el('strong','',own.name),el('span','',own.line),el('em','',best[own.id]!=null?'Best '+best[own.id]+'%':'New'));
+    list.append(t);
+  }
+  for(const g of GAMES.filter(g=>!g.look)){
     const t=btn(null,()=>start(g.id),'tile');
     t.innerHTML=`<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${g.art}</svg>`;
     t.append(el('strong','',g.name),el('span','',g.line),el('em','',best[g.id]!=null?'Best '+best[g.id]+'%':'New'));
