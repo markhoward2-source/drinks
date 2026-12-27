@@ -1,6 +1,6 @@
 /* Movement in The Study: a living banner on the theme's game, drifting pieces inside every game scene,
    themed bursts for a right answer, and a pour from the house on the results page. Loads last. */
-const LIVE_CROP={gatsby:150,dracula:70,moby:205,austen:150,hemingway:215,bond:70,murakami:150,meridian:130,orwell:80,lot49:100,noise:30};
+const LIVE_CROP={gatsby:218,dracula:70,moby:205,austen:250,hemingway:215,bond:70,murakami:150,meridian:130,orwell:80,lot49:100,noise:30};
 function liveBanner(){
   const tile=parlour.querySelector('.tile.feature:not(.wordtile)'),img=tile?.querySelector('img');if(!img||calm())return;
   const f=fam(),show=SHOW[f];if(!show?.sky)return;
