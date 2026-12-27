@@ -22,6 +22,8 @@
 :root[data-look=orwell] #abody .stats>div{border:2px solid var(--ink);border-radius:0}
 :root[data-look=lot49] #abody{border:2px dotted var(--gold);padding:10px 12px}
 :root[data-look=noise] #abody{font-variant-numeric:tabular-nums;background:var(--card);border-top:4px solid var(--gold);padding:12px}
+:root[data-look=melway] #abody .stats>div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:4px}
+:root[data-look=lola] #abody h3{font-family:var(--display);color:var(--gold);border-bottom:1px solid var(--line)}
 /* Easter eggs: the emblem is the button; its touch area is bigger than the art */
 header #crest,header .fan{position:relative;z-index:3;width:max-content;min-width:46px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 header .fan{width:120px}

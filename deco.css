@@ -280,6 +280,7 @@ details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 :root{--s:1;--h:44px}
 :root[data-look=austen]{--s:1.14}
 :root[data-look=hemingway]{--s:.95}
+:root[data-look=lola]{--s:1.02}
 body,:root[data-look] body{font-size:calc(15.5px*var(--s))}
 h1{font-size:24px}
 h2{font-size:calc(18px*var(--s))}

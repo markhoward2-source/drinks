@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="themegames.css">
 <link rel="stylesheet" href="arcade/arcade.css">
 <link rel="stylesheet" href="blueprint.css">
-<script>try{const l=localStorage.getItem('drinks-look');document.documentElement.dataset.look=["noir","ivory","dracula","moby","austen","hemingway","bond","murakami","meridian","orwell","lot49","noise"].includes(l)?l:'noir';document.documentElement.dataset.layout=localStorage.getItem('drinks-layout')==='ledger'?'ledger':'marquee'}catch(e){document.documentElement.dataset.look='noir';document.documentElement.dataset.layout='marquee'}</script>
+<script>try{const l=localStorage.getItem('drinks-look');document.documentElement.dataset.look=["noir","ivory","dracula","moby","austen","hemingway","bond","murakami","meridian","orwell","lot49","noise","melway","lola"].includes(l)?l:'noir';document.documentElement.dataset.layout=localStorage.getItem('drinks-layout')==='ledger'?'ledger':'marquee'}catch(e){document.documentElement.dataset.look='noir';document.documentElement.dataset.layout='marquee'}</script>
 </head>
 <body>
 <main>
@@ -56,12 +56,12 @@
 <h2>Layout</h2>
 <div class="seg" id="layouts"><button type="button" data-layout="marquee">Marquee</button><button type="button" data-layout="ledger">Ledger</button></div>
 <h2>Themes</h2>
-<div class="seg" id="looks"><button type="button" data-look="noir">Gatsby Noir</button><button type="button" data-look="ivory">Gatsby Ivory</button><button type="button" data-look="dracula">Dracula</button><button type="button" data-look="moby">Moby-Dick</button><button type="button" data-look="austen">Austen</button><button type="button" data-look="hemingway">Hemingway</button><button type="button" data-look="bond">James Bond</button><button type="button" data-look="murakami">Murakami</button><button type="button" data-look="meridian">Blood Meridian</button><button type="button" data-look="orwell">1984</button><button type="button" data-look="lot49">Lot 49</button><button type="button" data-look="noise">White Noise</button></div>
+<div class="seg" id="looks"><button type="button" data-look="noir">Gatsby Noir</button><button type="button" data-look="ivory">Gatsby Ivory</button><button type="button" data-look="dracula">Dracula</button><button type="button" data-look="moby">Moby-Dick</button><button type="button" data-look="austen">Austen</button><button type="button" data-look="hemingway">Hemingway</button><button type="button" data-look="bond">James Bond</button><button type="button" data-look="murakami">Murakami</button><button type="button" data-look="meridian">Blood Meridian</button><button type="button" data-look="orwell">1984</button><button type="button" data-look="lot49">Lot 49</button><button type="button" data-look="noise">White Noise</button><button type="button" data-look="melway">Melways</button><button type="button" data-look="lola">Lola in the Mirror</button></div>
 <h2>Your data</h2>
 <div class="seg"><button type="button" id="backup">Back up</button><button type="button" id="restore">Restore</button></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <p id="msg" role="status"></p>
-<p class="ver">Version 69</p>
+<p class="ver">Version 70</p>
 </dialog>
 
 <dialog id="almanac" aria-labelledby="atitle">
@@ -111,12 +111,12 @@
 <script src="art-more.js"></script>
 <script src="eggs.js"></script>
 <script src="eggs-live.js"></script>
-<script src="scenes.js"></script><script src="pour.js"></script><script src="ambient.js"></script>
+<script src="scenes.js"></script><script src="pour.js"></script><script src="ambient.js"></script><script src="au.js"></script>
 <script src="extras.js"></script>
 <script src="games.js"></script>
 <script src="themegames.js"></script>
 <script src="lore.js"></script>
 <script src="words.js"></script>
-<script src="wordgame.js"></script><script src="gamefx.js"></script><script src="arcade/sound.js"></script><script src="arcade/engine.js"></script><script src="arcade/hemingway.js"></script><script src="arcade/gatsby.js"></script><script src="arcade/moby.js"></script><script src="arcade/dracula.js"></script><script src="arcade/bond.js"></script><script src="arcade/austen.js"></script><script src="arcade/orwell.js"></script><script src="arcade/lot49.js"></script><script src="arcade/murakami.js"></script><script src="arcade/meridian.js"></script><script src="arcade/noise.js"></script><script src="back.js"></script>
+<script src="wordgame.js"></script><script src="gamefx.js"></script><script src="arcade/sound.js"></script><script src="arcade/engine.js"></script><script src="arcade/hemingway.js"></script><script src="arcade/gatsby.js"></script><script src="arcade/moby.js"></script><script src="arcade/dracula.js"></script><script src="arcade/bond.js"></script><script src="arcade/austen.js"></script><script src="arcade/orwell.js"></script><script src="arcade/lot49.js"></script><script src="arcade/murakami.js"></script><script src="arcade/meridian.js"></script><script src="arcade/noise.js"></script><script src="arcade/melway.js"></script><script src="arcade/lola.js"></script><script src="back.js"></script>
 </body>
 </html>

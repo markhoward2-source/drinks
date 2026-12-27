@@ -35,8 +35,18 @@ T={
  display='Archivo,sans-serif',body='Work,sans-serif',faces=[('Archivo','archivo-black')]+SANS,scale='The Consumer Index',levels=lv('Recalled','Generic Brand','In the Trolley','Top Shelf','Pure Signal'),
  quotes=['~Aisle nine. Everything hums.','~Brand name or generic? Taste before deciding.','~The radio says stay indoors. Fine by me.'],
  css=card('border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:6px;background:var(--card)','border-radius:6px')),
+'melway':dict(n='12',name='The Hook Turn',label='Melways',scheme='light',bg='#f3edd6',card='#fffaea',ink='#1c2420',dim='#525a52',line='#c3bd9c',accent='#c22a1c',on='#ffffff',second='#1b6a9a',
+ display='Overpass,sans-serif',body='Work,sans-serif',faces=[('Overpass','overpass',800)]+SANS,scale='The Road Rating',levels=lv('Dead End','Detour','Through Road','Main Road','Freeway'),
+ quotes=['~Map 43, square F7. Meet you there.','~Someone else can navigate. You pour.','~Indicate early. Sip slowly.'],
+ css='body{background:repeating-linear-gradient(90deg,transparent 0 59px,rgba(27,106,154,.16) 59px 60px),repeating-linear-gradient(transparent 0 59px,rgba(27,106,154,.16) 59px 60px),var(--bg);background-size:100% 420px;background-repeat:no-repeat}\n'+card('border:1px solid var(--line);border-left:7px solid #e9a21b;border-radius:4px;background:var(--card)','border-radius:4px')),
+'lola':dict(n='13',name='The Orange Van',label='Lola in the Mirror',scheme='dark',bg='#12171b',card='#1b2329',ink='#f1e9da',dim='#aab4b6',line='#35474f',accent='#f08a35',on='#1a0e04',second='#9ccbd4',
+ display='Caveat,cursive',body='Work,sans-serif',faces=[('Caveat','caveat',700)]+SANS,scale='The Mirror Scale',levels=lv('Cracked','Smudged','Clear Enough','Bright Glass','Masterpiece'),
+ quotes=['~River down there. Ink up here. Glass in hand.','~Look again. The mirror has time.','~Four flat tyres and nowhere better to be.'],
+ css='body{background:radial-gradient(90% 400px at 50% 0,#24404a,transparent) no-repeat,var(--bg)}\n'+card('border:1.5px solid var(--line);border-radius:18px 4px 18px 4px;background:var(--card)','border-radius:50%/50%')),
 }
 CRESTS={
+ 'melway':P('M2 5l6-2 8 2 6-2v16l-6 2-8-2-6 2zM8 3v16M16 5v16')+P('M4 15c5 0 3-6 9-6 3 0 3 3 7 2'),
+ 'lola':'<ellipse cx="12" cy="10" rx="7" ry="9"/><path d="M12 19v3M7 22h10M9 7q1-3 4-3"/>',
  'bond':P('M3 7l9 4 9-4v10l-9-4-9 4z')+C(12,12,2,'fill="currentColor"'),
  'murakami':P('M10 4a8 8 0 1 0 8 12 6.500 6.500 0 0 1-8-12z')+C(18,6,2.5,'fill="currentColor"'),
  'meridian':P('M5 15a7 7 0 0 1 14 0z','fill="currentColor"')+P('M1 15h22M4 19h5l2-2h3l2 2h4'),
@@ -59,4 +69,9 @@ SETS={
    lambda a,bg,on:P('M6 6h60v60H6z',f'fill="{a}" stroke="{bg}" stroke-width="7" stroke-dasharray="0 10" stroke-linecap="round"')+P('M15 15h42v42H15z',f'fill="none" stroke="{on}" stroke-width="1.5"')+plus(on,13,7)),
  '11':S(P('M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM8 8h8M8 12h8M8 16h5'),P('M3 3h9l9 9-9 9-9-9z')+C(7.5,7.5,1.5),P('M6 6h12l-2 15H8zM6 6l1-3h10l1 3M8 11h8M8 15h8'),C(12,12,9)+P('M12 3v6M7 12q2.500-4 5 0t5 0'),
    lambda a,bg,on:C(36,36,34,f'fill="{a}"')+C(36,36,29,f'fill="none" stroke="{on}" stroke-width="1.5" stroke-dasharray="2 4"')+plus(on,14,8),w=1.6),
+ '12':S(P('M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14'),P('M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18'),P('M6 4h12l-1.500 17h-9zM6.500 9h11'),C(12,12,9)+C(12,12,2)+P('M12 3v7M4.500 16.500l6-3.500M19.500 16.500l-6-3.500'),
+   lambda a,bg,on:P('M36 3L68 17V40Q62 62 36 70Q10 62 4 40V17Z',f'fill="{a}"')+P('M36 10L61 21V39Q56 55 36 63Q16 55 11 39V21Z',f'fill="none" stroke="{on}" stroke-width="2"')+plus(on,12,7),w=1.6),
+ '13':S(P('M5 3h13a1 1 0 0 1 1 1v17H6a2 2 0 0 1-2-2V4zM4 19a2 2 0 0 1 2-2h13M8 8q4-4 7 0t-4 5'),P('M9 3h6v4H9zM7 7h10l2 5v9H5v-9zM8 15h8'),P('M5 8h12v13H5zM17 11h2a3 3 0 0 1 0 6h-2M8 3q-2 2 0 3M13 3q-2 2 0 3'),'<ellipse cx="12" cy="11" rx="7" ry="9"/>'+P('M8 22h8M12 20v2M9 8q1-3 4-3'),
+   lambda a,bg,on:f'<ellipse cx="36" cy="36" rx="30" ry="34" fill="{a}"/><ellipse cx="36" cy="36" rx="24" ry="28" fill="none" stroke="{on}" stroke-width="2"/>'+P('M22 26q3-11 13-13',f'fill="none" stroke="{on}" stroke-width="2.5" stroke-linecap="round" opacity=".6"')+plus(on,11,6)),
+
 }

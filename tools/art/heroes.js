@@ -228,6 +228,27 @@ HERO.noise=c=>{
   shelf(292);
   grain(c,5000,.1);
 };
+HERO.melway=c=>{
+  const card='M40 46L150 28L250 52L360 30V250L250 272L150 248L40 270Z';c.shadowColor='rgba(40,30,0,.35)';c.shadowBlur=14;c.shadowOffsetY=8;fill(c,card,'#fbf5de');c.shadowColor='transparent';
+  clip(c,card,()=>{for(let i=0;i<14;i++)fill(c,`M${R(40,330)} ${R(30,240)}h${R(24,60)}v${R(18,40)}h-${R(24,60)}z`,'#c2df9c');line(c,'M30 210C110 160 190 260 370 170','#8cc7e6',20);
+    for(let x=48;x<360;x+=26){line(c,`M${x} 20L${x+R(-10,10)} 280`,'#8d8a72',5);line(c,`M${x} 20L${x+R(-10,10)} 280`,'#fff',3)}for(let y=52;y<270;y+=28){line(c,`M30 ${y}L370 ${y+R(-9,9)}`,'#8d8a72',5);line(c,`M30 ${y}L370 ${y+R(-9,9)}`,'#fff',3)}
+    for(const[d,col]of[['M30 108C130 92 230 138 370 118','#f0a019'],['M224 20C210 110 236 180 226 280','#e4512f']]){line(c,d,'#7a5a18',11);line(c,d,col,8)}
+    c.setLineDash([11,8]);line(c,'M76 228V170H150V136H232V90H300','#c22a1c',6);c.setLineDash([])});
+  for(const x of[150,250]){fill(c,`M${x-9} 28h18v244h-18z`,lg(c,x-9,0,x+9,0,'rgba(90,70,20,0)','rgba(90,70,20,.22)','rgba(255,255,255,.28)','rgba(90,70,20,0)'))}
+  line(c,card,'#5a5236',2);fill(c,'M300 90C282 68 284 48 300 48C316 48 318 68 300 90Z','#c22a1c');dot(c,300,62,6,'#fff');dot(c,76,228,7,'#1b6a9a');dot(c,76,228,3,'#fff');grain(c,6000,.1);
+};
+HERO.lola=c=>{
+  dot(c,200,150,134,rg(c,200,120,10,140,'#2c5260','#162830','rgba(18,23,27,0)'));
+  ell(c,200,258,150,18,'rgba(0,0,0,.4)');
+  fill(c,'M96 214V128Q96 100 126 98H250Q272 98 286 122L308 158Q326 164 326 178V214Z',lg(c,0,98,0,216,'#ffab52','#ee7a22','#a04a0e'));line(c,'M96 214V128Q96 100 126 98H250Q272 98 286 122L308 158Q326 164 326 178V214Z','#4a2206',3);
+  for(const[x,w]of[[110,44],[160,44],[210,40]]){fill(c,`M${x} 112h${w}v34h-${w}z`,lg(c,x,112,x+w,146,'#48646e','#131c22'));line(c,`M${x+7} 119h14`,'rgba(255,255,255,.4)',2)}
+  fill(c,'M258 112H268L294 146H258Z','#24363e');line(c,'M98 164H322','#f8e8c8',5);dot(c,320,178,5,'#ffe9a0');
+  stipple(c,P('M96 170H326V214H96Z'),[96,170,230,44],500,'rgba(100,40,8,.5)',.6,2.4);
+  for(const x of[136,278]){fill(c,`M${x-28} 240Q${x-34} 200 ${x} 204Q${x+34} 200 ${x+28} 240Q${x} 246 ${x-28} 240Z`,'#121212');dot(c,x,226,11,'#8d8f8a');dot(c,x,226,4,'#2a2c28')}
+  line(c,'M52 214L40 258M76 214L90 258','#4a361c',6);ell(c,64,158,42,62,lg(c,22,0,106,0,'#6a4a1c','#f0d48a','#8a6428'));ell(c,64,158,34,54,lg(c,0,104,0,212,'#c9e0e6','#4b6a78','#1f313c'));
+  line(c,'M76 124C54 122 48 140 50 150L40 166L52 170L50 180L56 184C56 196 68 198 76 194','#fff8ea',3);dot(c,58,150,2.6,'#fff8ea');line(c,'M76 124C96 132 92 158 86 174C94 188 90 200 92 204','#fff8ea',3);
+  dot(c,330,56,16,'#eef2e4');for(let i=0;i<40;i++)dot(c,R(30,370),R(14,88),R(.5,1.5),'rgba(232,240,255,.8)');grain(c,5000,.1);
+};
 /* figures that move inside the Easter eggs, drawn in the egg's own 360 x 640 coordinates: [x, y, w, h, draw] */
 function swell(c,y,h,col,foam,o){let d=`M-80 ${y}`;for(let x=-80;x<440;x+=60)d+=`C${x+16+o} ${y-24} ${x+40+o} ${y-22} ${x+40+o} ${y-7}C${x+44+o} ${y+5} ${x+54+o} ${y+4} ${x+60} ${y}`;
   fill(c,d+`V${y+h}H-80Z`,lg(c,0,y-20,0,y+h,col[0],col[1]));

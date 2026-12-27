@@ -34,3 +34,5 @@ Each theme has one game in themegames.js: a GAMES entry with `look`, and a PLAY 
 - `eggs-live.js`: frame-by-frame canvas figures (galloping horse, walking cat).
 - `scenes.js`: every Easter egg as a scene drawn each frame. `pour.js`: the pour engine; a theme adds a `ROOM`, a `BAR` entry (vessel and bottle) and, if needed, a `VESSEL`. `ambient.js`: header drift, save seal and bare shelf; a theme adds a `BIT` particle and a `DRIFT`. `gamefx.js`: movement in The Study.
 - The standard for any new animation is the Blood Meridian egg: drawn per frame, layered, lit, with joints and weight where something moves. Always give a reduced-motion still.
+
+The Melways and Lola in the Mirror looks keep their art, egg scenes, pour rooms, particles and seals together in `au.js`; their games are `arcade/melway.js` and `arcade/lola.js`.

@@ -193,7 +193,9 @@ world:['Many drinks are tied to a place, and some names are legally protected to
 't-meridian':['Agave spirits come from the desert plants of Mexico. Tequila is one kind, from blue Weber agave; mezcal can use many.',['Tequila','Mezcal','Reposado','Sotol']],
 't-orwell':['Drinking is full of confident nonsense. Stamp each claim true or false and read the reason.',['Absinthe','Sherry','Port','Vodka']],
 't-lot49':['A secret language sits behind every bar and cellar. Unscramble each word from its meaning.',['Whisky','Sherry','Champagne','Old Fashioned']],
-'t-noise':['An Australian standard drink holds 10 grams of alcohol. Litres × ABV × 0.789 gives the count, and most glasses hold more than one.',['Lager','Champagne','Gin','Dry cider']]};
+'t-noise':['An Australian standard drink holds 10 grams of alcohol. Litres × ABV × 0.789 gives the count, and most glasses hold more than one.',['Lager','Champagne','Gin','Dry cider']],
+'t-melway':['Victoria has more than twenty wine regions, several within about an hour of the city. Pick the direction you would point the bonnet.',['Pinot Noir','Chardonnay','Shiraz','Sauvignon Blanc']],
+'t-lola':['A few drinks everybody should know, seen the wrong way round. A short note on each one follows your answer.',['Mojito','Negroni','Absinthe','Grog']]};
 
 /* The Library: every drink the games know about, searchable */
 function library(){

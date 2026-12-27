@@ -44,7 +44,9 @@ GAMES.push(
  {id:'t-meridian',look:'meridian',name:'The Agave Trail',line:'Cross the desert on what you know'},
  {id:'t-orwell',look:'orwell',name:'Ministry of Truth',line:'Stamp out drinking myths'},
  {id:'t-lot49',look:'lot49',name:'The Dead Letter Office',line:'Unscramble the secret words'},
- {id:'t-noise',look:'noise',name:'Aisle Nine',line:'Count the standard drinks'});
+ {id:'t-noise',look:'noise',name:'Aisle Nine',line:'Count the standard drinks'},
+ {id:'t-melway',look:'melway',name:'Out of Town',line:'Which way to the wine country?'},
+ {id:'t-lola',look:'lola',name:'Backwards Glass',line:'Read the names in the mirror'});
 
 /* ---------- West Egg (dark): pour by hand ---------- */
 const SPEAKEASY=[
@@ -367,4 +369,38 @@ PLAY['t-noise']=()=>{
     paint(v);progress(cart.length,i);show(...kick('How many standard drinks?',name),shelf,read,r,go);
   };
   scan(0);
+};
+
+/* ---------- Melways: which way out of town? (bearings from central Melbourne) ---------- */
+const REGIONS=[['Yarra Valley','NE','Cool-climate pinot noir, chardonnay and sparkling, about an hour out past Lilydale.'],['Mornington Peninsula','S','Sea breezes on both sides: pinot noir and chardonnay country.'],['Geelong','SW','Down the highway and round the bay, with pinot noir and shiraz.'],['Macedon Ranges','NW','High and cold, which suits sparkling wine.'],['Heathcote','N','Old red soils and big shiraz.'],['Rutherglen','NE','Up by the Murray, famous for fortified muscat.'],['Grampians','W','A long drive for peppery shiraz.'],['Gippsland','E','A huge, scattered region of small cellar doors, known for pinot noir.'],['Sunbury','NW','One of the oldest vineyard districts in the state, near the airport.']];
+PLAY['t-melway']=()=>{
+  const trip=some(REGIONS,6);
+  const go=i=>{
+    const[name,way,note]=trip[i],rose=box('rose');let done=false;
+    rose.style.cssText='display:grid;grid-template-columns:repeat(3,64px);gap:10px;justify-content:center;margin:8px 0';
+    for(const d of['NW','N','NE','W','','E','SW','S','SE']){
+      if(!d){const c=el('span','','CBD');c.style.cssText='display:grid;place-items:center;font-weight:700;letter-spacing:.1em;opacity:.7';rose.append(c);continue}
+      const b=btn(d,()=>{if(done)return;done=true;const ok=d===way;mark(ok,rose);for(const x of rose.querySelectorAll('button')){x.disabled=true;if(x.textContent===way)x.classList.add('primary')}
+        fact((ok?'That is the way. ':name+' is '+way+' of the city. ')+note);onward(i,trip.length,go,'Next run')});
+      b.style.minHeight='52px';rose.append(b)}
+    progress(trip.length,i);show(...kick('From the middle of Melbourne, which way?',name),rose);
+  };
+  go(0);
+};
+
+/* ---------- Lola in the Mirror: names written backwards ---------- */
+const GLASS=[['MOJITO','White rum, lime, mint, sugar and soda.'],['NEGRONI','Equal parts gin, red vermouth and Campari.'],['ABSINTHE','Strong anise spirit, once blamed for all sorts of things.'],['GIMLET','Gin and lime, sharp and short.'],['SHANDY','Beer cut with lemonade.'],['DAIQUIRI','Rum, lime juice and sugar, shaken.'],['SANGRIA','Red wine steeped with fruit.'],['VERMOUTH','Wine fortified and flavoured with herbs.'],['MARTINI','Gin and a little dry vermouth.'],['BELLINI','Sparkling wine with white peach.'],['SAZERAC','Rye, bitters and an absinthe rinse, from New Orleans.'],['PALOMA','Tequila and grapefruit soda.']];
+PLAY['t-lola']=()=>{
+  const pages=some(GLASS,6);
+  const go=i=>{
+    const[word,clue]=pages[i],glass=el('p','gbig',word),opts=box('choices');let done=false;
+    glass.style.cssText='transform:scaleX(-1)'+(i>2?' scaleY(-1)':'')+';letter-spacing:.14em';
+    opts.style.cssText='display:grid;gap:10px';
+    const names=shuffle([word,...some(GLASS.map(g=>g[0]).filter(w=>w!==word),2)]);
+    for(const n of names){const b=btn(n[0]+n.slice(1).toLowerCase(),()=>{if(done)return;done=true;const ok=n===word;mark(ok,opts);for(const x of opts.children){x.disabled=true;if(x.textContent.toUpperCase()===word)x.classList.add('primary')}
+      glass.style.transition=calm()?'none':'transform .6s';glass.style.transform='none';fact(word[0]+word.slice(1).toLowerCase()+': '+clue);onward(i,pages.length,go,'Next page')});opts.append(b)}
+    progress(pages.length,i);show(...kick(i>2?'Upside down in the river. What does it say?':'Caught in the mirror. What does it say?',''),glass,opts);
+    play.stage.querySelector('.gbig:empty')?.remove();
+  };
+  go(0);
 };

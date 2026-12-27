@@ -1,6 +1,6 @@
 /* Movement in The Study: a living banner on the theme's game, drifting pieces inside every game scene,
    themed bursts for a right answer, and a pour from the house on the results page. Loads last. */
-const LIVE_CROP={gatsby:218,dracula:70,moby:205,austen:250,hemingway:215,bond:70,murakami:150,meridian:130,orwell:80,lot49:100,noise:30};
+const LIVE_CROP={gatsby:218,dracula:70,moby:205,austen:250,hemingway:215,bond:70,murakami:150,meridian:130,orwell:80,lot49:100,noise:30,melway:150,lola:200};
 function liveBanner(){
   const tile=parlour.querySelector('.tile.feature:not(.wordtile)'),img=tile?.querySelector('img');if(!img||calm())return;
   const f=fam(),show=SHOW[f];if(!show?.sky)return;
@@ -40,7 +40,7 @@ function housePour(ring){
   const pc=parseInt(ring.querySelector('.arc')?.getAttribute('stroke-dasharray'))||0;
   const cv=document.createElement('canvas');cv.className='reward';cv.setAttribute('role','img');cv.setAttribute('aria-label',pc>=50?'The house pours you one':'An empty glass, waiting');ring.before(cv);
   const r=Math.min(2,devicePixelRatio||1);cv.width=PW*r;cv.height=PH*r;const c=cv.getContext('2d');c.scale(r,r);
-  const kind={gatsby:'Sparkling',dracula:'Red wine',moby:'Rum',austen:'Cocktail',hemingway:'Rum',bond:'Cocktail',murakami:'Whisky',meridian:'Tequila',orwell:'Gin',lot49:'Beer',noise:'Cider & ginger beer'}[fam()];
+  const kind={gatsby:'Sparkling',dracula:'Red wine',moby:'Rum',austen:'Cocktail',hemingway:'Rum',bond:'Cocktail',murakami:'Whisky',meridian:'Tequila',orwell:'Gin',lot49:'Beer',noise:'Cider & ginger beer',melway:'Beer',lola:'Rum'}[fam()];
   const draw=t=>{c.save();pourFrame(c,t,lookNow(),kind,pc<50);c.restore()};
   if(calm()){draw(5);return}draw(0);animateCanvasInDialog(cv,draw);
 }

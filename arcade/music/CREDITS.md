@@ -7,6 +7,8 @@ Changes: trimmed to a loop, levels adjusted, re-encoded. The Gatsby track is als
 
 | Game | Track |
 |---|---|
+| melway | "Porch Swing Days - faster" |
+| lola | "Windswept" |
 | gatsby | "Dispersion Relation" |
 | dracula | "Morgana Rides" |
 | moby | "Hiding Your Reality" |

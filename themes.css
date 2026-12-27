@@ -89,3 +89,20 @@
 :root[data-look=noise] #list .card{border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:6px;background:var(--card)}
 :root[data-look=noise] #list .card::before,:root[data-look=noise] #list .card::after{display:none}
 :root[data-look=noise] #list .card .ph,:root[data-look=noise] #list .card img{border-radius:6px;outline:0}
+@font-face{font-family:Overpass;src:url(overpass-latin-800-normal.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
+:root[data-look=melway]{--bg:#f3edd6;--card:#fffaea;--ink:#1c2420;--dim:#525a52;--line:#c3bd9c;--gold:#c22a1c;--glow:#c22a1c;--on:#ffffff;--second:#1b6a9a;--display:Overpass,sans-serif;--body:Work,sans-serif;color-scheme:light}
+:root[data-look=melway] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23c22a1c' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E")}
+:root[data-look=melway] .ph{text-shadow:none!important;box-shadow:none!important}
+:root[data-look=melway] #list .card.top{box-shadow:0 0 0 2px var(--gold)}
+:root[data-look=melway] #list .card.top .meta{font-weight:700}
+:root[data-look=melway] body{background:repeating-linear-gradient(90deg,transparent 0 59px,rgba(27,106,154,.16) 59px 60px),repeating-linear-gradient(transparent 0 59px,rgba(27,106,154,.16) 59px 60px),var(--bg);background-size:100% 420px;background-repeat:no-repeat}
+:root[data-look=melway] #list .card{border:1px solid var(--line);border-left:7px solid #e9a21b;border-radius:4px;background:var(--card)}
+:root[data-look=melway] #list .card::before,:root[data-look=melway] #list .card::after{display:none}
+:root[data-look=melway] #list .card .ph,:root[data-look=melway] #list .card img{border-radius:4px;outline:0}
+@font-face{font-family:Caveat;src:url(caveat-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+:root[data-look=lola]{--bg:#12171b;--card:#1b2329;--ink:#f1e9da;--dim:#aab4b6;--line:#35474f;--gold:#f08a35;--glow:#f08a35;--on:#1a0e04;--second:#9ccbd4;--display:Caveat,cursive;--body:Work,sans-serif;color-scheme:dark}
+:root[data-look=lola] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23f08a35' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E")}
+:root[data-look=lola] body{background:radial-gradient(90% 400px at 50% 0,#24404a,transparent) no-repeat,var(--bg)}
+:root[data-look=lola] #list .card{border:1.5px solid var(--line);border-radius:18px 4px 18px 4px;background:var(--card)}
+:root[data-look=lola] #list .card::before,:root[data-look=lola] #list .card::after{display:none}
+:root[data-look=lola] #list .card .ph,:root[data-look=lola] #list .card img{border-radius:50%/50%;outline:0}

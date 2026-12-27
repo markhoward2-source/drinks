@@ -178,7 +178,7 @@ function pourFrame(c,t,look,category,dry){
   const sw=stands?34:v.pts[v.pts.length-1][1]+9;
   c.fillStyle='rgba(0,0,0,.45)';c.beginPath();c.ellipse(cx,BARTOP+9,sw,4.5,0,0,TAU);c.fill();c.translate(0,sit);
   /* stem, foot and handle sit behind the bowl */
-  const metal=v.metal?hgrad(c,cx-40,cx+40,'#4e545a',v.metal,'#f1f4f6',v.metal,'#43484e'):null,pale=look==='ivory'||/austen|noise|orwell|hemingway/.test(fam),edge=metal||(pale?'rgba(45,72,82,.72)':'rgba(235,248,250,.85)');
+  const metal=v.metal?hgrad(c,cx-40,cx+40,'#4e545a',v.metal,'#f1f4f6',v.metal,'#43484e'):null,pale=look==='ivory'||/austen|noise|orwell|hemingway|melway/.test(fam),edge=metal||(pale?'rgba(45,72,82,.72)':'rgba(235,248,250,.85)');
   if(v.stem){c.strokeStyle=edge;c.lineWidth=metal?8:4;c.beginPath();c.moveTo(cx,base);c.lineTo(cx,BARTOP-3);c.stroke();if(metal)disc(c,cx,(base+BARTOP)/2,8,metal);c.fillStyle=metal||'rgba(235,248,250,.35)';c.beginPath();c.ellipse(cx,BARTOP-2,30,5.5,0,0,TAU);c.fill();c.lineWidth=1.5;c.stroke()}
   if(v.foot){c.fillStyle=pale?'rgba(110,142,156,.55)':'rgba(235,248,250,.4)';c.beginPath();c.moveTo(cx-10,base);c.lineTo(cx+10,base);c.lineTo(cx+24,BARTOP-2);c.lineTo(cx-24,BARTOP-2);c.fill();c.strokeStyle=edge;c.lineWidth=1.5;c.stroke()}
   if(v.handle){const y0=rim+(base-rim)*.16,y1=rim+(base-rim)*.74,x=cx+halfAt(v,y0)-2;c.strokeStyle=edge;c.lineWidth=metal?9:6;c.beginPath();c.moveTo(x,y0);c.bezierCurveTo(x+34,y0-6,x+32,y1+10,cx+halfAt(v,y1)-2,y1);c.stroke()}
