@@ -268,10 +268,12 @@ function whaleboat(c,t,x,y,tilt){
   line(c,'#d8a24a',1.4,-62,-7,60,-9);line(c,'rgba(216,162,74,.45)',.8,-52,2,52,0);line(c,'rgba(216,162,74,.3)',.8,-44,9,44,8);
   /* the harpooner in the bow */
   const rise=sease((t-2.2)/.8),thrown=t>3.55,back=sease((t-3)/.5);
+  c.save();c.scale(-1,1); /* he stands in the right-hand end, facing the whale */
   c.fillStyle=K;bone(c,-52,-6,-56,-22-rise*5,7,8);bone(c,-44,-6,-54,-22-rise*5,7,8);
   const sx=-55+(thrown?-6:back*4),sy=-40-rise*6;bone(c,-55,-21-rise*5,sx,sy,9,10);disc(c,sx-2,sy-9,5,K);
   const hx=thrown?sx-18:sx+4+back*10,hy=sy-6-(thrown?0:back*4);bone(c,sx,sy,hx,hy,5,4);
   if(!thrown){line(c,'#c9ced2',1.8,hx+22,hy-6,hx-34,hy+8);poly(c,'#e8edf0',[[hx-44,hy+11],[hx-33,hy+4],[hx-31,hy+11]])}
+  c.restore();
   c.restore();
 }
 function mobyScene(c,t){
@@ -283,7 +285,7 @@ function mobyScene(c,t){
   seaLayer(c,t,372,9,46,1.3,0,'#1f4a63','#0c2538','rgba(196,226,238,.45)');
   seaLayer(c,t,402,12,58,1.6,2,'#1a425c','#0a2034','rgba(206,232,242,.55)');
   /* the whale: a hump goes by, then the breach, then she lies alongside */
-  if(t<1.5){const x=390-t*230;c.fillStyle='#cfd9d6';c.beginPath();c.ellipse(x,404,52,Math.max(0,Math.sin(t/1.5*Math.PI))*17,0,Math.PI,0);c.fill();splash(c,t,.5,x-40,402,26,.45,51)}
+  if(t<1.5){const x=390-t*230;c.save();c.beginPath();c.rect(-60,0,480,405);c.clip();c.translate(x+40,462-Math.sin(t/1.5*Math.PI)*30);c.rotate(.04);c.scale(.8,.8);spermWhale(c,Math.sin(t*3)*.2,0);c.restore();splash(c,t,.5,x-40,402,26,.45,51)}
   const k=(t-1.25)/2.05;
   if(k>0&&k<1){const x=272-k*190,y=520-Math.sin(k*Math.PI)*330,rot=.95-k*1.85;
     c.save();c.translate(x,y);c.rotate(rot);c.scale(1.02,1.02);spermWhale(c,Math.sin(t*5)*.45,sease(k*2.4));c.restore();
@@ -297,9 +299,9 @@ function mobyScene(c,t){
   seaLayer(c,t,438,15,52,2,4,'#163a55','#081a2c','rgba(220,240,248,.65)');
   const bx=120+Math.sin(t*.8)*5+sclamp(t/3)*10,by=seaY(bx,t,462,12,66,2.1,1)-10;
   whaleboat(c,t,bx+6,by,Math.atan2(seaY(bx+30,t,462,12,66,2.1,1)-seaY(bx-30,t,462,12,66,2.1,1),60)*.9);
-  if(t>3.55){const u=sclamp((t-3.55)/.5),x0=bx-60,y0=by-56,x1=200,y1=404,hx=x0+(x1-x0)*u,hy=y0+(y1-y0)*u-Math.sin(u*Math.PI)*42;
+  if(t>3.55){const u=sclamp((t-3.55)/.5),x0=bx+60,y0=by-56,x1=226,y1=404,hx=x0+(x1-x0)*u,hy=y0+(y1-y0)*u-Math.sin(u*Math.PI)*42;
     line(c,'#e8edf0',2,hx,hy,hx-(x1-x0)*.16,hy-(y1-y0)*.16+Math.cos(u*Math.PI)*10);
-    c.strokeStyle='rgba(225,200,150,.85)';c.lineWidth=1.1;c.beginPath();c.moveTo(x0+14,by-20);c.quadraticCurveTo((x0+hx)/2,Math.max(y0,hy)+30*(1-u)+6,hx,hy);c.stroke()}
+    c.strokeStyle='rgba(225,200,150,.85)';c.lineWidth=1.1;c.beginPath();c.moveTo(x0-14,by-20);c.quadraticCurveTo((x0+hx)/2,Math.max(y0,hy)+30*(1-u)+6,hx,hy);c.stroke()}
   seaLayer(c,t,490,17,70,2.3,1.2,'#0f2c44','#040d18','rgba(226,244,250,.55)');
   c.lineWidth=1;for(let i=0;i<110;i++){const y=sfrac(sr(i,41)+t*(1.3+sr(i,42)*.5))*700-30,x=sr(i,43)*520-100+y*.2;line(c,`rgba(180,215,232,${.16+.2*sr(i,44)})`,1,x,y,x+4,y+17)}
 }
@@ -544,9 +546,19 @@ scene('murakami',tokyoNight,3.2);
 function walker(c,x,y,s,phase,col){
   c.save();c.translate(x,y);c.scale(s,s);c.fillStyle=c.strokeStyle=col;
   const a=Math.sin(phase),b=Math.sin(phase+Math.PI),up=v=>Math.max(0,Math.cos(phase+v))*4;
-  for(const[sw,v]of[[a,0],[b,Math.PI]]){const kx=sw*6,ky=-17,fx=sw*12,fy=-up(v);bone(c,0,-34,kx,ky,7,5.5);bone(c,kx,ky,fx,fy,5.5,4.5);bone(c,fx,fy,fx+5,fy,4.5,4)}
-  poly(c,col,[[-8,-62],[8,-62],[9,-44],[13,-22],[-11,-22],[-8,-44]]);bone(c,0,-60,b*9,-40,6,4.5);disc(c,1,-70,6.8,col);
-  c.beginPath();c.ellipse(1,-75,9,2.4,0,0,TAU);c.fill();c.fillRect(-5,-81,12,6);c.restore();
+  const sh=d=>{c.fillStyle=col;c.fill(new Path2D(d))};
+  /* legs and polished boots */
+  for(const[sw,v]of[[a,0],[b,Math.PI]]){const kx=sw*6,ky=-17,fx=sw*12,fy=-up(v);bone(c,0,-33,kx,ky,8,5.5);bone(c,kx,ky,fx,fy-3,5.5,4);sh(`M${fx-3.5},${fy-9}L${fx+3},${fy-9}L${fx+3},${fy-4}Q${fx+9},${fy-3} ${fx+9},${fy}L${fx-4},${fy}Z`)}
+  /* overcoat: turned collar, belt, hem swinging with the stride; hands in pockets */
+  const h=a*2.4;
+  sh(`M-3,-64C-10,-62 -11,-56 -9,-48L-7,-42C-9,-34 ${-12-h},-24 ${-14-h},-16C-5,-13 5,-20 ${13-h},-15C11,-28 8,-36 7,-42L9,-52C11,-60 7,-64 3,-65Z`);
+  sh('M-4,-65L-8,-70L0,-66L7,-71L5,-63Z');
+  line(c,'rgba(235,230,215,.5)',1.1,-7,-42,7,-42);line(c,'rgba(235,230,215,.28)',.8,1,-63,3,-20);
+  bone(c,-1,-58,-6+b*3,-47,6,4.6);bone(c,-6+b*3,-47,2,-39,4.6,3.8);
+  /* head with a brimmed hat pulled low */
+  sh('M-3,-70C-4,-78 8,-79 8,-72L9,-69L7,-68C7,-64 2,-63 0,-65C-2,-66 -3,-68 -3,-70Z');
+  sh('M-10,-75Q1,-79 13,-74Q12,-72 6,-73L-6,-73Q-10,-73 -10,-75Z');sh('M-5,-75C-6,-84 8,-85 8,-75Z');
+  line(c,'#a8131a',1.6,-5,-76,8,-76);c.restore();
 }
 function orwellCity(c,t){
   const RED='#a8131a',INK='#141414';
@@ -675,7 +687,7 @@ function aisleScene(c,t){
   if(on){const a=t*6;for(let i=0;i<2;i++){const an=a+i*Math.PI,g=c.createRadialGradient(VX,54,4,VX,54,300);g.addColorStop(0,`rgba(225,60,110,${.45*on})`);g.addColorStop(1,'rgba(225,60,110,0)');c.fillStyle=g;c.beginPath();c.moveTo(VX,54);c.arc(VX,54,300,an-.24,an+.24);c.fill()}
     c.fillStyle='#37474a';c.fillRect(VX-22,56,44,9);c.fillStyle='#e0426f';c.beginPath();c.arc(VX,56,17,Math.PI,0);c.fill();line(c,'rgba(255,255,255,.8)',3,VX-9,50,VX-5,43);halo(c,VX,48,40,'255,120,160',.8*on)}
   /* the public address words scroll across the foot of the window */
-  if(t>3){c.save();c.beginPath();c.rect(VX-90,VY+56,180,22);c.clip();c.fillStyle='#1c2628';c.fillRect(VX-90,VY+56,180,22);c.fillStyle='#ff8fae';c.font='700 13px monospace';c.textAlign='left';c.fillText('SHELTER IN PLACE  \u00b7  AIRBORNE EVENT  \u00b7  SHELTER IN PLACE',VX+90-(t-3)*96,VY+72);c.restore()}
+  if(t>3){c.save();c.beginPath();c.rect(VX-90,VY+56,180,22);c.clip();c.fillStyle='#1c2628';c.fillRect(VX-90,VY+56,180,22);c.fillStyle='#ff8fae';c.font='700 13px monospace';c.textAlign='left';c.fillText('SHELTER IN PLACE  \u00b7  AIRBORNE EVENT  \u00b7  SHELTER IN PLACE',VX-60-(t-3)*60,VY+72);c.restore()}
   /* the trolley, rattling ahead of you */
   const bx=180+Math.sin(t*2.3)*4,by=470+Math.abs(Math.sin(t*9))*2.2;
   c.strokeStyle='#44575a';c.lineWidth=2;c.beginPath();c.moveTo(bx-62,by-44);c.lineTo(bx+62,by-44);c.lineTo(bx+46,by+22);c.lineTo(bx-46,by+22);c.closePath();c.stroke();
