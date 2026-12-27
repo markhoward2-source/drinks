@@ -162,6 +162,6 @@ function nightCat(c,t){
   c.strokeStyle='rgba(230,234,252,.9)';c.lineWidth=.8;for(const s of[-1,1])for(let i=0;i<3;i++){c.beginPath();c.moveTo(1+ex+s*7,5+i*2);c.quadraticCurveTo(1+ex+s*18,3+i*3,1+ex+s*28,4+i*5);c.stroke()}
   c.restore();
   c.translate(0,-bob);
-  leg(-24,0,'#d9def4');leg(38,.25,'#d9def4');
+  leg(-24,0,fur);leg(38,.25,fur);
   c.restore();
 }

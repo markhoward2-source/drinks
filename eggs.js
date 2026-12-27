@@ -134,7 +134,7 @@ function egg(){
   stage(o,key);
   const q=(sel,k,opt)=>o.querySelectorAll(sel).forEach((n,i)=>{n.style.transformOrigin=n.matches('.pc')?'0 0':'center';n.style.transformBox=n.matches('.pc')?'view-box':'fill-box';if(n.matches('.pc'))n.style.transformOrigin='0 0';n.animate(typeof k==='function'?k(i):k,typeof opt==='function'?opt(i):opt)});
   let timer;
-  eggOff=()=>{clearTimeout(timer);eggOff=null;o.animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'}).onfinish=()=>o.remove()};
+  eggOff=()=>{clearTimeout(timer);eggOff=null;o.classList.add('closing');o.animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'}).onfinish=()=>o.remove()};
   o.onclick=()=>eggOff?.();
   if(!calm()){o.animate([{opacity:0},{opacity:1}],{duration:250});e.play(q);o.querySelectorAll('p b').forEach((n,i)=>n.animate([{opacity:0,transform:'translateY(18px) rotate(12deg) scale(1.7)',filter:'blur(6px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:620,delay:900+i*38,easing:EASE,fill:'backwards'}));
     o.querySelector('svg').animate([{transform:'scale(1.14) translateY(14px)'},{transform:'scale(1) translateY(0)',offset:.4},{transform:'scale(1.05) translateY(-8px)'}],{duration:6500,easing:'ease-out',fill:'both'})}

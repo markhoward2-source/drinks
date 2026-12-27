@@ -184,7 +184,8 @@ function pourFrame(c,t,look,category,dry){
   const fill=dry?0:sease((t-.95)/1.75),lvl=base-(base-v.fill)*fill,slosh=(t<2.7?sclamp((t-.95)*3):Math.exp(-(t-2.7)*1.7))*4.5*(1-(v.metal?.3:0)),half=halfAt(v,lvl);
   const surf=x=>lvl+Math.sin((x-cx)*.11+t*9)*slosh*.6+(x-cx)/Math.max(8,half)*Math.sin(t*5.2)*slosh*.55+(fam==='moby'?(x-cx)*Math.sin(t*1.5)*.05:0);
   /* a metal vessel is shown cut away, so the drink can be seen rising */
-  if(v.metal){c.save();bowlPath(c,v,cx,6);c.clip();c.fillStyle='rgba(12,8,6,.82)';c.fillRect(0,0,PW,PH);c.restore()}
+  if(v.metal){c.save();bowlPath(c,v,cx,6);c.clip();c.fillStyle=hgrad(c,cx-38,cx+38,'#35312f','#76706a','#8d867e','#5a5550','#2b2826');c.fillRect(0,0,PW,PH);
+    c.fillStyle=vgrad(c,rim,base,'rgba(0,0,0,.45)','rgba(0,0,0,0)','rgba(0,0,0,.12)');c.fillRect(0,0,PW,PH);line(c,'rgba(255,255,255,.28)',3,cx-halfAt(v,rim+22)+13,rim+20,cx-halfAt(v,base-16)+13,base-16);c.restore()}
   if(fill>0){
     c.save();bowlPath(c,v,cx,v.metal?6:3);c.clip();
     c.beginPath();c.moveTo(cx-80,base+6);for(let x=cx-80;x<=cx+80;x+=5)c.lineTo(x,surf(x));c.lineTo(cx+80,base+6);c.closePath();

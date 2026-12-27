@@ -30,6 +30,38 @@ function firework(c,t,at,x,y,rgb,size,seed){
     line(c,`rgba(${rgb},${fade})`,1.7,qx,qy,px,py);disc(c,px,py,1.1,`rgba(255,250,225,${fade})`);
   }
 }
+/* one smooth, tapering limb from shoulder (or hip) through the elbow to the wrist: no joint bumps */
+function limb(c,col,s,e,h,w0,w1,w2){
+  const k=[2*e[0]-(s[0]+h[0])/2,2*e[1]-(s[1]+h[1])/2],A=[],B=[];
+  for(let i=0;i<=16;i++){const u=i/16,v=1-u,x=v*v*s[0]+2*u*v*k[0]+u*u*h[0],y=v*v*s[1]+2*u*v*k[1]+u*u*h[1];
+    let dx=v*(k[0]-s[0])+u*(h[0]-k[0]),dy=v*(k[1]-s[1])+u*(h[1]-k[1]);const d=Math.hypot(dx,dy)||1,w=(u<.5?w0+(w1-w0)*u*2:w1+(w2-w1)*(u*2-1))/2;
+    A.push([x-dy/d*w,y+dx/d*w]);B.push([x+dy/d*w,y-dx/d*w])}
+  poly(c,col,[...A,...B.reverse()]);disc(c,s[0],s[1],w0/2,col);disc(c,h[0],h[1],w2/2,col);
+}
+/* hands: palm, fingers together and a thumb. Wrist at x,y, pointing along ang */
+const HANDS={
+  open:['M-1,-1.7C2,-2.8 5,-2.7 8.6,-1.7Q10,-.9 8.9,-.3C7,0 6,1.1 4.6,1.8C3,2.4 1,2.1 -1,1.7Z','M1.6,-1.9C2.6,-3.9 4.2,-4.9 5.6,-4.5Q6.4,-3.6 5,-3.2L4,-1.7Z'],
+  rest:['M-1,-1.7C2,-2.3 5.6,-2 7,-.6Q7.6,.9 5.8,1.4C4.6,2.1 2,2.3 -1,1.7Z','M1.5,1.4Q3,3.4 4.8,3Q5.2,2 3.8,1.5Z'],
+  grip:['M-1,-1.9C1.5,-3 5,-2.6 5.6,-.4C6,2 3.5,3.2 -1,1.9Z','M1,-2Q2.5,-3.8 4.2,-3.2Q4.6,-2 3,-1.6Z']};
+function hand(c,col,x,y,ang,size=1,kind='rest',flip=1){
+  c.save();c.translate(x,y);c.rotate(ang);c.scale(size,size*flip);c.fillStyle=col;for(const d of HANDS[kind])c.fill(new Path2D(d));c.restore();
+}
+function gatsbyMan(c,col,reach,sway){
+  const shape=d=>{c.fillStyle=col;c.fill(new Path2D(d))},mix=(a,b)=>[a[0]+(b[0]-a[0])*reach,a[1]+(b[1]-a[1])*reach];
+  /* legs and shoes */
+  limb(c,col,[-2.5,-31],[-4.5,-16],[-6,-2.5],7.4,5,3.4);limb(c,col,[2.5,-31],[4,-16],[5,-2.5],7.4,5,3.4);
+  shape('M-7.8,-4L-4,-4C-3.6,-2.4 -1.4,-1.8 -.8,0L-7.8,0Z');shape('M3.2,-4L7,-4C7.6,-2.4 10,-1.8 10.6,0L3.2,0Z');
+  /* far arm, hanging relaxed */
+  limb(c,col,[-5,-53.5],[-8.6,-43],[-8.2,-33],5.6,4,2.9);hand(c,col,-8.2,-33,1.54,.82,'rest',-1);
+  /* dinner jacket, the hem stirring in the breeze */
+  shape(`M-3,-59C-7,-58 -8.6,-55 -8,-50C-7.2,-45 -5.6,-41 -5.8,-38C-6.4,-33 ${-7.6+sway},-28 ${-8.6+sway},-25C-4,-23.6 -1.5,-27 0,-28C1.5,-26 4.5,-24.4 7,-26C6,-31 5,-35 5,-39C6,-44 8,-50 7,-55C6,-58 3,-59 1.6,-59.4Z`);
+  /* neck, then the head in profile with hair brushed back */
+  shape('M-2.2,-62L2.4,-62L2.8,-58L-2.6,-58Z');
+  shape('M-4.2,-65.5C-5.4,-71.5 1,-73.6 4,-71C5.2,-70 5.4,-68.4 5.2,-67L6.4,-64.8L5.2,-64.2C5.4,-61.6 4,-60.2 2,-60.4C-1.4,-60 -3.6,-62 -4.2,-65.5Z');
+  /* the reaching arm */
+  const sh=[4,-54],el=mix([8.6,-43],[16.6,-56.2]),wr=mix([9.4,-33],[29,-61.4]);
+  limb(c,col,sh,el,wr,6,4.2,2.9);hand(c,col,wr[0],wr[1],Math.atan2(wr[1]-el[1],wr[0]-el[0]),.9,reach>.5?'open':'rest');
+}
 function gatsbyBay(c,t){
   const HZ=392;
   c.fillStyle=vgrad(c,0,HZ,'#04060f','#0b1430','#1b3150');c.fillRect(-60,-20,480,HZ+20);
@@ -83,18 +115,11 @@ function gatsbyBay(c,t){
   poly(c,'#010205',[[-60,520],[150,478],[172,486],[-60,562]]);line(c,'rgba(120,170,220,.35)',1.2,-60,520,150,478);
   for(const[x,y]of[[50,510],[104,500],[158,486]])line(c,'#010205',6,x,y,x,y+50);
   halo(c,140,425,75,'90,190,150',.16+.12*g);
-  c.save();c.translate(132,483);c.scale(1.55,1.55);c.translate(-124,-489);
-  const reach=sease((t-1.5)/1.6),x=124,y=489,sh=[x+1,y-52];
-  c.strokeStyle=c.fillStyle='#010206';
-  const sway=Math.sin(t*2)*1.6,path=(d)=>{c.fillStyle='#010206';c.fill(new Path2D(d))};
-  path(`M${x-6},${y-32}C${x-7},${y-20} ${x-8},${y-10} ${x-7},${y-2}L${x-11},${y}L${x-3},${y}C${x-2},${y-10} ${x-1},${y-20} ${x+1},${y-30}C${x+3},${y-20} ${x+5},${y-9} ${x+6},${y}L${x+13},${y}L${x+10},${y-3}C${x+9},${y-14} ${x+9},${y-24} ${x+7},${y-33}Z`);
-  path(`M${x-3},${y-57}C${x-9},${y-55} ${x-9},${y-46} ${x-7},${y-38}C${x-7},${y-30} ${x-10+sway},${y-20} ${x-13+sway},${y-13}C${x-8},${y-17} ${x-5},${y-22} ${x-2},${y-29}L${x+7},${y-31}C${x+8},${y-39} ${x+10},${y-48} ${x+7},${y-55}C${x+5},${y-58} ${x},${y-58} ${x-3},${y-57}Z`);
-  c.fillRect(x-.5,y-60,3.6,4);
-  path(`M${x-4},${y-64}C${x-5},${y-72} ${x+5},${y-73} ${x+7},${y-67}L${x+8},${y-64}L${x+7},${y-63}C${x+7},${y-58} ${x+2},${y-57} ${x},${y-59}C${x-3},${y-60} ${x-4},${y-62} ${x-4},${y-64}Z`);
-  const ex=sh[0]+6+reach*16,ey=sh[1]+14-reach*19,hx=ex+3+reach*16,hy=ey+14-reach*19;
-  bone(c,sh[0],sh[1],ex,ey,7,5);bone(c,ex,ey,hx,hy,5,3);for(const d of[-2.2,0,2])line(c,'#010206',1,hx,hy,hx+4+reach*2,hy+d-reach);
-  bone(c,x-4,y-51,x-9,y-41,6,4);bone(c,x-9,y-41,x-7,y-31,4,3);
-  line(c,`rgba(120,245,175,${.95*g})`,1.3,x+8,y-55,x+9,y-30);line(c,`rgba(120,245,175,${.95*g})`,1.3,x+6,y-69,x+7,y-61);line(c,`rgba(120,245,175,${.8*g})`,1,sh[0]+2,sh[1]-2,ex,ey-3);
+  const reach=sease((t-1.5)/1.6),sway=Math.sin(t*2)*.9;
+  c.save();c.translate(130,482);c.scale(1.6,1.6);
+  /* green rim: the same outline, nudged toward the light, under the black */
+  c.save();c.translate(.8,-.45);c.globalAlpha=sclamp(g);gatsbyMan(c,'#5fdc9a',reach,sway);c.restore();
+  gatsbyMan(c,'#010206',reach,sway);
   c.restore();
 }
 scene('gatsby',(c,t)=>document.documentElement.dataset.look==='ivory'?champagneTower(c,t):gatsbyBay(c,t),3.5);
@@ -260,8 +285,8 @@ function whaleboat(c,t,x,y,tilt){
     const hx=sx+Math.sin(lean)*4+1,hy=sy-8;disc(c,hx,hy,4.3,K);
     c.beginPath();c.moveTo(hx-5,hy-2);c.quadraticCurveTo(hx-1,hy-9,hx+5,hy-4);c.lineTo(hx+7,hy-1.5);c.fill();
     const ox=rx+8+Math.sin(t*4.4)*13,oy=21-Math.max(0,Math.cos(t*4.4))*13,px=rx+10+Math.sin(t*4.4)*9;
-    bone(c,sx+1,sy,(sx+px)/2,sy+9,4.6,3.4);bone(c,(sx+px)/2,sy+9,px,sy+5,3.4,2.6);
-    line(c,'#141b26',1.9,px-4,sy+1,ox+18,oy);c.fillStyle='#141b26';c.beginPath();c.ellipse(ox+21,oy+3,8,2.4,.75,0,TAU);c.fill();
+    limb(c,K,[sx+1,sy],[(sx+px)/2,sy+9],[px,sy+4.5],5,3.6,2.6);
+    line(c,'#141b26',1.9,px-4,sy+1,ox+18,oy);hand(c,K,px-1.5,sy+3,.75,.55,'grip');c.fillStyle='#141b26';c.beginPath();c.ellipse(ox+21,oy+3,8,2.4,.75,0,TAU);c.fill();
     line(c,'rgba(216,162,74,.55)',.8,sx+4,sy-2,rx+6,-7);
     if(Math.cos(t*4.4)<-.5)for(let d=0;d<5;d++)disc(c,ox+20+sr(d,i)*14-7,oy+2-sr(d,i+9)*7,.9,'rgba(215,236,245,.8)')}
   c.fillStyle=K;c.beginPath();c.moveTo(-64,-9);c.quadraticCurveTo(0,6,62,-11);c.quadraticCurveTo(52,16,28,17);c.lineTo(-36,17);c.quadraticCurveTo(-56,13,-64,-9);c.fill();
@@ -269,9 +294,11 @@ function whaleboat(c,t,x,y,tilt){
   /* the harpooner in the bow */
   const rise=sease((t-2.2)/.8),thrown=t>3.55,back=sease((t-3)/.5);
   c.save();c.scale(-1,1); /* he stands in the right-hand end, facing the whale */
-  c.fillStyle=K;bone(c,-52,-6,-56,-22-rise*5,7,8);bone(c,-44,-6,-54,-22-rise*5,7,8);
-  const sx=-55+(thrown?-6:back*4),sy=-40-rise*6;bone(c,-55,-21-rise*5,sx,sy,9,10);disc(c,sx-2,sy-9,5,K);
-  const hx=thrown?sx-18:sx+4+back*10,hy=sy-6-(thrown?0:back*4);bone(c,sx,sy,hx,hy,5,4);
+  limb(c,K,[-55,-22-rise*5],[-49,-13],[-52,-4],9,7,5);limb(c,K,[-54,-22-rise*5],[-42,-15],[-43,-4],9,7,5);
+  const sx=-55+(thrown?-6:back*4),sy=-40-rise*6;limb(c,K,[-54,-21-rise*5],[(sx-54)/2-1,(sy-21)/2-2],[sx,sy],10,10,11);disc(c,sx-2,sy-10,5,K);
+  const hx=thrown?sx-19:sx+3+back*10,hy=sy-7-(thrown?0:back*4),elb=thrown?[sx-10,sy-5]:[sx+8+back*3,sy+2-back*3];
+  limb(c,K,[sx+1,sy],elb,[hx,hy],6.4,4.6,3.2);hand(c,K,hx,hy,Math.atan2(hy-elb[1],hx-elb[0]),.75,thrown?'open':'grip');
+  limb(c,K,[sx-2,sy+1],thrown?[sx+9,sy+3]:[sx-9,sy+5],thrown?[sx+15,sy+9]:[sx-14,sy-1],6,4.2,3);
   if(!thrown){line(c,'#c9ced2',1.8,hx+22,hy-6,hx-34,hy+8);poly(c,'#e8edf0',[[hx-44,hy+11],[hx-33,hy+4],[hx-31,hy+11]])}
   c.restore();
   c.restore();
@@ -340,9 +367,12 @@ function couple(c,x,y,s,t,phase,gown,coat){
     c.fillStyle='#eccdae';bone(c,gx,-86,gx,-92,4,4);disc(c,gx,-98,7.4,'#eccdae');
     disc(c,gx+dir*3,-103,7,'#7a4a28');disc(c,gx+dir*8,-101,4.4,'#7a4a28');line(c,gown,2,gx-4,-106,gx+7,-105)};
   if(Math.sin(a)>0){lady();man()}else{man();lady()}
-  /* clasped hands raised, other arms holding */
-  c.fillStyle=coat;bone(c,mx+dir*6,-84,(mx+gx)/2,-97,6,4.5);c.fillStyle='#eccdae';bone(c,gx-dir*5,-83,(mx+gx)/2,-97,4,3);disc(c,(mx+gx)/2,-97,3,'#eccdae');
-  c.fillStyle=coat;bone(c,mx-dir*6,-82,gx-dir*3,-72,5,3.5);
+  /* clasped hands raised, his other hand at her waist, hers resting on his shoulder */
+  const cx=(mx+gx)/2,white='#f4ead8';
+  limb(c,coat,[mx+dir*6,-84],[cx-dir*4,-83],[cx-dir*1.2,-95],7,5,3.4);
+  limb(c,'#eccdae',[gx-dir*6,-83],[cx+dir*3.5,-84],[cx+dir*1.2,-95],4.4,3.2,2.4);
+  hand(c,'#eccdae',cx+dir*1.2,-95,Math.atan2(-3,-dir),.6,'grip',dir);hand(c,white,cx-dir*1.2,-95,Math.atan2(-3,dir),.64,'grip',-dir);
+  limb(c,coat,[mx+dir*3,-82],[cx,-70],[gx-dir*5,-71],6.4,4.4,3);hand(c,white,gx-dir*5,-71,dir>0?0:Math.PI,.62,'rest',dir);
   c.restore();
 }
 function ballroom(c,t){
@@ -432,8 +462,9 @@ function hemingwayScene(c,t){
   sh('#e9e0cf',`M${hx-2},${hy+2}Q${hx+2},${hy+11} ${hx+8},${hy+3}Q${hx+4},${hy+4} ${hx-2},${hy+2}Z`);
   c.beginPath();c.ellipse(hx,hy-4,13,3.2,-.18-pull*.15,0,TAU);c.fillStyle='#e8cd8a';c.fill();
   sh('#d9b974',`M${hx-6},${hy-5}C${hx-6},${hy-14} ${hx+6},${hy-14} ${hx+6},${hy-6}Z`);line(c,'#8a5a3a',1.6,hx-6,hy-6,hx+6,hy-7);
-  const hand=[30-pull*12,-26-pull*6],el=[(shx+hand[0])/2,(shy+hand[1])/2+9];c.fillStyle='#8a4a30';bone(c,shx+2,shy,el[0],el[1],6.5,5);bone(c,el[0],el[1],hand[0],hand[1],5,4);disc(c,hand[0],hand[1],3,'#8a4a30');
-  const tip=[72-pull*10,-70+pull*20];c.strokeStyle='#5a3318';c.lineWidth=2.8;c.beginPath();c.moveTo(hand[0]-8,hand[1]+8);c.quadraticCurveTo(hand[0]+30,hand[1]-44-pull*8,tip[0],tip[1]);c.stroke();
+  const grip=[30-pull*12,-26-pull*6],el=[(shx+2+grip[0])/2-2,(shy+grip[1])/2+9];
+  limb(c,'#8a4a30',[shx+2,shy],el,grip,7.4,5.2,3.8);limb(c,'#6e3a2a',[shx+1,shy-.5],[(shx+2+el[0])/2,(shy+el[1])/2+.6],[el[0]-(el[0]-shx)*.18,el[1]-(el[1]-shy)*.18],8.2,7,5.8);
+  const tip=[72-pull*10,-70+pull*20];c.strokeStyle='#5a3318';c.lineWidth=2.8;c.beginPath();c.moveTo(grip[0]-8,grip[1]+8);c.quadraticCurveTo(grip[0]+30,grip[1]-44-pull*8,tip[0],tip[1]);c.stroke();hand(c,'#8a4a30',grip[0]-1.5,grip[1]+1.5,-.75,.82,'grip');
   c.fillStyle=K;c.beginPath();c.moveTo(-60,-8);c.quadraticCurveTo(0,4,60,-12);c.quadraticCurveTo(48,16,26,18);c.lineTo(-36,18);c.quadraticCurveTo(-54,12,-60,-8);c.fill();line(c,'#e8cd8a',2,-58,-6,58,-10);line(c,'rgba(232,205,138,.6)',1,-52,4,50,0);
   c.restore();
   const to=b||a,rx=bx+tip[0]*Math.cos(tilt)-tip[1]*Math.sin(tilt),ry=by+tip[0]*Math.sin(tilt)+tip[1]*Math.cos(tilt);
