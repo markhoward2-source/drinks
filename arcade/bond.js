@@ -125,7 +125,7 @@ ARCADE.add('bond',{
   colors:{accent:'#d9b866',ink:'#f4eedf',dim:'#b9b29c',panel:'rgba(8,12,16,.93)',bg:'#05070a'},
   how:'Read his tell, then stake your chips. Cards count to nine: tens and pictures are nothing. On exactly five you choose whether to draw.',
   winWord:'The bank is broken',loseWord:'Cleaned out',
-  music:{bpm:112,swing:.3,parts:[
+  music:{file:'bond',credit:"Ready Aim Fire",bpm:112,swing:.3,parts:[
     {seq:'g2 . a#2 . c3 . d3 . f3 . d3 . c3 . a#2 . d#2 . g2 . a#2 . c3 . d3 . c3 . a#2 . a2 .',wave:'triangle',vol:.3,cut:900,len:1.6},
     {seq:'. . . . . . . . d5 - . a#4 g4 - - . . . . . . . . . f5 . d#5 d5 - - . . . . g4 a#4 d5 - - . . . . . . . . . a#4 - c5 . d5 - a4 - . . . .',wave:'sine',vol:.13,vib:.01,attack:.05,len:.95},
     {seq:'. . . a#3+d4 . . . . . . . a#3+d4 . . . . . . . g3+c4 . . . . . . . a3+c4 . . . .',wave:'sawtooth',vol:.045,cut:1400,len:.8}],

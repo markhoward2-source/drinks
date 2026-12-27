@@ -88,7 +88,7 @@ ARCADE.add('austen',{
   how:'Choose your reply, then watch the dance figure and tap it back. Earn enough regard before the last dance.',
   veil:'rgba(255,246,232,.8)',
   winWord:'Quite the success',loseWord:'Tolerable, I suppose',
-  music:{bpm:88,parts:[
+  music:{file:'austen',credit:"Nothing Broken",bpm:88,parts:[
     {seq:'g2 . d3 . d3 . c3 . g3 . g3 . d3 . a3 . a3 . g2 . d3 . d3 .',wave:'triangle',vol:.24,cut:900,len:1.6},
     {seq:'b4 - d5 . g5 - f#5 e5 d5 - b4 . c5 - e5 . a5 - g5 f#5 e5 - c5 . a4 - d5 . f#5 - e5 d5 c5 - b4 a4 b4 - - - g4 - . . d5 - g5 . b5 - a5 g5 f#5 - d5 .',wave:'triangle',vol:.13,cut:3000,len:.9},
     {seq:'. . b3+d4 . b3+d4 . . . e4+g4 . e4+g4 . . . f#4+a4 . f#4+a4 . . . b3+d4 . b3+d4 .',wave:'sine',vol:.07,len:.8}]},

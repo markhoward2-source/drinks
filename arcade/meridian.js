@@ -75,7 +75,7 @@ ARCADE.add('meridian',{
   colors:{accent:'#ff9a4a',ink:'#ffead2',dim:'#e0b08c',panel:'rgba(28,9,8,.94)',bg:'#14060a',on:'#2a0c04'},
   how:'Choose how to spend each day. Keep water and horse above nothing and reach the far side in time. Rings on the strip are wells.',
   winWord:'You made the far side',loseWord:'The desert keeps you',
-  music:{bpm:66,parts:[
+  music:{file:'meridian',credit:"Lost Frontier",bpm:66,parts:[
     {seq:'e2 - - - - - - - b1 - - - - - - - c2 - - - - - - - d2 - - - b1 - - -',wave:'sawtooth',vol:.11,cut:300,len:1},
     {seq:'e3 . b3 . g3 . . . e3 . c4 . g3 . . . e3 . a3 . f#3 . . . d3 . a3 . f#3 . . .',wave:'triangle',vol:.14,cut:1600,len:2.2},
     {seq:'. . . . . . . . . . . . . . . . b4 - - - d5 - c5 b4 - - - - . . . . . . . . . . . . . . . . . . a4 - - g4 f#4 - e4 - - - . . . . . .',wave:'sine',vol:.08,vib:.014,attack:.2,len:1}],

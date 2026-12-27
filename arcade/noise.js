@@ -67,7 +67,7 @@ ARCADE.add('noise',{
   veil:'rgba(235,242,239,.82)',
   how:'Swipe left or right to change lanes. Dodge the traffic, and be in the lane the latest bulletin names when you reach each checkpoint.',
   winWord:'Out of range',loseWord:'Exposed',
-  music:{bpm:128,parts:[
+  music:{file:'noise',credit:"Industrial Cinematic",bpm:128,parts:[
     {seq:'a2 a2 . a2 . a2 . a2 a2 a2 . a2 . a2 . a2 f2 f2 . f2 . f2 . f2 g2 g2 . g2 . g2 . g2',wave:'square',vol:.09,cut:600,len:.7},
     {seq:'e5 . . . e5 . . . . . . . . . . . f5 . . . f5 . . . . . . . . . . . . . . . . . . . a4 . c5 . e5 . . . . . . . . . . . . . . .',wave:'sine',vol:.08,len:.6},
     {seq:'a3+c4 - - - - - - - - - - - - - - - f3+a3 - - - - - - - g3+b3 - - - - - - -',wave:'sawtooth',vol:.03,cut:900,attack:.3,len:1}],

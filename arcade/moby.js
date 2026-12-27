@@ -117,7 +117,7 @@ ARCADE.add('moby',{
   colors:{accent:'#e3c27a',ink:'#f1ecdc',dim:'#b9c6bd',panel:'rgba(8,22,30,.9)',bg:'#081820'},
   how:'Drag anywhere to row there. When he surfaces, pull within range and tap him to throw. Stay out of the rings and off his path.',
   winWord:'Fast fish!',loseWord:'Stove!',
-  music:{bpm:104,swing:.3,parts:[
+  music:{file:'moby',credit:"Hiding Your Reality",bpm:104,swing:.3,parts:[
     {seq:'d2 . . a2 . . d2 . . a2 . . c2 . . g2 . . a1 . . e2 . .',wave:'triangle',vol:.3,cut:700,len:2},
     {seq:'d4 - f4 a4 - a4 a4 g4 f4 g4 - e4 c4 - e4 g4 - f4 e4 - c#4 d4 - - d5 - c5 a4 - a4 c5 a#4 a4 g4 - e4 f4 - d4 e4 - c#4 d4 - - - . .',wave:'sawtooth',vol:.075,cut:1500,len:.9},
     {seq:'d3+f3 - - - - - d3+f3 - - - - - c3+e3 - - - - - c#3+e3 - - - - -',wave:'sine',vol:.09,len:1}],

@@ -97,7 +97,7 @@ ARCADE.add('gatsby',{
   colors:{accent:'#dcba6a',ink:'#f4eedf',dim:'#b9b6a6',panel:'rgba(6,10,24,.92)',bg:'#02040d'},
   how:'Tap anywhere each time a pearl reaches the gold ring. Every good stroke brings the light closer; the current takes it back.',
   winWord:'So we beat on',loseWord:'Borne back',
-  music:{bpm:92,swing:.26,parts:[
+  music:{file:'gatsby84',credit:"Dispersion Relation",bpm:84,swing:.26,parts:[
     {seq:'c2 . g2 . a1 . e2 . d2 . a2 . g1 . d2 .',wave:'triangle',vol:.3,cut:800,len:1.5},
     {seq:'. . e4+g4+c5 . . . e4+g4+c5 . . . f4+a4+c5 . . . f4+b4+d5 .',wave:'triangle',vol:.06,cut:2400,len:.7},
     {seq:'e5 - g5 . a5 g5 e5 . c5 - e5 . d5 - - . f5 - a5 . c6 a5 f5 . g5 f5 d5 b4 c5 - - . g5 e5 c5 . a4 c5 e5 . d5 . f#5 a5 g5 - - . e5 - d5 c5 b4 . d5 . c5 - - - . . g4 a4',wave:'square',vol:.055,cut:1900,len:.85}],
@@ -108,11 +108,11 @@ ARCADE.add('gatsby',{
     'Showing Daisy his house, Gatsby pours Chartreuse from a cupboard: a herbal liqueur still made to a recipe held by Carthusian monks.',
     'A highball is a spirit lengthened with something fizzy in a tall glass. It was the everyday drink of the Jazz Age.'],
   levels:[
-    {name:'Across the bay',brief:'A calm night. Find the beat and pull steadily.',music:{bpm:84},bars:11,pat:[[0,1,2,3]],current:.004},
-    {name:'The party behind you',brief:'The orchestra has quickened and the current is picking up.',music:{bpm:104},bars:13,pat:[[0,1,2,3],[0,1,2,2.5,3]],current:.008},
-    {name:'Jazz time',brief:'Syncopation. Not every stroke lands on the beat: listen for the push.',music:{bpm:100},bars:13,pat:[[0,1.5,2,3],[0,1,2.5,3.5]],current:.009},
-    {name:'Fog of memory',brief:'Mist rolls in and the pearls fade before they reach you. Keep the time in your head.',music:{bpm:96},bars:13,fog:true,pat:[[0,1,2,3],[0,1,2,3],[0,2,3]],current:.009},
-    {name:'Against the current',brief:'Fast water, fast band. The orgastic future recedes, so row harder.',music:{bpm:116},bars:16,pat:[[0,1,2,3],[0,.5,1,2,3],[0,1,2,2.5,3],[0,1.5,2,3,3.5]],current:.012}],
+    {name:'Across the bay',brief:'A calm night. Find the beat and pull steadily.',music:{bpm:84,file:'gatsby84'},bars:11,pat:[[0,1,2,3]],current:.004},
+    {name:'The party behind you',brief:'The orchestra has quickened and the current is picking up.',music:{bpm:104,file:'gatsby104'},bars:13,pat:[[0,1,2,3],[0,1,2,2.5,3]],current:.008},
+    {name:'Jazz time',brief:'Syncopation. Not every stroke lands on the beat: listen for the push.',music:{bpm:100,file:'gatsby100'},bars:13,pat:[[0,1.5,2,3],[0,1,2.5,3.5]],current:.009},
+    {name:'Fog of memory',brief:'Mist rolls in and the pearls fade before they reach you. Keep the time in your head.',music:{bpm:96,file:'gatsby96'},bars:13,fog:true,pat:[[0,1,2,3],[0,1,2,3],[0,2,3]],current:.009},
+    {name:'Against the current',brief:'Fast water, fast band. The orgastic future recedes, so row harder.',music:{bpm:116,file:'gatsby116'},bars:16,pat:[[0,1,2,3],[0,.5,1,2,3],[0,1,2,2.5,3],[0,1.5,2,3,3.5]],current:.012}],
   cover(c,t){scene(c,t,.35,true);boat(c,110,548+Math.sin(t*1.7)*2,t,(Math.sin(t*2.4)+1)/2,1.2)},
   make:row
 });

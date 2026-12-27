@@ -155,7 +155,7 @@ ARCADE.add('hemingway',{
   colors:{accent:'#f0c46a',ink:'#fbf1dc',dim:'#d5c6a8',panel:'rgba(30,18,14,.9)',bg:'#1b1210'},
   how:'Hold the screen to reel in. Let go when the fish runs or jumps. Red means the line is about to break; blue means too slack.',
   winWord:'He is yours',loseWord:'The sea keeps him',
-  music:{bpm:96,parts:[
+  music:{file:'hemingway',credit:"Arroz Con Pollo",bpm:96,parts:[
     {seq:'a2 . . e3 . . a2 . d3 . . a2 . . d2 . e2 . . b2 . . e3 . a2 . . e3 . . g2 .',wave:'triangle',vol:.26,cut:700,len:1.6},
     {seq:'. . . . a4 - c5 b4 a4 - - . . . . . . . . . g#4 - b4 d5 c5 - a4 - . . . . . . e5 - d5 c5 . . f5 - e5 d5 c5 . . . b4 - g#4 e4 b4 - d5 c5 a4 - - - . . . .',wave:'triangle',vol:.13,cut:2600,len:.9},
     {seq:'. c4+e4 . . c4+e4 . . . . f4+a4 . . f4+a4 . . . . g#3+d4 . . g#3+d4 . . . . c4+e4 . . c4+e4 . . .',wave:'sine',vol:.07,len:.6}],

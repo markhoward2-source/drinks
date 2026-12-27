@@ -129,7 +129,7 @@ ARCADE.add('dracula',{
   colors:{accent:'#d8707c',ink:'#f3e6e0',dim:'#c4a9ae',panel:'rgba(24,8,16,.93)',bg:'#0a0510',on:'#22060c'},
   how:'Tap to step one square. Find every key, then reach the door before your moves run out. Each step, the castle moves too.',
   winWord:'Out of the castle',loseWord:'Until sunset…',
-  music:{bpm:76,parts:[
+  music:{file:'dracula',credit:"Morgana Rides",bpm:76,parts:[
     {seq:'a1 - - - - - e2 - - - - - f1 - - - - - e1 - - - - -',wave:'sawtooth',vol:.13,cut:320,len:1},
     {seq:'a4 - - c5 - e5 d#5 - - - . . f5 - - e5 - c5 b4 - - - . . a4 - - b4 - c5 g#4 - - - - - . . . . . .',wave:'sine',vol:.11,vib:.012,attack:.12,len:1},
     {seq:'. . e4 . . . . . c4 . . . . . d4 . . . . . b3 . . .',wave:'triangle',vol:.1,len:2.5}],

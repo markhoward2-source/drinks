@@ -76,7 +76,7 @@ ARCADE.add('murakami',{
   colors:{accent:'#f0c75e',ink:'#eef1ff',dim:'#aab4dc',panel:'rgba(10,14,36,.93)',bg:'#070b24',on:'#171204'},
   how:'Drag your finger to listen: the rings and the meow grow as you get nearer. Lift, then tap the hiding place to look inside.',
   winWord:'Home again',loseWord:'Still missing',
-  music:{bpm:70,swing:.2,parts:[
+  music:{file:'murakami',credit:"Night in Venice",bpm:70,swing:.2,parts:[
     {seq:'f2 - - - c3 - - - e2 - - - b2 - - - d2 - - - a2 - - - g2 - - - c3 - - -',wave:'triangle',vol:.18,cut:600,len:1},
     {seq:'a4+c5+e5 - - - - - - - g4+b4+d5 - - - - - - - f4+a4+c5 - - - - - - - f4+b4+e5 - - - - - - -',wave:'sine',vol:.035,attack:.3,len:1},
     {seq:'. . e5 - . . . . . . . . d5 - b4 - . . . . c5 . a4 - . . . . . . . . . . g5 - e5 - . . . . . . . . . . a4 . c5 . e5 - - - . . . . . . . .',wave:'sine',vol:.09,len:1.4}],

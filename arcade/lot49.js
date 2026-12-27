@@ -63,7 +63,7 @@ ARCADE.add('lot49',{
   colors:{accent:'#ffb03a',ink:'#ffeed4',dim:'#d8b4c4',panel:'rgba(30,8,36,.94)',bg:'#1a0a24',on:'#2a0a20'},
   how:'Tap two clues that are linked. Some cards are noise. Every false thread adds to your doubt.',
   winWord:'You saw it',loseWord:'Paranoid',
-  music:{bpm:108,swing:.12,parts:[
+  music:{file:'lot49',credit:"Deadly Roulette",bpm:108,swing:.12,parts:[
     {seq:'e2 . e2 g2 a2 . b2 . e2 . e2 g2 d3 . b2 . c3 . c3 e3 g3 . e3 . d3 . d3 f#3 a3 . b2 .',wave:'sawtooth',vol:.11,cut:520,len:1.2},
     {seq:'b4 . . g4 a4 - b4 . . . . . . . e5 d5 b4 . . g4 a4 - f#4 . . . . . . . . . c5 . . b4 g4 - e4 . . . . . . . g4 a4 b4 . d5 . b4 - - - . . . . . .',wave:'square',vol:.05,cut:2200,vib:.008,len:.9},
     {seq:'. . . g3+b3 . . . . . . . g3+b3 . . . . . . . g3+c4 . . . . . . . a3+d4 . . . .',wave:'triangle',vol:.08,len:1.4}],

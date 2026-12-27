@@ -1,4 +1,5 @@
-/* All music and effects are synthesised here: original tunes, no files, works offline. */
+/* Effects are synthesised. Music is a recorded loop per game (arcade/music, see CREDITS.md);
+   the synthesised tune is the fallback if the file can't be fetched. */
 const SND=(()=>{
   let ac,master,musicBus,fxBus,timer,song,step=0,nextAt=0,t0=0,noise,muted=false;
   try{muted=localStorage.getItem('cab.mute')==='1'}catch{}
@@ -26,8 +27,25 @@ const SND=(()=>{
   }
   const DRUM={k:t=>tone(musicBus,t,120,.18,{wave:'sine',vol:.5,slide:.35}),s:t=>hiss(musicBus,t,.14,{vol:.2,type:'bandpass',f:1900}),
     h:t=>hiss(musicBus,t,.04,{vol:.09,f:7000}),b:t=>hiss(musicBus,t,.22,{vol:.07,type:'bandpass',f:3200}),c:t=>tone(musicBus,t,900,.05,{wave:'square',vol:.07,cut:2500}),t:t=>tone(musicBus,t,180,.2,{wave:'sine',vol:.35,slide:.6})};
+  const tracks=new Map();let src=null,turn=0;
+  function load(name){
+    if(!name||!ctx())return Promise.resolve(null);
+    if(!tracks.has(name))tracks.set(name,fetch('arcade/music/'+name+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})
+      .then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))).catch(()=>{tracks.delete(name);return null}));
+    return tracks.get(name);
+  }
   function play(s){
-    stop();song=s;step=0;t0=0;if(!ctx())return;ac.resume?.();
+    stop();if(!ctx()){t0=0;return}ac.resume?.();
+    if(!s.file){synth(s);return}
+    const mine=turn;t0=Infinity; /* no beats until the music is actually sounding */
+    load(s.file).then(buf=>{
+      if(mine!==turn)return;if(!buf){synth(s);return}
+      src=ac.createBufferSource();src.buffer=buf;src.loop=true;const g=ac.createGain();g.gain.value=.75;src.connect(g);g.connect(master);
+      t0=ac.currentTime+.08;src.start(t0);
+    });
+  }
+  function synth(s){
+    song=s;step=0;
     for(const p of s.parts)p.n??=p.seq.trim().split(/\s+/);
     nextAt=ac.currentTime+.1;t0=nextAt;
     timer=setInterval(()=>{
@@ -43,7 +61,7 @@ const SND=(()=>{
       }
     },30);
   }
-  function stop(){clearInterval(timer);timer=0;song=null}
+  function stop(){turn++;clearInterval(timer);timer=0;song=null;if(src){try{src.stop()}catch{}src=null}}
   const FX={
     click:t=>tone(fxBus,t,620,.06,{wave:'square',vol:.08,cut:3000}),
     good:t=>{tone(fxBus,t,660,.12,{vol:.25});tone(fxBus,t+.07,990,.2,{vol:.22})},
@@ -69,7 +87,7 @@ const SND=(()=>{
     stamp:t=>{tone(fxBus,t,90,.16,{wave:'sine',vol:.6,slide:.5});hiss(fxBus,t,.05,{vol:.25,f:1500})}
   };
   return{
-    play,stop,
+    play,stop,load,
     /* a named effect; a number plays a note of that pitch (for tunes the player repeats) */
     fx(name){if(!ctx()||ac.state!=='running')return;if(typeof name==='number')tone(fxBus,ac.currentTime,name,.35,{wave:'triangle',vol:.3});else FX[name]?.(ac.currentTime)},
     /* a cat whose voice carries further the nearer you listen */

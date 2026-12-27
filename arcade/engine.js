@@ -31,7 +31,7 @@ const ARCADE=(()=>{
   const star=(x,y,r,on)=>{c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,k=i%2?r*.45:r;c.lineTo(x+Math.cos(a)*k,y+Math.sin(a)*k)}c.closePath();c.fillStyle=on?theme.accent:'rgba(128,128,128,.28)';c.fill()};
 
   function start(l){
-    level=l;state='brief';run=null;result=null;
+    level=l;state='brief';run=null;result=null;SND.load(game.levels[l].music?.file);
   }
   function begin(){
     state='play';clock=0;SND.wake();SND.restartClock();SND.play({...game.music,...game.levels[level].music});
@@ -62,6 +62,7 @@ const ARCADE=(()=>{
         if(can)text(s?'Play again':'Play',76,y+45,{size:12,align:'left',color:theme.dim});
         if(can)for(let k=0;k<3;k++)star(264+k*24,y+32,10,k<s);else text('Locked',300,y+33,{size:12,color:theme.dim});
         c.restore();if(can)buttons.push({x:24,y,w:312,h:64,fn:()=>start(i),sound:'click'})});
+      if(game.music.credit)text('Music: “'+game.music.credit+'” by Kevin MacLeod (incompetech.com)\nCC BY 4.0 · creativecommons.org/licenses/by/4.0\nTrimmed and looped',W/2,596,{size:9,color:theme.dim,maxW:340,lh:1.35});
     }else if(state==='brief'){
       c.save();game.cover(c,clock,api0);c.restore();c.fillStyle='rgba(0,0,0,.45)';c.fillRect(-200,-200,760,1040);
       const lv=game.levels[level];panel(20,120,320,400);

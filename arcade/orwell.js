@@ -83,7 +83,7 @@ ARCADE.add('orwell',{
   colors:{accent:'#d9b36a',ink:'#ece7d4',dim:'#b9b6a0',panel:'rgba(24,26,20,.95)',bg:'#191a15'},
   how:'Tap the version the rules card approves. Hold the diary to write, and lift your finger before the telescreen opens.',
   winWord:'Unobserved',loseWord:'Vaporised',
-  music:{bpm:84,parts:[
+  music:{file:'orwell',credit:"Basic Implosion",bpm:84,parts:[
     {seq:'c2 . . . c2 . g1 . c2 . . . c2 . d#2 . f2 . . . f2 . c2 . g2 . . . g1 . b1 .',wave:'square',vol:.09,cut:380,len:1.2},
     {seq:'. . . . . . . . . . . . . . . . g4 - - g#4 g4 - - - . . . . . . . . . . . . . . . . . . . . . . . . d#4 - - d4 c4 - - - . . . . . . . .',wave:'sine',vol:.07,vib:.006,attack:.2,len:1}],
     drums:'k.......k.....ss'},
