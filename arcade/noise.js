@@ -25,6 +25,7 @@ function drive(a){
   const say=(s,d=4)=>{radio=s;radioT=d;a.sfx('click')};
   const shift=d=>{const n=Math.max(0,Math.min(2,lane+d));if(n!==lane){lane=n;a.sfx('whoosh')}};
   return{
+    peek:()=>({lane,cars,gate,gap,dist}),
     down(px,py){drag={x:px,done:false}},
     move(px){if(drag&&!drag.done&&Math.abs(px-drag.x)>30){shift(Math.sign(px-drag.x));drag.done=true}},
     up(px){if(drag&&!drag.done)shift(px<x-12?-1:px>x+12?1:0);drag=null},
@@ -53,7 +54,7 @@ function drive(a){
       car(c,x,452,'#3f7f6a',true,(LANES[lane]-x)*.004+(hit>0?Math.sin(t*26)*.14:0),t);
       cloud(c,t,484+gap*116,stage);
       if(hit>0){c.fillStyle=`rgba(194,47,92,${hit*.22})`;c.fillRect(-200,-200,760,1040)}
-      a.bar(20,52,320,10,dist/P.dist,'#0d6d62');a.text('To the scout camp',180,73,{size:11,color:'#12312e',weight:700});
+      c.fillStyle='rgba(238,246,243,.92)';c.beginPath();c.roundRect(12,45,336,68,12);c.fill();a.bar(20,52,320,10,dist/P.dist,'#0d6d62');a.text('To the scout camp',180,73,{size:11,color:'#12312e',weight:700});
       a.bar(20,82,320,10,gap,gap>.35?'#56646a':'#c22f5c');a.text('Distance from the cloud',180,103,{size:11,color:'#12312e',weight:700});
       if(radioT>0){const fix=radio.startsWith('CORRECTION');a.panel(20,114,320,52,{fill:fix?'rgba(194,47,92,.97)':'rgba(14,36,34,.95)',stroke:'#fff',r:6});a.text(radio,180,radio.length>44?131:141,{size:13.5,weight:700,color:'#fff',maxW:300})}
       a.text('Swipe or tap left and right to change lanes',180,626,{size:12,color:'#fff',weight:600});

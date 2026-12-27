@@ -44,6 +44,7 @@ function chase(a){
   const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
   const steer=(x,y)=>{b.tx=clamp(x,26,334);b.ty=clamp(y,108,600)};
   return{
+    peek:()=>({b,w,planks,struck,shot}),
     down(x,y){
       if(w.state==='up'&&!shot&&Math.hypot(x-w.x,y-w.y)<84){
         const d=Math.hypot(b.x-w.x,b.y-w.y);

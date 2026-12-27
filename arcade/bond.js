@@ -82,6 +82,7 @@ function play(a){
     if(p>=8&&!third)take=false;if(take){him.push(draw1());a.sfx('card')}go('bank')};
   const decide=()=>{const p=total(me),b=total(him);if(p>=8||b>=8){go('bank');return}if(p<=4){me.push(draw1());a.sfx('card');msg='Below five: you must draw.';go('mine')}else if(p===5)go('choose');else bankerTurn()};
   return{
+    peek:()=>({phase,tell,chips,left,swapped,me}),
     update(dt){
       time+=dt;const k=time-t0;
       if(phase==='tell'&&k>1.5)go('bet');
@@ -135,11 +136,11 @@ ARCADE.add('bond',{
     'Vodka served very cold with caviar is how it appears at that dinner, the food chosen as carefully as the drink.',
     'Kina Lillet no longer exists in its old form. Lillet was reformulated to be less bitter, so many bartenders use Cocchi Americano.'],
   levels:[
-    {name:'An easy table',brief:'Turn 100 chips into 160. This banker’s habits are very reliable.',start:100,goal:160,hands:10,ante:10,truth:.97,tells:{strong:'ear',weak:'drum'}},
-    {name:'Higher stakes',brief:'Reach 220. He lets the odd false sign slip.',start:100,goal:220,hands:12,ante:10,truth:.9,tells:{strong:'cuff',weak:'ear'}},
-    {name:'The private room',brief:'The minimum is now twenty. Reach 300.',start:120,goal:300,hands:12,ante:20,truth:.86,tells:{strong:'smoke',weak:'cuff'}},
-    {name:'A careful opponent',brief:'Halfway through the night he changes his habits. Watch, and relearn them.',start:150,goal:380,hands:14,ante:20,truth:.9,swap:true,tells:{strong:'drum',weak:'smoke'}},
-    {name:'Break the bank',brief:'Turn 200 into 800. He lies more often, the minimum is twenty-five, and nerve matters.',start:200,goal:800,hands:15,ante:25,truth:.82,tells:{strong:'ear',weak:'cuff'}}],
+    {name:'An easy table',brief:'Turn 100 chips into 140. This banker’s habits are very reliable.',start:100,goal:140,hands:12,ante:10,truth:.97,tells:{strong:'ear',weak:'drum'}},
+    {name:'Higher stakes',brief:'Reach 170. He lets the odd false sign slip.',start:100,goal:170,hands:14,ante:10,truth:.93,tells:{strong:'cuff',weak:'ear'}},
+    {name:'The private room',brief:'The minimum is now twenty. Reach 220.',start:120,goal:220,hands:14,ante:20,truth:.9,tells:{strong:'smoke',weak:'cuff'}},
+    {name:'A careful opponent',brief:'Halfway through the night he changes his habits. Watch, and relearn them.',start:150,goal:300,hands:16,ante:20,truth:.92,swap:true,tells:{strong:'drum',weak:'smoke'}},
+    {name:'Break the bank',brief:'Turn 200 into 500. He lies more often, the minimum is twenty-five, and nerve matters.',start:200,goal:500,hands:18,ante:25,truth:.86,tells:{strong:'ear',weak:'cuff'}}],
   cover(c,t){room(c,t);banker(c,t,'smoke',.5);table(c);const a={text:(s,x,y,o)=>{c.fillStyle=o.color;c.font=`700 ${o.size}px serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(s,x,y)}};card(c,150,560,{r:8,s:0},1,a);card(c,210,564,{r:0,s:1},1,a);chip(c,90,590,18,'#8a1626');chip(c,278,588,18,'#1d4f8a')},
   make:play
 });

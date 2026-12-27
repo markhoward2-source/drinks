@@ -46,6 +46,7 @@ function cross(a){
     day++;
   };
   return{
+    peek:()=>({gone,water,horse,day,busy,wells}),
     down(){},
     update(dt){
       time+=dt;
@@ -87,9 +88,9 @@ ARCADE.add('meridian',{
   levels:[
     {name:'To the river',brief:'A short road to learn what a day costs.',dist:34,days:9,water:10,dig:.85,storm:0,wells:[[18,1]],done:'Cottonwoods, and the sound of water.'},
     {name:'The salt flats',brief:'Farther, and one of the wells may be dry.',dist:52,days:12,water:10,dig:.75,storm:.08,wells:[[16,.8],[36,.7]],done:'The white ground ends at last.'},
-    {name:'The sierra',brief:'Storms come off the mountains. Keep something in reserve.',dist:70,days:15,water:9,dig:.7,storm:.14,wells:[[20,.7],[42,.6],[60,.7]],done:'Pines, and cold air.'},
-    {name:'Night riding',brief:'By night you spare the water, but the ground is treacherous.',dist:88,days:17,water:9,dig:.62,storm:.12,night:true,wells:[[24,.6],[50,.6],[74,.6]],done:'Dawn finds you at the presidio gate.'},
-    {name:'The waste',brief:'The longest road. Little water under the sand and few wells to trust.',dist:120,days:23,water:10,dig:.58,storm:.14,night:true,wells:[[22,.7],[48,.55],[76,.55],[100,.6]],done:'You come out of it alive, which is not a small thing.'}],
+    {name:'The sierra',brief:'Storms come off the mountains. Keep something in reserve.',dist:70,days:17,water:9,dig:.7,storm:.12,wells:[[20,.7],[42,.6],[60,.7]],done:'Pines, and cold air.'},
+    {name:'Night riding',brief:'By night you spare the water, but the ground is treacherous.',dist:88,days:20,water:9,dig:.65,storm:.1,night:true,wells:[[24,.65],[50,.65],[74,.65]],done:'Dawn finds you at the presidio gate.'},
+    {name:'The waste',brief:'The longest road. Little water under the sand and few wells to trust.',dist:120,days:27,water:10,dig:.62,storm:.11,night:true,wells:[[22,.7],[48,.6],[76,.6],[100,.65]],done:'You come out of it alive, which is not a small thing.'}],
   cover(c,t){land(c,t,t*26,.62,false);c.save();c.translate(0,190);rider(c,t,true,false,false);c.restore()},
   make:cross
 });

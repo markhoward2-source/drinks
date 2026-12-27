@@ -53,6 +53,7 @@ function row(a){
   const gain=1/(notes.length*.8),beatNow=()=>a.beats();
   const judge=(word,col)=>{say=word;sayAt=time;judge.col=col};
   return{
+    peek:()=>({notes,prog}),
     down(){
       const b=beatNow(),win=.2*bpm/60;let best=null;
       for(const n of notes)if(!n.state&&Math.abs(n.at-b)<win&&(!best||Math.abs(n.at-b)<Math.abs(best.at-b)))best=n;
@@ -65,7 +66,7 @@ function row(a){
       if(b>4)prog=Math.max(0,prog-P.current*dt);
       wake=wake.filter(w=>(w.t+=dt)<1.4);boatX+=(94+Math.min(1,prog)*146-boatX)*Math.min(1,dt*3);
       if(prog>=1||b>end){
-        const acc=score/notes.length;
+        const acc=score/Math.max(1,hits+misses);
         if(prog>=.92)a.win(acc>.9?3:acc>.75?2:1,'You reach for it, and for once it is there. '+Math.round(acc*100)+' per cent in time.');
         else a.lose('The current carried you back with the light still out of reach. Tap as each pearl crosses the gold ring.');
       }

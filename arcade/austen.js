@@ -46,6 +46,7 @@ function ball(a){
       else a.lose('The company thought you a little disappointing: regard '+regard+' of the '+P.need+' wanted. Choose the gracious reply, and watch the figure closely.');return}
     shuffle();note='';go('talk')};
   return{
+    peek:()=>({phase,seq,got,order,regard}),
     down(x,y){
       if(phase!=='dance')return;
       for(let i=0;i<4;i++){const bx=18+i*83;if(x>=bx&&x<=bx+75&&y>=500&&y<=575){flashAt(i);
@@ -63,7 +64,7 @@ function ball(a){
       hall(c,t,a.level);
       couple(c,62,392,.78,t,2.2,'#c7a2ae','#2c3a52');couple(c,306,388,.72,t,4.1,'#a9b9d0','#4a2a2c');
       couple(c,180,424,1.34,spin,0,GOWN[a.level],'#1d2c48');
-      a.bar(20,54,320,11,Math.max(0,regard)/max,regard>=P.need?'#3f8a5a':'#b8933f','REGARD '+regard+' OF '+P.need);
+      a.bar(20,54,320,11,Math.max(0,regard)/max,regard>=P.need?'#3f8a5a':'#b8933f',regard>=P.need?'REGARD '+regard+' · ENOUGH':'REGARD '+regard+' OF '+P.need);
       const mark=20+320*P.need/max;line(c,INK,2,mark,50,mark,69);
       const[who,said,replies]=turns[Math.min(round,turns.length-1)];
       if(phase==='talk'||phase==='reply'){

@@ -35,6 +35,7 @@ function records(a){
   next();
   const BOOK={x:20,y:540,w:320,h:58};
   return{
+    peek:()=>({opts,eye,diary,done,strikes}),
     down(x,y){
       if(x>=BOOK.x&&x<=BOOK.x+BOOK.w&&y>=BOOK.y&&y<=BOOK.y+BOOK.h){holding=true;return}
       for(let i=0;i<2;i++){const by=396+i*62;if(y>=by&&y<=by+56&&x>=20&&x<=340&&time-stampAt>.5){

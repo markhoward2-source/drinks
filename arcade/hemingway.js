@@ -72,7 +72,7 @@ function fight(a){
   let dist=P.dist*.62,T=.4,hold=false,snapT=0,slackT=0,mode='swim',modeT=rnd(P.gap[0],P.gap[1]),time=0,fx=250,fy=400,face=-1,jumpAt=0,reelT=0,flash=0,splashAt=-9,splashX=250,strain=0;
   const tell={warn:P.jump?'He is gathering himself':'He is about to run',run:'He runs. Give him line!',jumpwarn:'He is coming up!',jump:'He jumps. Let go!'};
   return{
-    down(){hold=true},up(){hold=false},
+    down(){hold=true},up(){hold=false},peek:()=>({mode,T,dist}),
     update(dt){
       time+=dt;modeT-=dt;
       if(modeT<=0){
@@ -122,6 +122,7 @@ function sharks(a){
   const P=a.cfg;
   let meat=100,time=0,next=1.6,list=[],spark=[],n=0;
   return{
+    peek:()=>({list,meat}),
     down(x,y){for(const s of list){if(!s.gone&&Math.hypot(x-s.x,y-s.y)<52){s.hp--;s.hurt=.18;spark.push({x,y,t:0});a.sfx('thud');if(s.hp<=0){s.gone=true;s.vx=-s.dir*240;a.sfx('splash')}else s.x-=s.dir*34;return}}spark.push({x,y,t:0,miss:true});a.sfx('whoosh')},
     update(dt){
       time+=dt;next-=dt;
@@ -165,11 +166,11 @@ ARCADE.add('hemingway',{
     'White rum is often aged briefly in wood, then filtered through charcoal to take the colour back out.',
     'Not every drink in this story is alcohol. At the end the boy fetches the old man hot coffee with plenty of milk and sugar.'],
   levels:[
-    {name:'Morning bonito',brief:'Day eighty-five. Start with a small one for bait and get the feel of the line in your hands.',fish:'bonito',dist:40,pull:.6,reel:5.2,bite:1.3,gap:[3,4.5],run:[1,1.5],warn:1,snap:.8,slack:2.6,par:16,landed:'Bonito in the boat.'},
-    {name:'The dorado',brief:'Gold and green under the boat. Dorado leap: when he does, let the line run free.',fish:'dorado',dist:55,pull:.85,reel:5,bite:1.7,jump:.4,gap:[2.6,4],run:[1.1,1.7],warn:.85,snap:.7,slack:2.3,par:24,landed:'The dorado lies gold in the bottom of the skiff.'},
-    {name:'The marlin',brief:'Something very heavy has taken the sardine a hundred fathoms down. Be patient with him.',fish:'marlin',dist:90,pull:1.15,reel:5.4,bite:2,jump:.35,gap:[2.4,3.8],run:[1.4,2.3],warn:.75,snap:.65,slack:2,par:40,landed:'The great fish comes alongside at last.'},
-    {name:'Through the night',brief:'He has towed you out of sight of land. It is dark, he is stronger than he looked, and the warnings are shorter.',night:true,fish:'marlin',dist:110,pull:1.4,reel:5.4,bite:2.3,jump:.3,gap:[2,3.4],run:[1.6,2.6],warn:.55,snap:.55,slack:1.8,par:52,landed:'By first light he floats beside you.'},
-    {name:'The sharks',brief:'He is lashed to the boat and there is blood in the water. Keep them off until you reach harbour.',how:'Tap each shark to drive it off before it reaches the fish. The big ones need three blows.',sharks:true,time:45,every:[1.1,2],speed:[62,105],big:5}],
+    {name:'Morning bonito',brief:'Day eighty-five. Start with a small one for bait and get the feel of the line in your hands.',fish:'bonito',dist:40,pull:.6,reel:2.6,bite:1.3,gap:[3,4.5],run:[1,1.5],warn:1,snap:.8,slack:2.6,par:15,landed:'Bonito in the boat.'},
+    {name:'The dorado',brief:'Gold and green under the boat. Dorado leap: when he does, let the line run free.',fish:'dorado',dist:55,pull:.85,reel:2.7,bite:1.7,jump:.4,gap:[2.6,4],run:[1.1,1.7],warn:.85,snap:.7,slack:2.3,par:26,landed:'The dorado lies gold in the bottom of the skiff.'},
+    {name:'The marlin',brief:'Something very heavy has taken the sardine a hundred fathoms down. Be patient with him.',fish:'marlin',dist:90,pull:1.15,reel:3.6,bite:2,jump:.35,gap:[2.4,3.8],run:[1.4,2.3],warn:.75,snap:.65,slack:2,par:72,landed:'The great fish comes alongside at last.'},
+    {name:'Through the night',brief:'He has towed you out of sight of land. It is dark, he is stronger than he looked, and the warnings are shorter.',night:true,fish:'marlin',dist:110,pull:1.4,reel:4.8,bite:2.3,jump:.3,gap:[2,3.4],run:[1.6,2.6],warn:.55,snap:.55,slack:1.8,par:52,landed:'By first light he floats beside you.'},
+    {name:'The sharks',brief:'He is lashed to the boat and there is blood in the water. Keep them off until you reach harbour.',how:'Tap each shark to drive it off before it reaches the fish. The big ones need three blows.',sharks:true,time:45,every:[1.1,2],speed:[72,120],big:5}],
   cover(c,t){sky(c,t,false);water(c,t,false);surface(c,t,false);c.save();c.translate(240,520+Math.sin(t)*6);c.rotate(-.12);c.globalAlpha=.8;marlin(c,Math.sin(t*3)*.4,t);c.restore();skiff(c,70,t,.3,false)},
   make:a=>a.cfg.sharks?sharks(a):fight(a)
 });

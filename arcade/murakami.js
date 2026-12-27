@@ -31,6 +31,7 @@ function search(a){
   const near=i=>Math.max(0,1-Math.hypot(ear.x-SPOTS[i][1],ear.y-SPOTS[i][2])/300);
   const talk=(s,d=2.2)=>{say=s;sayT=d};
   return{
+    peek:()=>({where,found,looks}),
     down(x,y){down={x,y,at:time,far:0};ear={x,y}},
     move(x,y){if(down){down.far=Math.max(down.far,Math.hypot(x-down.x,y-down.y));ear={x,y}}},
     up(x,y){

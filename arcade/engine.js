@@ -77,7 +77,8 @@ const ARCADE=(()=>{
         text('Paused',W/2,258,{size:26,kind:'display',color:theme.accent});
         btn('Carry on',70,294,220,44,()=>{state='play';SND.wake()},{main:true});btn('Start again',70,346,220,40,begin);btn('Levels',70,392,220,36,()=>{state='menu';run=null;SND.wake();SND.play(game.music)})}
       if(state==='end'){c.fillStyle='rgba(0,0,0,.6)';c.fillRect(-200,-200,760,1040);panel(24,118,312,424);
-        text(result.won?game.winWord||'You did it':game.loseWord||'Not this time',W/2,160,{size:26,kind:'display',color:result.won?theme.accent:theme.bad,maxW:288});
+        const head=result.won?game.winWord||'You did it':game.loseWord||'Not this time';c.font=font(26,'display',400,'');
+        text(head,W/2,160,{size:Math.min(26,Math.floor(26*284/c.measureText(head).width)),kind:'display',color:result.won?theme.accent:theme.bad,maxW:288});
         for(let k=0;k<3;k++)star(W/2-48+k*48,208,k===1?21:17,k<result.stars);
         let y=252+text(result.msg,W/2,252,{size:15,maxW:276,lh:1.45});
         if(result.won){const n=game.notes[level];if(n){text('From the bar',W/2,y+18,{size:12,color:theme.accent,weight:600});text(n,W/2,y+40,{size:13,color:theme.dim,maxW:276,lh:1.45})}}
@@ -125,6 +126,9 @@ const ARCADE=(()=>{
       state='menu';clock=0;run=null;dlg.style.background=theme.bg;dlg.showModal();fit();SND.play(game.music);last=performance.now();raf=requestAnimationFrame(loop);
     },
     /* for checking every level without playing through */
-    test:{jump(l){start(l);begin()},get state(){return state},get result(){return result},get run(){return run}}
+    test:{jump(l){start(l);begin()},
+      step(dt=1/30){if(state==='play'){clock+=dt;run.update?.(dt)}screen()},
+      down(x,y){for(let i=buttons.length-1;i>=0;i--){const b=buttons[i];if(x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h){b.fn();return}}if(state==='play')run.down?.(x,y)},
+      move(x,y){if(state==='play')run.move?.(x,y)},up(x,y){if(state==='play')run.up?.(x,y)},get buttons(){return buttons},get state(){return state},get result(){return result},get run(){return run}}
   };
 })();

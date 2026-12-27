@@ -33,6 +33,7 @@ function trail(a){
   list.forEach((k,i)=>{k.x=14+(i%cols)*(w+8);k.y=top+Math.floor(i/cols)*(h+10)+(i%2)*3;k.tilt=(sr(i,4)-.5)*.07;k.done=false;k.shake=0});
   let sel=null,found=0,doubt=0,time=0,fact='Tap two clues that belong together.',strings=[],wonAt=0;
   return{
+    peek:()=>({list,w,h,sel}),
     down(x,y){
       if(wonAt)return;const k=list.find(k=>!k.done&&x>=k.x&&x<=k.x+w&&y>=k.y&&y<=k.y+h);if(!k)return;
       if(!sel){sel=k;a.sfx('click');return}if(sel===k){sel=null;return}

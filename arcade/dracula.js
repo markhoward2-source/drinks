@@ -59,7 +59,7 @@ function flee(a){
   const path=(from,to)=>{const prev=new Map([[key(from.x,from.y),null]]),q=[[from.x,from.y]];while(q.length){const[x,y]=q.shift();if(x===to.x&&y===to.y){let k=key(x,y),steps=[];while(prev.get(k)!==null){steps.unshift(k.split(',').map(Number));k=prev.get(k)}return steps}for(const[nx,ny]of nbs({x,y})){const k=key(nx,ny);if(!prev.has(k)){prev.set(k,key(x,y));q.push([nx,ny])}}}return[]};
   const talk=(v,d=2)=>{say=v;sayT=d};
   const reveal=()=>{for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)if(Math.abs(dx)+Math.abs(dy)<=3)seen.add(key(me.x+dx,me.y+dy))};reveal();
-  const caught=()=>{if(foe&&foe.x===me.x&&foe.y===me.y&&!foe.stun){a.lose('“Welcome back,” says the Count. Break his line of sight behind a pillar, and use garlic when you find it.');return true}if(brides.some(b=>b.x===me.x&&b.y===me.y)){a.lose('The sisters have you. They drift one step every other hour: wait for the way to clear.');return true}return false};
+  const caught=()=>{if(foe&&foe.x===me.x&&foe.y===me.y&&!foe.stun){a.lose('“Welcome back,” says the Count. Break his line of sight behind a pillar, and use garlic when you find it.');return true}if(brides.some(b=>b.x===me.x&&b.y===me.y)){a.lose('The sisters have you. A pale ring shows where each will drift next. Keep off it.');return true}return false};
   function turn(){
     turns--;
     if(herbs.delete(key(me.x,me.y))){charm++;talk('Garlic. He will not abide it.');a.sfx('good')}
@@ -73,12 +73,15 @@ function flee(a){
         else if(turns%2===0){const n=nbs(foe);[foe.x,foe.y]=n[Math.random()*n.length|0]}
         if(charm&&!foe.stun&&Math.abs(foe.x-me.x)+Math.abs(foe.y-me.y)<=1){charm--;foe.stun=4;foe.hunt=0;talk('He recoils from the garlic!');a.sfx('thud')}}
     }
-    if(turns%2===0)for(const b of brides){const n=nbs(b).filter(([x,y])=>Math.abs(x-b.home[0])+Math.abs(y-b.home[1])<=2&&!(x===exit.x&&y===exit.y));if(n.length)[b.x,b.y]=n[Math.random()*n.length|0]}
+    if(turns%2===0){for(const b of brides)[b.x,b.y]=b.next;plan()}
     if(caught())return;
     if(turns<=0)a.lose('The sun has set, and the castle wakes. Plan your route: every step costs daylight.');
   }
+  /* each sister's next drift is chosen a turn ahead, so it can be shown */
+  const plan=()=>{for(const b of brides){const n=nbs(b).filter(([x,y])=>Math.abs(x-b.home[0])+Math.abs(y-b.home[1])<=2&&!(x===exit.x&&y===exit.y));b.next=n.length?n[Math.random()*n.length|0]:[b.x,b.y]}};plan();
   const cx=x=>ox+(x+.5)*s,cy=y=>oy+(y+.5)*s;
   return{
+    peek:()=>({me,exit,foe,brides,keys,herbs,walls,cols,rows,have,total,turns,charm,s,ox,oy}),
     down(x,y){
       const gx=Math.floor((x-ox)/s),gy=Math.floor((y-oy)/s),dx=gx-me.x,dy=gy-me.y;
       if(y>oy+rows*s+40)return;
@@ -108,6 +111,8 @@ function flee(a){
       for(const b of brides)if(near(b))at(b.px,b.py,()=>bride(c,t+b.home[0]));else{halo(c,cx(b.px),cy(b.py),s*.4,'220,230,255',.3)}
       if(foe){if(near(foe)||foe.stun)at(foe.px,foe.py,()=>count(c,t,foe.stun));else{const col=foe.hunt?'255,40,60':'190,40,60';for(const dx of[-4,4]){halo(c,cx(foe.px)+dx,cy(foe.py)-4,7,col,.9);disc(c,cx(foe.px)+dx,cy(foe.py)-4,1.4,'#ffd0d0')}}}
       at(me.px,me.py,()=>harker(c,t));
+      /* where a sister will be after this step */
+      if(turns%2===1)for(const b of brides){const[x,y]=b.next;c.save();c.setLineDash([4,3]);c.strokeStyle='rgba(215,225,255,'+(.6+.25*Math.sin(t*5))+')';c.lineWidth=1.6;c.beginPath();c.arc(cx(x),cy(y),s*.34,0,TAU);c.stroke();c.restore();halo(c,cx(x),cy(y),s*.45,'200,215,255',.25)}
       /* where you can step */
       for(const[x,y]of nbs(me)){c.strokeStyle='rgba(255,210,130,'+(.35+.2*Math.sin(t*4))+')';c.lineWidth=1.6;c.strokeRect(cx(x)-s*.36,cy(y)-s*.36,s*.72,s*.72)}
       if(flash){c.fillStyle=`rgba(180,10,30,${flash*.5})`;c.fillRect(-200,-200,760,1040)}
@@ -138,8 +143,8 @@ ARCADE.add('dracula',{
     {name:'The locked wing',brief:'By day the castle is silent. Find the key and slip out.',map:0,turns:30,done:'The door groans open.',say:'Find the key. The door is in the far corner.',sense:0},
     {name:'You are not alone',brief:'Something paces the gallery. Keep pillars between you.',map:1,turns:42,sense:2,pace:.6,done:'You did not look back.',say:'Red eyes in the dark. Stay out of his sight.'},
     {name:'Two keys',brief:'He is quicker now, and the keys lie at opposite ends of the hall.',map:2,turns:46,sense:3,pace:.6,dark:true,done:'Both locks give.',say:'Two keys. Your candle lights only a little way.'},
-    {name:'The three sisters',brief:'Pale figures drift in the old chambers. Time your steps. There is garlic somewhere.',map:3,turns:48,sense:0,dark:true,done:'The sisters’ laughter fades behind you.',say:'Watch the sisters move, then go.'},
-    {name:'Night is coming',brief:'Three keys, the Count awake, the sisters stirring. Gather garlic and waste nothing.',map:4,turns:74,sense:3,pace:.6,dark:true,done:'Down the wall and away into the morning.',say:'Everything in this castle is awake.'}],
+    {name:'The three sisters',brief:'Pale figures drift in the old chambers. A pale ring shows where one will go next. There is garlic somewhere.',map:3,turns:58,sense:0,dark:true,done:'The sisters’ laughter fades behind you.',say:'Watch the sisters move, then go.'},
+    {name:'Night is coming',brief:'Three keys, the Count awake, the sisters stirring. Gather garlic and waste nothing.',map:4,turns:92,sense:3,pace:.6,dark:true,done:'Down the wall and away into the morning.',say:'Everything in this castle is awake.'}],
   cover,make:flee,
   maps:MAPS
 });
