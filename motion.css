@@ -29,7 +29,7 @@ dialog[open]::backdrop{opacity:1}
 .ripple{position:fixed;z-index:9;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid var(--glow);box-shadow:0 0 14px var(--glow),inset 0 0 10px var(--glow);pointer-events:none;opacity:0}
 
 /* pour */
-#glass{display:block;width:150px;height:170px;margin:0 auto 6px;overflow:visible}
+#glass{display:block;width:min(100%,320px);height:auto;aspect-ratio:320/270;margin:12px auto 0;border:1px solid var(--gold);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
 
 /* per look */
 #fx{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:2}

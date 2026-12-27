@@ -119,7 +119,7 @@ function stage(o,key){
     for(const s of sets)for(const p of s.list){c.fillStyle=c.strokeStyle=s.col;s.draw(c,p,t)}
     c.globalAlpha=1;
   }};
-  if(calm()){frame(2.2);return}
+  if(calm()){const still=()=>frame(show.still||2.2);still();setTimeout(still,400);return}
   const t0=performance.now(),tick=now=>{if(!o.isConnected)return;frame(Math.max(0,(now-t0)/1000));requestAnimationFrame(tick)};
   frame(0);requestAnimationFrame(tick);
 }
