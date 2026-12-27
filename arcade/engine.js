@@ -26,7 +26,7 @@ const ARCADE=(()=>{
   function bar(x,y,w,h,v,color,label){
     panel(x,y,w,h,{fill:'rgba(0,0,0,.35)',r:h/2});v=Math.max(0,Math.min(1,v));
     if(v>0){c.save();round(x,y,w,h,h/2);c.clip();c.fillStyle=color;c.fillRect(x,y,w*v,h);c.fillStyle='rgba(255,255,255,.25)';c.fillRect(x,y,w*v,h*.35);c.restore()}
-    if(label)text(label,x+w/2,y+h/2+.5,{size:10,color:'#fff',weight:600,maxW:w});
+    if(label){c.save();c.shadowColor='rgba(0,0,0,.9)';c.shadowBlur=3*scale*dpr;const lh=Math.max(h,13);text(label,x+w/2,y+h/2+.5,{size:Math.min(10,lh-3),color:'#fff',weight:700,maxW:w});c.restore()}
   }
   const star=(x,y,r,on)=>{c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,k=i%2?r*.45:r;c.lineTo(x+Math.cos(a)*k,y+Math.sin(a)*k)}c.closePath();c.fillStyle=on?theme.accent:'rgba(128,128,128,.28)';c.fill()};
 
