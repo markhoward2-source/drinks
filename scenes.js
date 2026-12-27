@@ -42,14 +42,29 @@ function gatsbyBay(c,t){
   halo(c,88,96,90,'243,233,198',.16);disc(c,84,92,25,'#f3e9c6');disc(c,75,85,23,'#0a1026');
   firework(c,t,.9,124,150,'232,190,96',1.15,3);firework(c,t,2,262,112,'110,235,160',1,9);firework(c,t,3.1,190,188,'255,226,160',1.3,17);
   firework(c,t,4,130,112,'240,130,120',.9,23);firework(c,t,4.6,286,178,'232,190,96',1.05,31);firework(c,t,5.2,170,96,'120,230,190',1,41);
-  /* the great house, lights coming on window by window */
-  c.save();c.translate(70,0);
-  const house=(x,y,w,h)=>{c.fillStyle='#05070d';c.fillRect(x,y,w,h)};
-  house(-50,338,150,54);house(-34,314,34,30);house(20,306,46,38);house(76,322,30,20);
-  poly(c,'#05070d',[[-36,314],[-17,292],[2,314]]);poly(c,'#05070d',[[18,306],[43,278],[68,306]]);poly(c,'#05070d',[[74,322],[91,304],[108,322]]);
+  /* the great house: stepped deco tower, two wings, arched windows lighting one by one */
+  c.save();c.translate(122,0);
+  const K='#05070d',rim='rgba(216,181,102,.42)';
+  const tree=(x,h)=>{c.fillStyle='#04060a';c.beginPath();c.moveTo(x,394);c.bezierCurveTo(x-9,394-h*.3,x-5,394-h*.8,x,394-h);c.bezierCurveTo(x+5,394-h*.8,x+9,394-h*.3,x,394);c.fill()};
+  const block=(x,w,top)=>{c.fillStyle=K;c.fillRect(x,top,w,394-top);line(c,rim,.8,x,top,x+w,top)};
+  block(-78,48,350);block(30,48,350);block(-33,66,326);block(-22,44,302);block(-13,26,284);block(-6,12,270);
+  poly(c,K,[[-4,270],[0,250],[4,270]]);line(c,rim,.8,0,250,0,236);disc(c,0,235,1.6,`rgba(255,226,160,${.5+.5*Math.sin(t*3)})`);
+  for(const x of[-78,-66,-54,-42,38,50,62,74]){c.fillStyle=K;c.fillRect(x-1.5,345,3,6);disc(c,x,345,2,K)}
+  for(const x of[-33,-22,22,33]){line(c,rim,.8,x,x*x>600?326:302,x,394)}
   let n=0;
-  for(let row=0;row<3;row++)for(let i=0;i<13;i++){const x=-42+i*11,y=(row===0?318:row===1?350:368);if(row===0&&!((x>-32&&x<-4)||(x>22&&x<62)))continue;
-    const on=sclamp((t-.4-sr(n++,7)*2.6)*5);if(!on)continue;const f=.82+.18*Math.sin(t*5+n*2);c.fillStyle=`rgba(255,${196+row*10},96,${on*f})`;c.fillRect(x,y,5,9);halo(c,x+2,y+5,11,'255,190,90',.18*on*f)}
+  const win=(x,y,w,h)=>{const on=sclamp((t-.4-sr(n,7)*2.6)*5),f=.82+.18*Math.sin(t*5+n*2);n++;if(!on)return;
+    halo(c,x,y+h/2,h,'255,190,90',.2*on*f);c.fillStyle=`rgba(255,206,112,${on*f})`;c.beginPath();c.moveTo(x-w/2,y+h);c.lineTo(x-w/2,y+w/2);c.arc(x,y+w/2,w/2,Math.PI,0);c.lineTo(x+w/2,y+h);c.fill();
+    line(c,`rgba(40,22,8,${on*.7})`,.7,x,y+1,x,y+h);line(c,`rgba(40,22,8,${on*.7})`,.7,x-w/2,y+h*.55,x+w/2,y+h*.55)};
+  for(let i=0;i<4;i++){win(-71+i*11.5,357,6,13);win(-71+i*11.5,376,6,12);win(37+i*11.5,357,6,13);win(37+i*11.5,376,6,12)}
+  for(const x of[-27,27]){win(x,334,6,15);win(x,356,6,15)}
+  win(-12,311,7,19);win(0,307,8,23);win(12,311,7,19);win(0,286,6,12);
+  for(const x of[-12,0,12])win(x,340,8,22);
+  win(0,370,13,24);
+  for(const x of[-19,-7,7,19]){c.fillStyle='#0b0f18';c.fillRect(x-1.5,366,3,28)}
+  c.fillStyle='#0b0f18';c.fillRect(-23,363,46,3);
+  for(const[x,h]of[[-92,44],[-84,30],[82,34],[92,50]])tree(x,h);
+  /* terrace: a swag of party lights */
+  for(let i=0;i<=30;i++){const x=-80+i*5.3,y=396+Math.sin((i%10)/10*Math.PI)*3.5;disc(c,x,y,1.1,`rgba(255,226,160,${sclamp(t-1)*(.55+.45*Math.sin(t*6+i*1.7))})`)}
   c.restore();
   /* far shore and the green light */
   poly(c,'#060a15',[[200,HZ],[236,378],[272,381],[298,372],[340,376],[420,368],[420,HZ]]);
@@ -71,11 +86,14 @@ function gatsbyBay(c,t){
   c.save();c.translate(132,483);c.scale(1.55,1.55);c.translate(-124,-489);
   const reach=sease((t-1.5)/1.6),x=124,y=489,sh=[x+1,y-52];
   c.strokeStyle=c.fillStyle='#010206';
-  bone(c,x-6,y,x-2,y-30,6,8);bone(c,x+8,y,x+3,y-30,6,8);
-  poly(c,'#010206',[[x-8,y-28],[x-6,y-56],[x+7,y-56],[x+9,y-28],[x-11+Math.sin(t*2)*2,y-12],[x-4,y-28]]);
-  disc(c,x+1,y-64,6.4,'#010206');
-  const ex=sh[0]+6+reach*16,ey=sh[1]+14-reach*19;bone(c,sh[0],sh[1],ex,ey,7,5);bone(c,ex,ey,ex+3+reach*16,ey+14-reach*19,5,3);
-  bone(c,x-5,y-50,x-9,y-32,6,4);
+  const sway=Math.sin(t*2)*1.6,path=(d)=>{c.fillStyle='#010206';c.fill(new Path2D(d))};
+  path(`M${x-6},${y-32}C${x-7},${y-20} ${x-8},${y-10} ${x-7},${y-2}L${x-11},${y}L${x-3},${y}C${x-2},${y-10} ${x-1},${y-20} ${x+1},${y-30}C${x+3},${y-20} ${x+5},${y-9} ${x+6},${y}L${x+13},${y}L${x+10},${y-3}C${x+9},${y-14} ${x+9},${y-24} ${x+7},${y-33}Z`);
+  path(`M${x-3},${y-57}C${x-9},${y-55} ${x-9},${y-46} ${x-7},${y-38}C${x-7},${y-30} ${x-10+sway},${y-20} ${x-13+sway},${y-13}C${x-8},${y-17} ${x-5},${y-22} ${x-2},${y-29}L${x+7},${y-31}C${x+8},${y-39} ${x+10},${y-48} ${x+7},${y-55}C${x+5},${y-58} ${x},${y-58} ${x-3},${y-57}Z`);
+  c.fillRect(x-.5,y-60,3.6,4);
+  path(`M${x-4},${y-64}C${x-5},${y-72} ${x+5},${y-73} ${x+7},${y-67}L${x+8},${y-64}L${x+7},${y-63}C${x+7},${y-58} ${x+2},${y-57} ${x},${y-59}C${x-3},${y-60} ${x-4},${y-62} ${x-4},${y-64}Z`);
+  const ex=sh[0]+6+reach*16,ey=sh[1]+14-reach*19,hx=ex+3+reach*16,hy=ey+14-reach*19;
+  bone(c,sh[0],sh[1],ex,ey,7,5);bone(c,ex,ey,hx,hy,5,3);for(const d of[-2.2,0,2])line(c,'#010206',1,hx,hy,hx+4+reach*2,hy+d-reach);
+  bone(c,x-4,y-51,x-9,y-41,6,4);bone(c,x-9,y-41,x-7,y-31,4,3);
   line(c,`rgba(120,245,175,${.95*g})`,1.3,x+8,y-55,x+9,y-30);line(c,`rgba(120,245,175,${.95*g})`,1.3,x+6,y-69,x+7,y-61);line(c,`rgba(120,245,175,${.8*g})`,1,sh[0]+2,sh[1]-2,ex,ey-3);
   c.restore();
 }
@@ -236,11 +254,18 @@ function spermWhale(c,bend,jaw){
 function whaleboat(c,t,x,y,tilt){
   c.save();c.translate(x,y);c.rotate(tilt);
   const K='#05080d',stroke=Math.sin(t*4.4);
-  for(let i=0;i<4;i++){const rx=-30+i*20,lean=stroke*.34;
-    const hx=rx+Math.sin(lean)*18,hy=-20;bone(c,rx,-4,hx,hy,8,7);c.fillStyle=K;c.strokeStyle=K;bone(c,rx,-4,hx,hy,8,7);disc(c,hx+lean*5,hy-7,4.6,K);
-    const ox=rx+stroke*15,oy=20-Math.max(0,Math.cos(t*4.4))*11;line(c,'#0b0f16',2.6,hx+4,hy+5,ox+18,oy);c.fillStyle='#0b0f16';c.beginPath();c.ellipse(ox+21,oy+3,7,2.6,.7,0,TAU);c.fill()}
+  /* four oarsmen pulling together: bent backs, sailor caps, sweeping oars */
+  for(let i=0;i<4;i++){const rx=-28+i*20,lean=Math.sin(t*4.4-i*.07)*.5,sx=rx+Math.sin(lean)*17,sy=-4-Math.cos(lean)*17;
+    c.fillStyle=K;c.beginPath();c.moveTo(rx-5,-3);c.bezierCurveTo(rx-8+lean*4,-11,sx-9,sy-1,sx-3,sy-4);c.bezierCurveTo(sx+5,sy-4,sx+6,sy+4,rx+5,-3);c.fill();
+    const hx=sx+Math.sin(lean)*4+1,hy=sy-8;disc(c,hx,hy,4.3,K);
+    c.beginPath();c.moveTo(hx-5,hy-2);c.quadraticCurveTo(hx-1,hy-9,hx+5,hy-4);c.lineTo(hx+7,hy-1.5);c.fill();
+    const ox=rx+8+Math.sin(t*4.4)*13,oy=21-Math.max(0,Math.cos(t*4.4))*13,px=rx+10+Math.sin(t*4.4)*9;
+    bone(c,sx+1,sy,(sx+px)/2,sy+9,4.6,3.4);bone(c,(sx+px)/2,sy+9,px,sy+5,3.4,2.6);
+    line(c,'#141b26',1.9,px-4,sy+1,ox+18,oy);c.fillStyle='#141b26';c.beginPath();c.ellipse(ox+21,oy+3,8,2.4,.75,0,TAU);c.fill();
+    line(c,'rgba(216,162,74,.55)',.8,sx+4,sy-2,rx+6,-7);
+    if(Math.cos(t*4.4)<-.5)for(let d=0;d<5;d++)disc(c,ox+20+sr(d,i)*14-7,oy+2-sr(d,i+9)*7,.9,'rgba(215,236,245,.8)')}
   c.fillStyle=K;c.beginPath();c.moveTo(-64,-9);c.quadraticCurveTo(0,6,62,-11);c.quadraticCurveTo(52,16,28,17);c.lineTo(-36,17);c.quadraticCurveTo(-56,13,-64,-9);c.fill();
-  line(c,'#d8a24a',1.4,-62,-7,60,-9);
+  line(c,'#d8a24a',1.4,-62,-7,60,-9);line(c,'rgba(216,162,74,.45)',.8,-52,2,52,0);line(c,'rgba(216,162,74,.3)',.8,-44,9,44,8);
   /* the harpooner in the bow */
   const rise=sease((t-2.2)/.8),thrown=t>3.55,back=sease((t-3)/.5);
   c.fillStyle=K;bone(c,-52,-6,-56,-22-rise*5,7,8);bone(c,-44,-6,-54,-22-rise*5,7,8);
@@ -270,7 +295,7 @@ function mobyScene(c,t){
       for(let i=0;i<70;i++){const q=sfrac(s*1.1+sr(i,91));if(q>s*1.6)continue;const vx=(sr(i,92)-.62)*96,vy=-(180+sr(i,93)*120);disc(c,bx+vx*q,by+vy*q+250*q*q,1+sr(i,94)*2.6*(1-q),`rgba(232,246,252,${.9*(1-q)})`)}
       halo(c,bx-14,by-74,46,'232,246,252',.3*sclamp(s*2))}}
   seaLayer(c,t,438,15,52,2,4,'#163a55','#081a2c','rgba(220,240,248,.65)');
-  const bx=96+Math.sin(t*.8)*5+sclamp(t/3)*10,by=seaY(bx,t,462,12,66,2.1,1)-10;
+  const bx=120+Math.sin(t*.8)*5+sclamp(t/3)*10,by=seaY(bx,t,462,12,66,2.1,1)-10;
   whaleboat(c,t,bx+6,by,Math.atan2(seaY(bx+30,t,462,12,66,2.1,1)-seaY(bx-30,t,462,12,66,2.1,1),60)*.9);
   if(t>3.55){const u=sclamp((t-3.55)/.5),x0=bx-60,y0=by-56,x1=200,y1=404,hx=x0+(x1-x0)*u,hy=y0+(y1-y0)*u-Math.sin(u*Math.PI)*42;
     line(c,'#e8edf0',2,hx,hy,hx-(x1-x0)*.16,hy-(y1-y0)*.16+Math.cos(u*Math.PI)*10);
@@ -340,8 +365,8 @@ function ballroom(c,t){
     for(let i=-3;i<=3;i++)line(c,'#b89040',1,0,y-30,i*w/3.3,y+4)}
   disc(c,0,124,7,'#c9a454');c.restore();
   const enter=sout(t/1.4);
-  couple(c,76-(1-enter)*90+Math.sin(t*.9)*10,440,.82,t,2.1,'#b8cbb0','#3d4a5c');
-  couple(c,286+(1-enter)*90+Math.sin(t*.9+2)*10,436,.8,t,4.4,'#e8d39a','#54412f');
+  couple(c,94-(1-enter)*90+Math.sin(t*.9)*10,440,.82,t,2.1,'#b8cbb0','#3d4a5c');
+  couple(c,268+(1-enter)*90+Math.sin(t*.9+2)*10,436,.8,t,4.4,'#e8d39a','#54412f');
   couple(c,180+Math.sin(t*1.1)*42,508,1.28,t,0,'#d98b9b','#24304a');
   for(let i=0;i<34;i++){const k=sfrac(sr(i,1)+t*(.11+.05*sr(i,2))),x=sr(i,3)*400-20+Math.sin(t*2+i)*14,y=-20+k*560;
     c.save();c.translate(x,y);c.rotate(t*2+i);c.scale(1,.35+.55*Math.abs(Math.sin(t*3+i)));c.fillStyle=i%3?'#cf7488':'#f0bfc8';c.beginPath();c.moveTo(-5,0);c.quadraticCurveTo(0,-5.5,5,0);c.quadraticCurveTo(0,5.5,-5,0);c.fill();c.restore()}
@@ -380,11 +405,11 @@ function hemingwayScene(c,t){
     c.save();c.translate(x,y);c.scale(dir,1);c.rotate(rot*1);c.scale(s,s);marlin(c,Math.sin(k*11)*.85,t);c.restore();
     for(let i=0;i<22;i++){const q=sfrac(t*1.9+sr(i,71));disc(c,x+(sr(i,72)-.5)*130*s,y+24*s+q*90,.9+sr(i,73)*2.2,`rgba(255,248,225,${.9*(1-q)*sclamp(1.4-k)})`)}
     return{x:x+dir*-92*s*Math.cos(rot),y:y-Math.sin(rot)*92*s}};
-  const a=leap(.5,2,288,158,270,.8,1),b=leap(3.1,2.3,262,188,318,1.06,1);
+  const a=leap(.5,2,276,158,270,.74,1),b=leap(3.1,2.3,246,190,318,.96,1);
   splash(c,t,.55,310,470,60,.75,101);splash(c,t,2.45,170,470,70,.85,111);splash(c,t,3.15,312,478,90,1,121);splash(c,t,5.35,190,478,130,1.2,131);
   seaLayer(c,t,462,8,44,2.2,3,'#2c6a75','#123b4a','rgba(250,236,205,.6)');
   /* the skiff */
-  const bx=88+Math.sin(t*.9)*4,by=seaY(bx,t,488,8,48,2.2,3)-6,tilt=Math.atan2(seaY(bx+34,t,488,8,48,2.2,3)-seaY(bx-34,t,488,8,48,2.2,3),68)*.8;
+  const bx=112+Math.sin(t*.9)*4,by=seaY(bx,t,488,8,48,2.2,3)-6,tilt=Math.atan2(seaY(bx+34,t,488,8,48,2.2,3)-seaY(bx-34,t,488,8,48,2.2,3),68)*.8;
   c.save();c.translate(bx,by);c.rotate(tilt);
   const K='#2a150f',pull=.5+.5*Math.sin(t*3.3);c.fillStyle=c.strokeStyle=K;
   line(c,K,2.6,-34,4,-22,-96);c.fillStyle='rgba(246,232,200,.95)';c.beginPath();c.moveTo(-23,-92);c.quadraticCurveTo(-62+Math.sin(t*2)*3,-60,-58,-28);c.lineTo(-30,-30);c.fill();line(c,'#8a5a3a',1,-23,-92,-30,-30);

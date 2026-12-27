@@ -162,7 +162,7 @@ PLAY['t-austen']=()=>{
       const seat=btn(null,()=>{
         if(!held||given.has(p))return;given.set(p,held.textContent);seat.querySelector('em').textContent=held.textContent;held.remove();held=null;placed++;seat.classList.add('served');
         if(placed===set.length){
-          for(const s of table.children){const q=s.pair;mark(given.get(q)===q[2],s);const n=el('small','',given.get(q)===q[2]?q[3]:q[2]+' is the classic. '+q[3]);s.append(n);s.disabled=true}
+          for(const s of table.querySelectorAll('.seat')){const q=s.pair;mark(given.get(q)===q[2],s);const n=el('small','',given.get(q)===q[2]?q[3]:q[2]+' is the classic. '+q[3]);s.append(n);s.disabled=true}
           tray.remove();onward(i,3,serve,'Next course');
         }
       },'seat');

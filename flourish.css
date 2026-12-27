@@ -45,3 +45,6 @@ header #crest::after,header .fan::after{content:'';position:absolute;inset:-8px 
 @media(prefers-reduced-motion:reduce){.empty .plate{animation:none}}
 :is([data-look=moby],[data-look=hemingway],[data-look=meridian],[data-look=dracula]) .empty .plate{-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 100%);mask-image:radial-gradient(closest-side,#000 74%,transparent 100%)}
 #glass .sea image{-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+
+/* short screens: keep the caption off the figures */
+@media (max-height:640px){.egg p{font-size:22px;line-height:1.3}}
