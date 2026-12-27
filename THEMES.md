@@ -27,3 +27,8 @@ Painted art lives in `art/` (WebP). It is drawn by code: `tools/art/heroes.js` (
 
 ## Games
 Each theme has one game in themegames.js: a GAMES entry with `look`, and a PLAY function with the same id.
+
+## Words and context
+- `words.js`: nine words per theme for the word-origins game (`wordgame.js`). Mark disputed origins `d`, unknown `u`.
+- `lore.js`: drink descriptions (The Library), a briefing per game, and the "Know your drinks" card. A new game needs an `INTRO` entry.
+- `eggs-live.js`: frame-by-frame canvas figures (galloping horse, walking cat).

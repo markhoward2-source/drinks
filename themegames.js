@@ -297,7 +297,7 @@ PLAY['t-meridian']=()=>{
       if(list.dataset.done)return;list.dataset.done=1;const ok=c===answer;mark(ok,b);for(const o of list.children){o.disabled=true;if(o.textContent===answer)o.classList.add('yes')}
       if(!ok){water--;flask.children[water]?.classList.add('gone')}
       rider.style.left=Math.min(84,(i+1)*14)+'%';sky.querySelectorAll('.stop')[i].classList.add(ok?'passed':'dry');
-      const tail=el('p','fact',note);body.append(tail);
+      const tail=el('p','fact',note);body.append(tail);knowDrinks();
       const end=!water||i+1===road.length;
       if(end){body.append(el('p','fact strong',water?'You reach the far ridge with water to spare.':'The canteens are dry. The trail ends here.'));play.total=Math.max(play.total,road.length)}
       const go=btn(end?'See how you did':'Ride on',end?finish:()=>stop(i+1),'primary gnext');body.append(go);rise([tail,go]);go.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'});

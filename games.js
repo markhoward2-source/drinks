@@ -54,36 +54,50 @@ parlour.innerHTML='<div class="head"><h2 id="gtitle">The Study</h2><button type=
 document.body.append(parlour);
 const gbody=()=>$('gbody');
 function stopGame(){if(play){play.dead=true;play.timers.forEach(clearTimeout);play=null}}
-$('gclose').onclick=()=>{if(play)hub();else parlour.close()};
-parlour.addEventListener('cancel',e=>{if(play){e.preventDefault();hub()}});
+$('gclose').onclick=()=>{if(play||libraryOpen)hub();else parlour.close()};
+parlour.addEventListener('cancel',e=>{if(play||libraryOpen){e.preventDefault();hub()}});
 parlour.addEventListener('close',stopGame);
 const later=(ms,fn)=>{const p=play;p.timers.push(setTimeout(()=>{if(!p.dead)fn()},ms))};
 const move=(n,k,o)=>calm()||!n.animate?null:n.animate(k,o);
 const rise=nodes=>[...nodes].forEach((n,i)=>move(n,[{opacity:0,transform:'translateY(22px) scale(.97)'},{opacity:1,transform:'none'}],{duration:520,delay:i*65,easing:EASE,fill:'backwards'}));
 
 function hub(){
-  stopGame();$('gtitle').textContent='The Study';const best=bests();
-  const list=el('div','tiles');
-  const own=GAMES.find(g=>g.look&&g.look===(document.documentElement.dataset.look||'noir'));
+  stopGame();libraryOpen=false;$('gtitle').textContent='The Study';const best=bests();
+  const list=el('div','tiles'),look=document.documentElement.dataset.look||'noir';
+  const score=g=>best[g.id]!=null?'Best '+best[g.id]+'%':'New';
+  const own=GAMES.find(g=>g.look===look);
   if(own){
-    const t=btn(null,()=>start(own.id),'tile feature'),pic=el('img');pic.alt='';pic.src='art/'+(own.look==='noir'?'gatsby':own.look==='ivory'?'champagne':own.look)+'.webp';
-    t.append(el('small','','This theme’s game'),pic,el('strong','',own.name),el('span','',own.line),el('em','',best[own.id]!=null?'Best '+best[own.id]+'%':'New'));
+    const t=btn(null,()=>start(own.id),'tile feature'),pic=el('img');pic.alt='';pic.src='art/'+(look==='noir'?'gatsby':look==='ivory'?'champagne':look)+'.webp';
+    t.append(el('small','','This theme’s game'),pic,el('strong','',own.name),el('span','',own.line),el('em','',score(own)));
     list.append(t);
   }
-  for(const g of GAMES.filter(g=>!g.look)){
+  const words=GAMES.find(g=>g.words===look);
+  if(words){
+    const t=btn(null,()=>start(words.id),'tile feature wordtile');
+    t.append(el('small','','Word origins'),el('b','glyph','Æ'),el('strong','',words.name),el('span','',words.line),el('em','',score(words)));
+    list.append(t);
+  }
+  for(const g of GAMES.filter(g=>!g.look&&!g.words)){
     const t=btn(null,()=>start(g.id),'tile');
     t.innerHTML=`<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${g.art}</svg>`;
-    t.append(el('strong','',g.name),el('span','',g.line),el('em','',best[g.id]!=null?'Best '+best[g.id]+'%':'New'));
+    t.append(el('strong','',g.name),el('span','',g.line),el('em','',score(g)));
     list.append(t);
   }
-  gbody().replaceChildren(list);parlour.scrollTop=0;rise(list.children);
+  const shelves=el('div','seg shelves');shelves.append(btn('The Library',library),btn('Word Cabinet',cabinet));
+  gbody().replaceChildren(list,shelves);parlour.scrollTop=0;rise(list.children);
 }
-function start(id){
-  stopGame();const g=GAMES.find(x=>x.id===id);
+function start(id,skip){
+  stopGame();libraryOpen=false;const g=GAMES.find(x=>x.id===id);
+  $('gtitle').textContent=g.name;parlour.scrollTop=0;
+  if(!skip&&INTRO[id]){
+    const[about,drinks]=INTRO[id],c=el('div','brief');
+    c.append(el('p','kicker','Before you start'),el('p','about',about),btn('Start',()=>start(id,true),'primary gstart'));
+    if(drinks.length)c.append(loreCard('Drinks you’ll meet',drinks));
+    play={id,brief:true,timers:[],dead:false};gbody().replaceChildren(c);rise(c.children);return;
+  }
   play={id,right:0,total:0,streak:0,round:0,rounds:1,timers:[],dead:false};
-  $('gtitle').textContent=g.name;
   const top=el('div','gtop'),pips=el('div','pips'),streak=el('span','streak');
-  const stage=el('div','stage');top.append(pips,streak);gbody().replaceChildren(top,stage);parlour.scrollTop=0;
+  const stage=el('div','stage');top.append(pips,streak);gbody().replaceChildren(top,stage);
   Object.assign(play,{pips,stage,streakEl:streak});
   PLAY[id]();
 }
@@ -107,13 +121,13 @@ function mark(ok,node){
   play.streakEl.textContent=play.streak>1?play.streak+' in a row':'';
   if(play.streak>1)move(play.streakEl,[{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:400,easing:EASE});
 }
-function next(label,fn){const b=btn(label,fn,'primary gnext');play.stage.append(b);rise([b]);b.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'})}
+function next(label,fn){if(!play.id.startsWith('words-')&&play.stage.querySelector('.yes,.no,.fact'))knowDrinks();const b=btn(label,fn,'primary gnext');play.stage.append(b);rise([b]);b.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'})}
 function finish(){
   const pc=play.total?Math.round(play.right/play.total*100):0,id=play.id,best=bests();
   const fresh=best[id]==null||pc>best[id];if(fresh){best[id]=pc;try{localStorage.setItem('drinks-best',JSON.stringify(best))}catch(e){}}
   const word=pc===100?'Flawless':pc>=75?'Very fine':pc>=50?'Coming along':'Another round?';
   const ring=el('div','ring');ring.innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="arc" pathLength="100" stroke-dasharray="'+pc+' 100"/></svg><b>0%</b>';
-  const again=btn('Play again',()=>start(id),'primary'),back=btn('All games',hub),row=el('div','seg');row.append(back,again);
+  const again=btn('Play again',()=>start(id,true),'primary'),back=btn('All games',hub),row=el('div','seg');row.append(back,again);
   progress(1,1);show(ring,el('p','gbig',word),el('p','meta gcentre',play.right+' of '+play.total+(fresh&&pc?' · a new best':'')),row);
   const b=ring.querySelector('b');
   if(calm())b.textContent=pc+'%';else{
@@ -206,7 +220,7 @@ source(){
       [...bins.children][+k].classList.add('yes');
       if(ok)move(card,[{transform:'none',opacity:1},{transform:`translateY(150px) scale(.15) rotate(${(j-2)*25}deg)`,opacity:0}],{duration:520,delay:120,easing:'ease-in',fill:'forwards'});
       fact.textContent=(ok?'':j<0?'Time. ':'')+name+': '+why;
-      later(ok?1100:2300,()=>++n===deck.length?finish():step());
+      next(n+1===deck.length?'See your score':'Next',()=>++n===deck.length?finish():step());
     };
     SOURCES.forEach((s,j)=>bins.append(btn(s,e=>answer(j,e.currentTarget),'choice')));
     show(card,timer,bins,fact);
