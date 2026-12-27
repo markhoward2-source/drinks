@@ -139,7 +139,12 @@ function egg(){
   if(!calm()){o.animate([{opacity:0},{opacity:1}],{duration:250});e.play(q);o.querySelectorAll('p b').forEach((n,i)=>n.animate([{opacity:0,transform:'translateY(18px) rotate(12deg) scale(1.7)',filter:'blur(6px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:620,delay:900+i*38,easing:EASE,fill:'backwards'}));
     o.querySelector('svg').animate([{transform:'scale(1.14) translateY(14px)'},{transform:'scale(1) translateY(0)',offset:.4},{transform:'scale(1.05) translateY(-8px)'}],{duration:6500,easing:'ease-out',fill:'both'})}
   else o.querySelectorAll('.pc,.cloud').forEach(n=>n.style.opacity=.9);
-  timer=setTimeout(()=>eggOff?.(),6500);
+  /* a game waits behind each scene: the egg stays up long enough to choose it */
+  if(typeof ARCADE!=='undefined'&&ARCADE.has(key)){
+    o.classList.add('playable');const b=el('button','eggplay','Play');b.type='button';
+    b.onclick=k=>{k.stopPropagation();SND.wake();eggOff?.();ARCADE.open(key)};o.append(b);
+  }
+  timer=setTimeout(()=>eggOff?.(),o.classList.contains('playable')?20000:6500);
 }
 for(const t of[$('crest'),document.querySelector('header .fan')]){
   t.setAttribute('role','button');t.setAttribute('tabindex','0');t.setAttribute('aria-label','A surprise');
