@@ -52,7 +52,7 @@ const ARCADE=(()=>{
     c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle=theme.bg;c.fillRect(0,0,cv.width,cv.height);c.restore();
     if(state==='menu'){
       c.save();game.cover(c,clock,api0);c.restore();
-      c.fillStyle='rgba(0,0,0,.34)';c.fillRect(-200,-200,760,1040);
+      c.fillStyle=game.veil||'rgba(0,0,0,.34)';c.fillRect(-200,-200,760,1040);
       text(game.title,W/2,86,{size:30,kind:'display',color:theme.accent,lh:1.15});
       text(game.sub,W/2,150,{size:14,color:theme.ink,maxW:300});
       game.levels.forEach((lv,i)=>{const y=204+i*76,can=open(key,i),s=stars(key)[i]||0;
