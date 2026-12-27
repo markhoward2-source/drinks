@@ -28,7 +28,7 @@ function room(c,t){
 }
 /* the banker: dinner jacket, face half in shadow; k runs 0..1 while he gives a tell */
 function banker(c,t,tell,k){
-  c.save();c.translate(180,196);
+  c.save();c.translate(180,170);
   const up=Math.sin(Math.min(1,k)*Math.PI),skin='#caa084',coat='#0c0f14';
   c.fillStyle=coat;c.beginPath();c.moveTo(-64,70);c.quadraticCurveTo(-62,-8,-22,-20);c.lineTo(0,-6);c.lineTo(22,-20);c.quadraticCurveTo(62,-8,64,70);c.fill();
   poly(c,'#eee8da',[[-14,-20],[0,36],[14,-20]]);poly(c,'#1a1d25',[[-30,-16],[-4,40],[-13,-4],[-23,-6]]);poly(c,'#1a1d25',[[30,-16],[4,40],[13,-4],[23,-6]]);
@@ -113,9 +113,9 @@ function play(a){
       if(line2){a.panel(16,474,328,34,{r:17,fill:'rgba(3,8,8,.85)',stroke:'rgba(217,184,102,.5)'});a.text(line2,180,492,{size:14,maxW:312})}
       if(phase==='bet'){[10,25,50].forEach((n,i)=>a.btn(String(Math.max(n,need())),16+i*83,520,78,46,()=>place(n),{off:chips<Math.max(n,need()),sound:null,size:17}));a.btn('All in',265,520,79,46,()=>place(chips),{main:true,sound:null})}
       else if(phase==='choose'){a.btn('Draw a card',16,520,160,46,()=>{me.push(draw1());a.sfx('card');msg='You draw.';go('mine')},{main:true});a.btn('Stand on five',184,520,160,46,()=>{msg='You stand.';bankerTurn()})}
-      if(!swapped)a.text('Strong: he '+TELLS[P.tells.strong]+'. Weak: he '+TELLS[P.tells.weak]+'.',180,586,{size:11,color:'#c9bd9c',maxW:330});
+      if(!swapped)a.text('Strong: he '+TELLS[P.tells.strong]+'. Weak: he '+TELLS[P.tells.weak]+'.',180,586,{size:10.5,color:'#c9bd9c',maxW:344});
       if(swapped)a.text('His habits have changed. Watch what each one meant.',180,586,{size:11,color:'#ff9d95',maxW:330});
-      a.text('Play chips only. Closest to nine wins.',180,618,{size:11,color:'#8fa398'});
+      a.text('Play chips only. Closest to nine wins.',180,624,{size:11,color:'#8fa398'});
     }
   };
 }
