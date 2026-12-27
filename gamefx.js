@@ -50,3 +50,30 @@ new MutationObserver(()=>{if(dressing)return;dressing=true;queueMicrotask(()=>{d
   parlour.querySelectorAll(SCENE_BOXES).forEach(dressScene);
   const ring=parlour.querySelector('.ring');if(ring)housePour(ring);
 })}).observe(parlour,{childList:true,subtree:true});
+
+/* the live creatures inside the games: the same whale and marlin as the Easter eggs */
+function creature(w,h,cls,draw){
+  const cv=document.createElement('canvas'),r=Math.min(2,devicePixelRatio||1),c=cv.getContext('2d');cv.width=w*r;cv.height=h*r;cv.className=cls;cv.setAttribute('aria-hidden','true');
+  const paint=t=>{c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,w,h);draw(c,t)};paint(0);
+  if(!calm())requestAnimationFrame(()=>animateCanvasInDialog(cv,paint));
+  return cv;
+}
+const gameWhale=()=>creature(370,150,'quarry',(c,t)=>{
+  c.translate(150,78+Math.sin(t*1.6)*4);c.rotate(Math.sin(t*1.1)*.025);spermWhale(c,Math.sin(t*2.2)*.35,.18+.14*Math.sin(t*1.7));
+  const k=(t%3.4)/1.3;if(k<1)for(let i=0;i<26;i++){const q=sfrac(k+sr(i,91));disc(c,-104+(sr(i,92)-.5)*44*q,-48-Math.sin(q*Math.PI*.6)*30*(.5+sr(i,93)),1+1.8*(1-q),`rgba(232,246,252,${.85*(1-q)*(1-k)})`)}
+});
+function reefFish(c,t,tone){
+  const[top,mid,belly]=[['#1f5f8b','#54a7c4','#f1ead2'],['#8a3b24','#d9793f','#ffe9bd'],['#2f6a52','#66ad86','#eef2d4']][tone],wag=Math.sin(t*9+tone*2)*.34;
+  c.save();c.translate(34,0);c.rotate(wag);c.fillStyle=top;c.fill(new Path2D('M0,-3C10,-6 18,-20 30,-22C25,-12 24,-6 20,0C24,6 25,12 30,22C18,20 10,6 0,3Z'));c.restore();
+  c.fillStyle=top;c.fill(new Path2D('M-22,-20C-8,-34 14,-30 22,-12L0,-16Z'));
+  c.fillStyle=vgrad(c,-22,22,top,mid,belly);c.fill(new Path2D('M-52,0C-40,-24 6,-30 38,-4L38,4C6,28 -38,24 -52,0Z'));
+  c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=1;for(let i=0;i<4;i++){c.beginPath();c.arc(-22+i*13,0,11,-1,1);c.stroke()}
+  c.strokeStyle='rgba(10,30,40,.55)';c.beginPath();c.arc(-38,1,14,-1.1,1.1);c.stroke();
+  c.fillStyle=mid;c.save();c.translate(-22,6);c.rotate(.5+Math.sin(t*6)*.25);c.beginPath();c.ellipse(9,0,11,4.5,0,0,TAU);c.fill();c.restore();
+  disc(c,-38,-5,4.6,'#fdfaf0');disc(c,-39,-5,2.7,'#0d1a20');disc(c,-40,-6,.9,'#fff');line(c,'rgba(10,30,40,.7)',1,-52,1,-45,3);
+}
+/* both face right, to match the way they swim */
+const gameFish=k=>creature(200,96,'fishart',(c,t)=>{
+  if(k%3){c.translate(100,48+Math.sin(t*2+k)*3);c.scale(-1.15,1.15);reefFish(c,t+k,k%3)}
+  else{c.translate(86,52+Math.sin(t*2+k)*3);c.scale(-.66,.66);marlin(c,Math.sin(t*6+k)*.45,t)}
+});

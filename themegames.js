@@ -134,7 +134,7 @@ PLAY['t-moby']=()=>{
   const hunt=i=>{
     const[name,lo,hi,note]=rounds[i],sea=box('ocean'),iron=pict('harpoon','iron'),ruler=box('ruler'),read=el('p','readout','Tap to throw');
     for(let v=0;v<=60;v+=10){const t=el('i','',v+'%');t.style.left=v/MAX*100+'%';ruler.append(t)}
-    const whale=pict('whale','quarry'),swell=pict('seaA','swell'),band=box('band');
+    const whale=gameWhale(),swell=pict('seaA','swell'),band=box('band');
     sea.append(whale,iron,swell,ruler,band);
     let x=0,dir=1,thrown=false,last=performance.now();const speed=.42+i*.03;
     const sweep=t=>{if(thrown||!sea.isConnected)return;x+=dir*speed*Math.min(.05,(t-last)/1000);last=t;if(x>1){x=1;dir=-1}if(x<0){x=0;dir=1}iron.style.left=x*100+'%';requestAnimationFrame(sweep)};
@@ -192,7 +192,7 @@ PLAY['t-hemingway']=()=>{
         if(got.size===need.length){for(const o of water.children)o.disabled=true;water.classList.add('still');fact(note);onward(i,trips.length,trip,'Cast again')}
       },'fishb'+(k%2?' back':''));
       f.style.top=2+k*12+'%';f.style.setProperty('--sx',[2,56,28,64,8,48,18,60][k]+'%');f.style.animationDuration=7.5+(k*37%5)+'s';f.style.animationDelay=-((k*53%90)/10+k*.7)+'s';
-      f.append(pict(k%3?'fish':'marlin'),el('span','',thing));water.append(f);
+      f.append(gameFish(k),el('span','',thing));water.append(f);
     });
     progress(trips.length,i);show(...kick('Catch what goes into a',name),creel,water);
   };
