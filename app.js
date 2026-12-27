@@ -74,7 +74,8 @@ function render(){
     const t=el('span','info');
     t.append(el('strong','',title(d)),el('span','meta',[d.style||d.type,level(d),often(d)].filter(Boolean).join(' · ')));
     b.append(pic,t);return b}));
-  if(!show.length){const e=el('div','empty');const a=typeof ART==='object'?art():null;e.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true">'+(a?a.empty:'')+'</svg>';if(a&&!onShelf.length)e.append(el('p','flavour',a.line));e.append(el('p','',onShelf.length?'Nothing matches that search.':shelf==='want'?'Nothing on your list yet.':'Your cabinet is empty.'));if(!onShelf.length)e.append(el('p','meta',shelf==='want'?'Add a bottle someone recommends and choose Want to try.':'Browse the menu and tap a favourite to start.'));$('list').append(e)}
+  if(!show.length){const e=el('div','empty');const a=typeof ART==='object'?art():null;const look=document.documentElement.dataset.look;
+    e.innerHTML=a&&!onShelf.length?'<img class="plate" alt="" src="art/'+(look==='ivory'?'champagne':family())+'.webp">':'<svg viewBox="0 0 64 64" aria-hidden="true">'+(a?a.empty:'')+'</svg>';if(a&&!onShelf.length)e.append(el('p','flavour',a.line));e.append(el('p','',onShelf.length?'Nothing matches that search.':shelf==='want'?'Nothing on your list yet.':'Your cabinet is empty.'));if(!onShelf.length)e.append(el('p','meta',shelf==='want'?'Add a bottle someone recommends and choose Want to try.':'Browse the menu and tap a favourite to start.'));$('list').append(e)}
 }
 
 /* had it, or want to try it */

@@ -5,6 +5,8 @@ const family=()=>{const l=document.documentElement.dataset.look;return l==='noir
 const P=(d,x='')=>`<path d="${d}" ${x}/>`;
 const G='var(--gold)',L='var(--glow)',LINE=`fill="none" stroke="${G}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`;
 const petal=(x,y,r)=>`<ellipse class="petal2" cx="${x}" cy="${y}" rx="3.5" ry="2" transform="rotate(${r} ${x} ${y})" fill="var(--second)"/>`;
+/* painted pieces, shared with the Easter eggs */
+const img=(n,x,y,w,h,cls='')=>`<image href="art/fig-${n}.webp" x="${x}" y="${y}" width="${w}" height="${h}" class="${cls}"/>`;
 const drop=(x,y,s=1)=>`<path d="M${x} ${y}c${3*s} ${4*s} ${4*s} ${6*s} ${4*s} ${8*s}a${4*s} ${4*s} 0 1 1-${8*s} 0c0-${2*s} ${s}-${4*s} ${4*s}-${8*s}z"`;
 
 const ART={
@@ -21,7 +23,7 @@ const ART={
   dracula:{line:'The crypt lies empty.',
     /* heavy goblet by candlelight, with slow drips from the rim */
     pour:{bowl:'M30 24H90C90 58 77 78 60 78S30 58 30 24Z',top:34,bottom:78,dx:9,
-      back:`<g><rect x="6" y="88" width="10" height="36" rx="2" fill="var(--second)"/>${P('M2 126h18',LINE)}<path class="flame" d="M11 70c6 7 6 12 0 15-6-3-6-8 0-15z" fill="#ffb347" style="filter:drop-shadow(0 0 7px #ff8c1a)"/></g>`,
+      back:`<g>${img('candle',-9,54,34,76.5)}<path class="flame" d="M8 67c6 8 6 13 0 16.500-6-3.500-6-8.500 0-16.500z" fill="#ffb347" style="filter:drop-shadow(0 0 7px #ff8c1a)"/></g>`,
       front:P('M30 24H90C90 58 77 78 60 78S30 58 30 24ZM60 78V94M60 108V118M38 126C44 116 76 116 82 126Z',LINE)+`<circle cx="60" cy="101" r="7" ${LINE}/>`+drop(38,26)+' class="bead" fill="'+G+'"/>'+drop(82,26,.8)+' class="bead" fill="'+G+'"/>',
       move:g=>{g.querySelectorAll('.bead').forEach((d,i)=>d.animate([{transform:'translateY(-4px) scale(.4)',opacity:0},{opacity:1,offset:.3},{transform:`translateY(${34-i*10}px)`,opacity:0}],{duration:2200,delay:900+i*500,easing:'cubic-bezier(.5,0,.9,.5)',fill:'both'}));
         g.querySelector('.flame').animate([{transform:'none'},{transform:'scale(.86,1.14) skewX(5deg)'},{transform:'scale(1.08,.9) skewX(-4deg)'},{transform:'none'}],{duration:520,iterations:9})}},
@@ -33,7 +35,7 @@ const ART={
   moby:{line:'The hold is dry.',
     /* pewter tankard riding a swell */
     pour:{bowl:'M32 28H82V112Q82 120 74 120H40Q32 120 32 112Z',top:44,bottom:120,cx:57,dx:-4,
-      front:P('M32 28H82V112Q82 120 74 120H40Q32 120 32 112ZM32 52H82M32 98H82M82 48C108 46 108 100 82 96M82 58C96 58 96 86 82 86',LINE)+`<g class="sea" ${LINE} opacity=".75">${P('M-30 130q10-6 20 0'+'t20 0'.repeat(9))}</g>`,
+      front:P('M32 28H82V112Q82 120 74 120H40Q32 120 32 112ZM32 52H82M32 98H82M82 48C108 46 108 100 82 96M82 58C96 58 96 86 82 86',LINE)+`<g class="sea">${img('seaA',-50,104,208,56)}</g>`,
       move:g=>g.querySelector('.sea').animate([{transform:'translateX(0)'},{transform:'translateX(-40px)'}],{duration:1600,iterations:3,easing:'linear'})},
     empty:P('M18 12h24v44H18zM42 20c14 0 14 26 0 26M18 22h24M18 46h24M8 61q6-4 12 0t12 0t12 0t12 0'),
     seal:`<circle cx="48" cy="48" r="40" fill="var(--bg)" stroke="${G}" stroke-width="4" pathLength="24" stroke-dasharray=".65 .35"/><circle cx="48" cy="48" r="32" fill="none" stroke="${G}"/>`+`<circle cx="48" cy="30" r="6" ${LINE}/>`+P('M48 36V72M36 44h24M28 56c0 10 9 17 20 17s20-7 20-17M28 56l-5 5M28 56l6 4M68 56l5 5M68 56l-6 4',LINE),
@@ -77,6 +79,7 @@ function fillGlass(category){
   $('glass')?.remove();
   $('pname').insertAdjacentHTML('beforebegin',`<svg id="glass" viewBox="0 0 120 136" aria-hidden="true"><defs><clipPath id="bowl"><path d="${p.bowl}"/></clipPath><clipPath id="fall"><rect id="floor" x="0" y="-60" width="120" height="${p.bottom+60}"/></clipPath></defs><g transform="translate(${p.dx||0} 0)">${p.back||''}<g clip-path="url(#fall)"><rect id="stream" x="${cx-1.5}" y="${p.from??-6}" width="3" height="${p.bottom-(p.from??-6)}" rx="1.500" fill="${colour}" opacity="0"/></g><g clip-path="url(#bowl)"><g id="liquid"><path id="wave" d="${wave}" fill="${colour}"/></g>${p.inside||''}<g transform="translate(${cx-60} 0)"><g id="fizz" fill="#fff" opacity="0">${fizz}</g></g></g>${p.front}</g></svg>`);
   const g=$('glass');
+  polish(g,p);
   for(const e of g.querySelectorAll('.glint,.flame,.bead,.ladle,.petal2,.mint,.ice'))e.style.transformBox='fill-box';
   g.querySelectorAll('.glint,.flame,.mint,.ice').forEach(e=>e.style.transformOrigin=e.classList.contains('flame')?'bottom':'center');
   const ladle=g.querySelector('.ladle');if(ladle)ladle.style.transformOrigin='22% 85%';
@@ -88,6 +91,22 @@ function fillGlass(category){
   [...$('fizz').children].forEach((b,i)=>b.animate([{transform:'translateY(0)',opacity:0},{opacity:.8,offset:.2},{transform:'translateY(-24px)',opacity:0}],{duration:1100,delay:1000+i*230,iterations:2,fill:'both'}));
   p.move?.(g);
   ['pname','pmeta','phouse','precipe'].forEach((id,i)=>$(id)?.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:480,delay:1150+i*90,easing:EASE,fill:'backwards'}));
+}
+
+/* light on the glass: depth in the liquid, a rounded side, a highlight streak and a shadow on the table */
+function polish(g,p){
+  const svg=(tag,a)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in a)n.setAttribute(k,a[k]);return n};
+  const defs=g.querySelector('defs'),grad=(id,a,stops,tag='linearGradient')=>{const n=svg(tag,{id,...a});stops.forEach(([o,c,al])=>n.append(svg('stop',{offset:o,'stop-color':c,'stop-opacity':al})));defs.append(n)};
+  grad('round',{x1:0,y1:0,x2:1,y2:0},[[0,'#000',.3],[.18,'#fff',.34],[.34,'#fff',.04],[.72,'#000',.08],[.93,'#000',.4],[1,'#fff',.22]]);
+  grad('depth',{x1:0,y1:0,x2:0,y2:1},[[0,'#fff',.14],[.5,'#000',0],[1,'#000',.42]]);
+  grad('halo',{},[[0,'var(--glow)',.3],[1,'var(--glow)',0]],'radialGradient');
+  const stage=g.querySelector(':scope>g'),bowl=g.querySelector('#bowl path'),box=(()=>{const probe=bowl.cloneNode();probe.setAttribute('fill','none');stage.append(probe);const b=probe.getBBox();probe.remove();return b})();
+  stage.prepend(svg('ellipse',{cx:box.x+box.width/2,cy:box.y+box.height/2,rx:62,ry:66,fill:'url(#halo)'}),svg('ellipse',{cx:box.x+box.width/2,cy:128,rx:box.width*.62,ry:4.5,fill:'#000',opacity:.28}));
+  const light=svg('g',{'clip-path':'url(#bowl)'}),body=g.querySelector('#liquid').parentNode;
+  light.append(svg('path',{d:p.bowl,fill:'url(#depth)'}),svg('path',{d:p.bowl,fill:'url(#round)'}));
+  const x=box.x+box.width*.2,y=box.y+box.height*.12;
+  light.append(svg('path',{d:`M${x} ${y}q${-box.width*.04} ${box.height*.4} ${box.width*.08} ${box.height*.68}`,fill:'none',stroke:'#fff','stroke-width':3.4,'stroke-linecap':'round',opacity:.55}),svg('circle',{cx:x+1,cy:y+box.height*.8,r:1.5,fill:'#fff',opacity:.6}));
+  body.after(light);
 }
 
 /* the seal pressed when a drink is saved */
