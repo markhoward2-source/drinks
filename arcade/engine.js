@@ -36,7 +36,7 @@ const ARCADE=(()=>{
   function begin(){
     state='play';clock=0;SND.wake();SND.restartClock();SND.play({...game.music,...game.levels[level].music});
     const api={text,panel,btn,bar,star,W,H,theme,cfg:game.levels[level],level,get c(){return c},get t(){return clock},
-      sfx:n=>SND.fx(n),beats:()=>SND.beats({...game.music,...game.levels[level].music}.bpm),
+      sfx:n=>SND.fx(n),meow:v=>SND.meow(v),beats:()=>SND.beats({...game.music,...game.levels[level].music}.bpm),
       win(s,msg){if(state!=='play')return;state='end';result={won:true,stars:Math.max(1,Math.min(3,s|0)),msg};keep(key,level,result.stars);SND.fx('win')},
       lose(msg){if(state!=='play')return;state='end';result={won:false,stars:0,msg};SND.fx('lose')}};
     run=game.make(api);

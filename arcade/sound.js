@@ -72,6 +72,8 @@ const SND=(()=>{
     play,stop,
     /* a named effect; a number plays a note of that pitch (for tunes the player repeats) */
     fx(name){if(!ctx()||ac.state!=='running')return;if(typeof name==='number')tone(fxBus,ac.currentTime,name,.35,{wave:'triangle',vol:.3});else FX[name]?.(ac.currentTime)},
+    /* a cat whose voice carries further the nearer you listen */
+    meow(v){if(!ctx()||ac.state!=='running')return;const t=ac.currentTime,k=.03+.2*v*v;tone(fxBus,t,520,.2,{wave:'sawtooth',vol:k,cut:700+2200*v,slide:1.5,attack:.05});tone(fxBus,t+.19,760,.28,{wave:'sawtooth',vol:k*.85,cut:600+1800*v,slide:.62})},
     wake(){if(ctx()&&ac.state!=='running')ac.resume?.()},
     sleep(){ac?.suspend?.()},
     /* beats since the song began, for games played in time */
