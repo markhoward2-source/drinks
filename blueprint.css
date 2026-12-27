@@ -32,3 +32,23 @@
 :root[data-look] nav button svg{width:28px;height:28px}
 :root[data-look] nav button span{line-height:10px;font-size:10px}
 :root[data-look] #add,:root[data-look] #add svg{width:72px;height:72px;min-height:72px}
+
+/* the tally: same size and place in every theme, coloured by the theme */
+#list .row{position:relative;width:100%}
+.tally{position:absolute;right:0;display:flex;align-items:center;gap:2px}
+:root[data-look] .tally button{position:relative;box-sizing:border-box;width:30px;height:30px;min-height:30px;padding:0;margin:0;display:grid;place-items:center;font:400 18px/1 var(--body);color:var(--gold);background:transparent;border:1px solid var(--line);border-radius:50%;box-shadow:none;touch-action:manipulation}
+:root[data-look] .tally button::after{content:"";position:absolute;inset:-7px -1px}
+:root[data-look] .tally button:active{background:color-mix(in srgb,var(--gold) 22%,transparent)}
+:root[data-look] .tally button:disabled{opacity:.3}
+.tally output{min-width:26px;text-align:center;font:600 14px var(--body);color:var(--ink);font-variant-numeric:tabular-nums lining-nums}
+/* cards: centred at the right */
+#list .row .tally{top:calc(50% - 20px);right:8px}
+:root[data-look] #list .row .card{padding-right:108px}
+/* ledger: under the rating, so the name line keeps its full width */
+[data-layout=ledger] #list .row .tally{top:auto;bottom:3px;right:0}
+:root[data-look] #list .row .entry .meta{min-height:28px;line-height:28px;padding-right:96px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* long names wrap instead of running under the rating or the tally */
+:root[data-look] #list .row .card .info{flex:1;min-width:0}
+:root[data-look] #list .row .card :is(strong,.meta){white-space:normal;overflow-wrap:anywhere}
+:root[data-look] #list .row .entry strong{flex:0 1 auto;white-space:normal;overflow-wrap:anywhere}
+:root[data-look] #list .row .entry .lvl{flex:none}

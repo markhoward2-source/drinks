@@ -17,7 +17,7 @@ const daysAgo=s=>Math.round((Date.parse(day())-Date.parse(s))/864e5);
 const lastHad=d=>d.log?.length?daysAgo(d.log.reduce((a,b)=>a>b?a:b)):null;
 const ago=n=>n<1?'today':n===1?'yesterday':n<14?n+' days ago':n<60?Math.round(n/7)+' weeks ago':Math.round(n/30)+' months ago';
 function logged(d){
-  const log=d.log||[];if(d.rating<2||log.length<3)return 0;
+  const log=[...new Set(d.log||[])]; // nights, not glasses: three in one evening is still onceif(d.rating<2||log.length<3)return 0;
   const span=Math.max(...log.map(daysAgo));if(span<30)return 0;
   const perMonth=log.filter(x=>daysAgo(x)<60).length/(Math.min(60,span)/30);
   return perMonth>=4?3:perMonth>=1.5?2:1;
@@ -66,14 +66,14 @@ function render(){
       return [el('h3','',cat),...group.map(d=>{
         const b=btn(null,open(d),'entry'+tone(d)),line=el('span','line');
         line.append(el('strong','',title(d)),el('span','leader'),el('span','lvl',level(d)));
-        b.append(line,el('span','meta',[d.style||d.type,often(d)].filter(Boolean).join(' · ')));return b})];
+        b.append(line,el('span','meta',[d.style||d.type,often(d)].filter(Boolean).join(' · ')));return tallied(b,d)})];
     }));
   }else $('list').replaceChildren(...show.map(d=>{
     const b=btn(null,open(d),'card'+tone(d));
     let pic;if(d.photo){pic=el('img');pic.src=d.photo;pic.alt=''}else pic=el('span','ph',title(d)[0].toUpperCase());
     const t=el('span','info');
     t.append(el('strong','',title(d)),el('span','meta',[d.style||d.type,level(d),often(d)].filter(Boolean).join(' · ')));
-    b.append(pic,t);return b}));
+    b.append(pic,t);return tallied(b,d)}));
   if(!show.length){const e=el('div','empty');const a=typeof ART==='object'?art():null;const look=document.documentElement.dataset.look;
     e.innerHTML=a&&!onShelf.length?'<img class="plate" alt="" src="art/'+(look==='ivory'?'champagne':family())+'.webp">':'<svg viewBox="0 0 64 64" aria-hidden="true">'+(a?a.empty:'')+'</svg>';if(a&&!onShelf.length)e.append(el('p','flavour',a.line));e.append(el('p','',onShelf.length?'Nothing matches that search.':shelf==='want'?'Nothing on your list yet.':'Your cabinet is empty.'));if(!onShelf.length)e.append(el('p','meta',shelf==='want'?'Add a bottle someone recommends and choose Want to try.':'Browse the menu and tap a favourite to start.'));$('list').append(e)}
 }
@@ -112,6 +112,25 @@ function pour(){
   if(window.fillGlass)fillGlass(d?.type);
 }
 
+/* one glass fewer from the given night */
+const without=(log,t)=>{const i=log.lastIndexOf(t);return log.filter((x,n)=>n!==i)};
+/* The tally on each drink: plus logs another tonight, minus takes back the latest */
+function tally(d){
+  const box=el('div','tally'),n=el('output');box.setAttribute('role','group');box.setAttribute('aria-label','Times had: '+title(d));
+  const less=btn('−',()=>step(-1)),more=btn('+',()=>step(1));
+  less.setAttribute('aria-label','Take one off');more.setAttribute('aria-label','Had another');
+  const paint=()=>{const c=d.log?.length||0;n.textContent=c;less.disabled=!c};
+  async function step(by){
+    const log=d.log||[];if(by<0&&!log.length)return;
+    d.log=by>0?[...log,day()]:without(log,log.reduce((a,b)=>a>b?a:b));
+    paint();navigator.vibrate?.(8);
+    if(!calm())n.animate([{transform:`translateY(${by*7}px)`,opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});
+    await put([d]);
+  }
+  paint();box.append(less,n,more);return box;
+}
+/* a drink's line or card, with its tally beside it (not on Want to try) */
+const tallied=(b,d)=>{if(d.want)return b;const row=el('div','row');row.append(b,tally(d));return row};
 /* Had one tonight: tap to log, tap again to undo */
 const hadToday=d=>!!d.log?.includes(day());
 function markHad(b,d){
@@ -120,7 +139,7 @@ function markHad(b,d){
 }
 async function toggleHad(d){
   const t=day();
-  d.log=hadToday(d)?d.log.filter(x=>x!==t):[...d.log||[],t];
+  d.log=hadToday(d)?without(d.log,t):[...d.log||[],t];
   await put([d]);render();
 }
 let home=false,logNew=false;
