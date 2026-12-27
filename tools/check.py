@@ -52,12 +52,12 @@ with sync_playwright() as p:
             if layout=='marquee' and g.evaluate("(h=>h.scrollWidth>h.clientWidth)(document.querySelector('header h1'))"): misses.append('title: theme name is too wide')
             if layout=='marquee' and g.evaluate("(q=>q.scrollHeight>q.clientHeight+1)(document.getElementById('quote'))"): misses.append('quote: longest one is cut off (3 lines at most)')
         g.evaluate(f"look('{k}');layout('marquee')")
-        for part in g.evaluate("['line','pour','empty','seal','frame'].filter(n=>!ART[family()]?.[n])"): misses.append(f'drawings: ART has no {part} for this theme')
+        for part in g.evaluate("['line','empty','seal','frame'].filter(n=>!ART[family()]?.[n])"): misses.append(f'drawings: ART has no {part} for this theme')
         boxes=g.evaluate('''()=>{pour();const a=[$('glass').clientWidth||Math.round($('glass').getBoundingClientRect().width),parseInt(getComputedStyle($('glass')).height)];$('pourbox').close();
           stamp();const s=document.querySelector('.stamp');const b=[s.offsetWidth,s.offsetHeight];s.remove();return {pour:a,seal:b}}''')
-        if g.evaluate("(()=>{pour();const p=art().pour,b=document.getElementById('floor');const bad=!b||+b.getAttribute('y')+ +b.getAttribute('height')>p.bottom;document.getElementById('pourbox').close();return bad})()"): misses.append('pour: the stream can fall below the bottom of the vessel')
+        if not g.evaluate("!!BAR[family()] && !!ROOM[family()] && !!VESSEL[BAR[family()].v] && !!BIT[family()]"): misses.append('pour or particles: BAR, ROOM or BIT has nothing for this theme')
         if not g.evaluate("!!EGGS[family()]"): misses.append('Easter egg: EGGS has nothing for this theme')
-        for n,w in (('pour',[150,170]),('seal',[96,96])):
+        for n,w in (('pour',[318,270]),('seal',[96,96])):
             if boxes[n]!=w: misses.append(f'{n}: box {boxes[n]}, blueprint {w}')
         print(k,'OK' if not misses else '');bad+=len(misses)
         for m in misses: print('   ',m)

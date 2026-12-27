@@ -165,15 +165,3 @@ function nightCat(c,t){
   leg(-24,0,'#d9def4');leg(38,.25,'#d9def4');
   c.restore();
 }
-KIND.cat=[()=>({}),(c,p,t)=>{c.globalAlpha=1;nightCat(c,t)}];
-SHOW.murakami.front=[['cat',1,'ink'],...SHOW.murakami.front];
-EGGS.murakami.art=(old=>()=>old().replace(/<g class="cat">[\s\S]*?<\/g>/,''))(EGGS.murakami.art);
-
-/* ---------- Moby: she stays in view: breaches, rides the swell, blows, dives at the end ---------- */
-EGGS.moby.play=q=>{
-  q('.whale',[{transform:'translateY(230px) rotate(12deg)'},{transform:'translateY(-175px) rotate(-9deg)',offset:.22},{transform:'translateY(-105px) rotate(2deg)',offset:.36},{transform:'translateY(-128px) rotate(-3deg)',offset:.52},{transform:'translateY(-100px) rotate(2deg)',offset:.68},{transform:'translateY(-135px) rotate(-5deg)',offset:.8},{transform:'translateY(240px) rotate(14deg)'}],{duration:6500,easing:'ease-in-out',fill:'both'});
-  q('.sea',[{transform:'translateX(-30px)'},{transform:'translateX(30px)'},{transform:'translateX(-30px)'}],i=>({duration:2600+i*500,iterations:3,easing:'ease-in-out'}));
-  q('.spray',i=>[{transform:'translate(0,0)',opacity:0},{opacity:1,offset:.2},{transform:`translate(${(i-8)*13}px,${-150-(i%4)*34}px)`,opacity:1,offset:.6},{transform:`translate(${(i-8)*22}px,-40px)`,opacity:0}],i=>({duration:1300,delay:1500+(i%6)*90,iterations:3,fill:'both'}));
-};
-/* ---------- Orwell: the whole eye fits on the screen ---------- */
-EGGS.orwell.art=(old=>()=>old().replace('<g class="bigeye">','<g transform="translate(180 290) scale(.8) translate(-180 -290)"><g class="bigeye">').replace(/(<g class="iris">[\s\S]*?<\/g>)<\/g>/,'$1</g></g>').replace('r="168"','r="140"'))(EGGS.orwell.art);

@@ -90,3 +90,9 @@
 .ring .track{stroke:var(--line)}.ring .arc{stroke:var(--gold)}
 .ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 42px var(--display)}
 @media (prefers-reduced-motion:reduce){#parlour *,#parlour *::before,#parlour *::after{animation:none!important;transition:none!important}}
+
+/* living pictures (gamefx.js) */
+#parlour .tile canvas.banner{display:block;width:100%;max-width:300px;aspect-ratio:4/3;height:auto;margin:6px auto;border-radius:12px;border:1px solid var(--line)}
+#parlour canvas.motes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;margin:0}
+#parlour canvas.reward{display:block;width:min(240px,80%);aspect-ratio:320/270;height:auto;margin:0 auto 12px;border:1px solid var(--gold);border-radius:14px}
+#parlour canvas.burst{z-index:70}

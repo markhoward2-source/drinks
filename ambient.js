@@ -25,7 +25,7 @@ function drift(c,t,w,h){
 }
 /* one loop for whatever canvas is on show; it stops itself when the canvas goes */
 function animateCanvas(cv,draw){
-  let start,last=0;const step=now=>{if(!cv.isConnected)return;start??=now;if(now-last>32&&!document.hidden&&!document.querySelector('.egg,dialog[open]')){last=now;draw((now-start)/1000)}requestAnimationFrame(step)};requestAnimationFrame(step);
+  let start,last=0;const step=now=>{if(!cv.isConnected)return;start??=now;if(now-last>32&&!document.hidden&&(cv.clientWidth||!cv.width)&&!document.querySelector('.egg,dialog[open]')){last=now;draw((now-start)/1000)}requestAnimationFrame(step)};requestAnimationFrame(step);
 }
 function dressLive(){
   fx.replaceChildren();if(calm())return;
