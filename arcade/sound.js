@@ -2,7 +2,7 @@
 const SND=(()=>{
   let ac,master,musicBus,fxBus,timer,song,step=0,nextAt=0,t0=0,noise,muted=false;
   try{muted=localStorage.getItem('cab.mute')==='1'}catch{}
-  const now=()=>ac&&ac.state==='running'?ac.currentTime:performance.now()/1000;
+  const now=()=>ac?ac.currentTime-(ac.outputLatency||0):performance.now()/1000;
   function ctx(){
     if(ac)return ac;const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;
     ac=new A();master=ac.createGain();master.gain.value=muted?0:1;const comp=ac.createDynamicsCompressor();master.connect(comp);comp.connect(ac.destination);

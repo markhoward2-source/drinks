@@ -34,15 +34,15 @@ const ARCADE=(()=>{
     level=l;state='brief';run=null;result=null;
   }
   function begin(){
-    state='play';clock=0;SND.restartClock();SND.play(game.music);
+    state='play';clock=0;SND.wake();SND.restartClock();SND.play({...game.music,...game.levels[level].music});
     const api={text,panel,btn,bar,star,W,H,theme,cfg:game.levels[level],level,get c(){return c},get t(){return clock},
-      sfx:n=>SND.fx(n),beats:()=>SND.beats(game.music.bpm),
+      sfx:n=>SND.fx(n),beats:()=>SND.beats({...game.music,...game.levels[level].music}.bpm),
       win(s,msg){if(state!=='play')return;state='end';result={won:true,stars:Math.max(1,Math.min(3,s|0)),msg};keep(key,level,result.stars);SND.fx('win')},
       lose(msg){if(state!=='play')return;state='end';result={won:false,stars:0,msg};SND.fx('lose')}};
     run=game.make(api);
   }
   const hud=()=>{
-    btn(state==='play'?'II':'‹',8,8,40,34,state==='play'?()=>{state='pause'}:state==='menu'?()=>dlg.close():()=>{state='menu';SND.play(game.music)},{size:state==='play'?13:22});
+    btn(state==='play'?'II':'‹',8,8,40,34,state==='play'?()=>{state='pause';SND.sleep()}:state==='menu'?()=>dlg.close():()=>{state='menu';SND.play(game.music)},{size:state==='play'?13:22});
     btn(SND.muted?'♪̸':'♪',W-96,8,40,34,()=>{SND.muted=!SND.muted},{size:18,color:SND.muted?theme.dim:theme.ink});
     btn('✕',W-48,8,40,34,()=>dlg.close(),{size:16});
     if(state!=='menu'){panel(54,10,204,30,{stroke:null,r:15});text((level+1)+'. '+game.levels[level].name,156,26,{size:13,color:theme.ink,maxW:188})}
@@ -75,7 +75,7 @@ const ARCADE=(()=>{
       if(run){c.save();run.draw(c,clock);c.restore();if(state!=='play')buttons=[]}
       if(state==='pause'){c.fillStyle='rgba(0,0,0,.62)';c.fillRect(-200,-200,760,1040);panel(40,220,280,220);
         text('Paused',W/2,258,{size:26,kind:'display',color:theme.accent});
-        btn('Carry on',70,294,220,44,()=>{state='play'},{main:true});btn('Start again',70,346,220,40,begin);btn('Levels',70,392,220,36,()=>{state='menu';run=null})}
+        btn('Carry on',70,294,220,44,()=>{state='play';SND.wake()},{main:true});btn('Start again',70,346,220,40,begin);btn('Levels',70,392,220,36,()=>{state='menu';run=null;SND.wake();SND.play(game.music)})}
       if(state==='end'){c.fillStyle='rgba(0,0,0,.6)';c.fillRect(-200,-200,760,1040);panel(24,118,312,424);
         text(result.won?game.winWord||'You did it':game.loseWord||'Not this time',W/2,160,{size:26,kind:'display',color:result.won?theme.accent:theme.bad,maxW:288});
         for(let k=0;k<3;k++)star(W/2-48+k*48,208,k===1?21:17,k<result.stars);
@@ -113,7 +113,7 @@ const ARCADE=(()=>{
     cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',lift);
     dlg.addEventListener('close',()=>{cancelAnimationFrame(raf);SND.stop();state='menu';run=null});
     addEventListener('resize',()=>{if(dlg.open)fit()});
-    document.addEventListener('visibilitychange',()=>{if(!dlg.open)return;if(document.hidden){if(state==='play')state='pause';SND.sleep()}else SND.wake()});
+    document.addEventListener('visibilitychange',()=>{if(!dlg.open)return;if(document.hidden){if(state==='play')state='pause';SND.sleep()}else if(state!=='pause')SND.wake()});
   }
   return{
     add(k,g){games[k]=g},
